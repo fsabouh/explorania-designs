@@ -1,0 +1,1768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorania: twenty-one Morocco excursions on one darkroom wall</title>
+<meta name="description" content="Seventeen prints and four empty frames on one wall: twenty-one Morocco excursions at their real price in Moroccan dirhams, with what each one covers. Reserve for free, confirm on WhatsApp, pay on the day.">
+<link rel="icon" href="../assets/brand-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400&family=Sofia+Sans+Extra+Condensed:wght@200;400&display=swap">
+<!-- avoid-ai-design-ignore-file: SD9 (the print-black ground #090604 with the amber safelight #ec8d38 is the dealt Darkroom amber colourway of designs/ROUND2.md section C, named there token by token, and the spec forbids redesigning it) -->
+<style>
+/* Hallmark · shape: The Safelight Wall, a darkroom wall: a full-bleed black-and-white Agafay print with the pointer as the safelight (nav over the print, hairline capitals over its darkest third, the amber rectangle and the outlined rectangle, the note bottom right), then a grained trust well, the wall of 17 prints and 4 empty frames on one draggable track under a filter line, three booking stages parted by verticals, four destination rows under rules, one Trustpilot row, the grained tray, the ruled footer · genre: atmospheric · theme: Darkroom (dealt 1/3, amber colourway) · job: book · hero: full-bleed black-and-white print, Sofia Sans Extra Condensed 200 capitals over its darkest third, one sentence, the amber rectangle "SEE THE 21 PRICES" beside the outlined "WHATSAPP US", the note and the first fact bottom right · nav: wordmark, the nine real links, EN FR ES IT, EUR MAD GBP USD, one amber rectangle, over the print on a 45% ground scrim and on the ground once it leaves · footer: wordmark at 44px in the hairline, three link columns, the Trustpilot mark at 96px grey, the ICE line, the real counter, the MAD note, the legal row parted by verticals · imagery: the 17 real JPGs, the four trips without a photograph hang as empty frames · signature: the safelight, a 260px amber radial mask over a greyscale print, lerped 0.14 per frame, seeded on the camels at 66% / 42% · copy: verbatim from content-brief.md
+ * posture: committed · axes: print-black ground, one amber lamp, hairline condensed capitals, radius 0 · contrast: pass · fold: pass · v2.0.0 */
+
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R5 V5 · weakest: S, the lamp is one radial mask on a stack of two identical images, so the mask coordinates have to be written on the stack that owns the image box and never on the card, and every fallback (reduced motion, scripting off) had to prove it leaves the page in colour and never grey */
+
+/* Hallmark · waiver 27 motion licence · one scripted motion per page (the safelight over the prints, and the rise of the prints as they enter the wall), reduced-motion still: every print evenly lit in its own colour, no mask, no lerp loop, no drag, native scroll */
+
+/* Hallmark · waiver · the theme's black-and-white rule is lifted inside the lamp only: the top layer is the same JPG in colour, revealed in a 260px circle around the pointer; the photograph is never tinted, the lamp shows what was on the negative */
+
+:root {
+  color-scheme: dark;
+
+  /* Darkroom, amber colourway: print black, fibre white, one safelight */
+  --color-paper: #090604;
+  --color-paper-2: #100c0a;
+  --color-paper-3: #1b1613;
+  --color-ink: #e9e4dc;
+  --color-ink-2: #c2bdb5;
+  --color-muted: #918b85;
+  --color-rule: #2f2a27;
+  --color-accent: #ec8d38;
+  --color-accent-ink: #090604;
+  --color-accent-deep: #934e1e;
+  --color-focus: #ec8d38;
+
+  /* the lamp and the scrims of the ground */
+  --mask-ink: #000;
+  --scrim-0: rgb(9 6 4 / 0);
+  --scrim-45: rgb(9 6 4 / 0.45);
+  --scrim-mid: rgb(9 6 4 / 0.62);
+  --scrim-deep: rgb(9 6 4 / 0.94);
+
+  /* the grain: light specks on dark, on the two --color-paper-2 wells only */
+  --grain: 0.07;
+  --grain-img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 9 -4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+
+  /* type */
+  --font-display: "Sofia Sans Extra Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Barlow", "Segoe UI", system-ui, Arial, sans-serif;
+  --tracking-display: -0.005em;
+  --text-hero: clamp(2.5rem, 6.4vw, 7.25rem);
+  --text-section: clamp(1.875rem, 3.4vw, 3rem);
+  --text-foot-brand: 2.75rem;
+  --text-figure: 2rem;
+  --text-price: 2.5rem;
+  --text-title: 1.25rem;
+  --text-lede: 1.25rem;
+  --text-body: 1.0625rem;
+  --text-in: 0.9375rem;
+  --text-label: 0.875rem;
+  --text-small: 0.8125rem;
+  --text-plate: 0.75rem;
+
+  /* lines, radius, motion */
+  --rule-hair: 1px;
+  --radius-card: 0;
+  --radius-pill: 0;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* measures */
+  --container: 1220px;
+  --gutter: 24px;
+  --gap-track: 24px;
+  --focus-ring: 3px solid var(--color-focus);
+  --filter: grayscale(1) contrast(1.08) brightness(0.84);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  background: var(--color-paper);
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-muted) var(--color-paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-body);
+  line-height: 1.6;
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+[hidden] { display: none !important; }
+
+a { color: inherit; text-decoration: none; }
+
+a:active { color: var(--color-accent); }
+summary:active { color: var(--color-accent); }
+
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 200;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+h1 { line-height: 1; }
+
+p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+strong { font-weight: 400; }
+
+section[id] { scroll-margin-top: 104px; }
+
+.wrap {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* ── nav: over the print, on the ground once it leaves ───────────────── */
+.nav {
+  position: relative;
+  z-index: 40;
+  background: var(--color-paper);
+}
+html.js .nav {
+  position: fixed;
+  inset: 0 0 auto;
+  background: var(--scrim-45);
+  border-bottom: var(--rule-hair) solid transparent;
+  transition: background-color var(--dur-short) linear, border-color var(--dur-short) linear;
+}
+html.js .nav.is-solid {
+  background: var(--color-paper);
+  border-bottom-color: var(--color-rule);
+}
+.nav__top { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 12px 0 8px; flex-wrap: wrap; }
+.nav__brand {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.375rem;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.nav__meta { display: flex; align-items: center; gap: 16px 24px; flex-wrap: wrap; }
+.nav__set { display: flex; gap: 8px; font-size: var(--text-small); color: var(--color-muted); }
+.nav__links { display: flex; flex-wrap: wrap; gap: 4px 20px; padding: 0 0 12px; }
+.nav__links a { font-size: var(--text-label); color: var(--color-ink-2); transition: color var(--dur-micro) var(--ease-out); }
+.nav__links a:hover { color: var(--color-accent); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-card);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.125rem;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  line-height: 1;
+  transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+}
+.btn:hover { background: var(--color-ink); color: var(--color-accent-ink); }
+.btn--outline { background: transparent; color: var(--color-ink); border: var(--rule-hair) solid var(--color-ink); }
+.btn--outline:hover { background: transparent; color: var(--color-accent); border-color: var(--color-accent); }
+.btn--sm { min-height: 44px; padding: 0 16px; font-size: 1rem; }
+
+/* ── the print: two identical images, the lamp between them ──────────── */
+.print__stack { position: relative; overflow: hidden; }
+.print__base { display: none; }
+.print__lit { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* scripting on: the greyscale print, and the colour layer claimed by the lamp */
+html.js .print__base {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: var(--filter);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.js .print__lit { clip-path: circle(0px at 0 0); }
+  html.js .print__stack.is-lit .print__lit {
+    clip-path: none;
+    -webkit-mask-image: radial-gradient(circle 260px at var(--lx, 66%) var(--ly, 42%), var(--mask-ink) 0%, var(--mask-ink) 52%, transparent 100%);
+    mask-image: radial-gradient(circle 260px at var(--lx, 66%) var(--ly, 42%), var(--mask-ink) 0%, var(--mask-ink) 52%, transparent 100%);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    will-change: mask-image;
+  }
+}
+
+/* ── hero: the Agafay sunset as a black-and-white print ──────────────── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: clip;
+}
+.hero__stack { position: absolute; inset: 0; z-index: 0; }
+.hero__stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to top, var(--scrim-deep) 0%, var(--scrim-mid) 34%, var(--scrim-0) 64%),
+    linear-gradient(to bottom, var(--scrim-45) 0%, var(--scrim-0) 24%);
+}
+.hero__in { position: relative; z-index: 1; width: 100%; padding-bottom: 24px; }
+.hero__title {
+  font-size: var(--text-hero);
+  font-weight: 200;
+  line-height: 1;
+  max-inline-size: 15ch;
+  color: var(--color-ink);
+}
+.hero__lede {
+  margin-top: 20px;
+  max-inline-size: 32ch;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-lede);
+  line-height: 1.45;
+  color: var(--color-ink-2);
+}
+.hero__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.hero__foot {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: baseline;
+  gap: 4px 20px;
+  padding: 0 0 24px;
+  font-size: var(--text-small);
+}
+.hero__note { color: var(--color-muted); }
+.hero__fact { color: var(--color-ink-2); }
+
+/* ── the grained well: twice a page, and nowhere else ────────────────── */
+.well { position: relative; isolation: isolate; background: var(--color-paper-2); }
+.well::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--grain);
+  background-image: var(--grain-img);
+  background-size: 200px 200px;
+}
+
+/* ── what the evening includes ───────────────────────────────────────── */
+.trust { padding: 64px 0; }
+.trust__h { font-size: var(--text-section); max-inline-size: 20ch; }
+.trust__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 32px; }
+.trust__grid li {
+  padding: 0 24px;
+  border-left: var(--rule-hair) solid var(--color-rule);
+  font-size: var(--text-body);
+  color: var(--color-ink-2);
+}
+.trust__grid li:first-child { padding-left: 0; border-left: 0; }
+
+/* ── the wall ────────────────────────────────────────────────────────── */
+.wall { padding: 72px 0 0; }
+.wall__h { font-size: var(--text-section); max-inline-size: 22ch; }
+.wall__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.wall__count { font-size: var(--text-plate); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.wall__bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+  padding-bottom: 8px;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.wall__filter { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.wall__filter a {
+  font-size: var(--text-label);
+  color: var(--color-muted);
+  padding-bottom: 4px;
+  border-bottom: 2px solid transparent;
+  transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+}
+.wall__filter a:hover { color: var(--color-ink-2); }
+.wall__filter a.is-on { color: var(--color-ink); border-bottom-color: var(--color-accent); }
+
+.wall__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap-track);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  padding: 56px 0 32px;
+  padding-inline: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter)));
+  scrollbar-color: var(--color-rule) var(--color-paper);
+}
+html.js .wall__track { cursor: grab; }
+html.js .wall__track.is-drag { cursor: grabbing; scroll-snap-type: none; }
+html.js .wall__track.is-drag * { user-select: none; }
+
+.plate { flex: 0 0 auto; width: var(--plate-w, 340px); scroll-snap-align: start; position: relative; }
+.plate--a { --plate-w: 288px; }
+.plate--b { --plate-w: 352px; }
+.plate--c { --plate-w: 412px; }
+.plate--d { --plate-w: 472px; }
+.plate--low { margin-top: 56px; }
+
+.plate__sum { display: block; cursor: pointer; list-style: none; }
+.plate__sum::-webkit-details-marker { display: none; }
+.plate__sum::marker { content: ""; }
+.plate__stack { display: block; aspect-ratio: 4 / 3; background: var(--color-paper-2); }
+.plate--b .plate__stack,
+.plate--d .plate__stack { aspect-ratio: 3 / 2; }
+.plate__stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.plate__frame {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  border: var(--rule-hair) solid var(--color-rule);
+  background: var(--color-paper-2);
+}
+.plate__empty { font-size: var(--text-small); color: var(--color-muted); text-align: center; max-inline-size: 24ch; }
+
+.plate__body { display: block; padding-top: 16px; }
+.plate__no {
+  display: block;
+  font-size: var(--text-plate);
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.plate.is-lit .plate__no,
+.plate__sum:hover .plate__no,
+.plate__sum:focus-visible .plate__no { color: var(--color-accent); }
+.plate__where { display: block; margin-top: 4px; font-size: var(--text-plate); color: var(--color-muted); }
+.plate__title {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-title);
+  line-height: 1.1;
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.plate__meta { display: block; margin-top: 8px; font-size: var(--text-small); color: var(--color-muted); }
+.plate__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; margin-top: 12px; }
+.plate__from { font-size: var(--text-plate); color: var(--color-muted); }
+.plate__mad {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: var(--text-price);
+  line-height: 1;
+  color: var(--color-ink);
+  font-variant-numeric: tabular-nums;
+}
+.plate__unit { font-size: var(--text-title); color: var(--color-muted); }
+.plate__eur { flex-basis: 100%; font-size: var(--text-small); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+
+.plate__in { margin-top: 16px; padding-top: 16px; border-top: var(--rule-hair) solid var(--color-rule); }
+.plate__h { font-size: var(--text-small); color: var(--color-muted); }
+.plate__h + .inc { margin-top: 8px; }
+.inc { display: grid; gap: 8px; margin-top: 16px; font-size: var(--text-in); color: var(--color-ink-2); }
+.inc + .plate__h { margin-top: 16px; }
+.inc li { position: relative; padding-left: 16px; }
+.inc li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 8px;
+  height: var(--rule-hair);
+  background: var(--color-accent-deep);
+}
+.plate__note { margin-top: 16px; font-size: var(--text-small); color: var(--color-muted); }
+
+.plate.is-dim { opacity: 0.22; }
+html.js .plate { transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-long) var(--ease-out); }
+html.js .plate.is-tray { opacity: 0.001; transform: translateY(10px); }
+
+/* ── three stages ────────────────────────────────────────────────────── */
+.steps { padding: 80px 0; }
+.steps__h { font-size: var(--text-section); }
+.steps__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px; }
+.steps__grid li {
+  padding: 0 24px;
+  border-left: var(--rule-hair) solid var(--color-rule);
+}
+.steps__grid li:first-child { padding-left: 0; border-left: 0; }
+.steps__n {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: var(--text-figure);
+  line-height: 1;
+  color: var(--color-muted);
+  font-variant-numeric: tabular-nums;
+}
+.steps__t { margin-top: 8px; font-size: var(--text-title); font-weight: 400; }
+.steps__p { margin-top: 8px; color: var(--color-ink-2); max-width: 320px; }
+
+/* ── four destinations ───────────────────────────────────────────────── */
+.dest { padding: 80px 0; }
+.dest__h { font-size: var(--text-section); }
+.dest__lede {
+  margin-top: 16px;
+  max-width: 600px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-lede);
+  color: var(--color-ink-2);
+}
+.dest__list { margin-top: 40px; border-top: var(--rule-hair) solid var(--color-rule); }
+.dest__row {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 24px;
+  padding: 24px 0;
+  border-bottom: var(--rule-hair) solid var(--color-rule);
+}
+.dest__name { font-size: var(--text-title); font-weight: 400; }
+.dest__n { margin-top: 4px; font-size: var(--text-small); color: var(--color-muted); }
+.dest__copy { color: var(--color-ink-2); max-width: 680px; }
+
+/* ── reviews ─────────────────────────────────────────────────────────── */
+.reviews { padding: 56px 0; border-top: var(--rule-hair) solid var(--color-rule); }
+.reviews__in { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.reviews__mark { width: 96px; height: 96px; object-fit: contain; filter: grayscale(1); }
+.reviews__link {
+  font-size: var(--text-body);
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color var(--dur-micro) var(--ease-out);
+}
+.reviews__link:hover { color: var(--color-accent); }
+
+/* ── the tray ────────────────────────────────────────────────────────── */
+.tray__in { padding: 72px 0; }
+.tray__h { font-size: var(--text-section); max-inline-size: 20ch; }
+.tray__p {
+  margin-top: 16px;
+  max-width: 520px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-lede);
+  color: var(--color-ink-2);
+}
+.tray__act { margin-top: 28px; }
+.tray__replies { margin-top: 16px; font-size: var(--text-small); color: var(--color-muted); }
+.tray__count {
+  margin-top: 40px;
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: var(--text-figure);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
+  color: var(--color-ink);
+}
+
+/* ── footer ──────────────────────────────────────────────────────────── */
+.foot { border-top: var(--rule-hair) solid var(--color-rule); padding: 56px 0 40px; }
+.foot__brand {
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: var(--text-foot-brand);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+.foot__tagline {
+  margin-top: 12px;
+  max-width: 420px;
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-lede);
+  color: var(--color-ink-2);
+}
+.foot__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 40px;
+}
+.foot__t { font-size: var(--text-small); color: var(--color-muted); }
+.foot__col ul { margin-top: 12px; display: grid; gap: 8px; }
+.foot__col a, .foot__col p { font-size: var(--text-label); color: var(--color-muted); }
+.foot__col a { transition: color var(--dur-micro) var(--ease-out); }
+.foot__col a:hover { color: var(--color-accent); }
+.foot__mark { width: 96px; height: 96px; object-fit: contain; margin-top: 16px; filter: grayscale(1); }
+.foot__ice, .foot__mad { margin-top: 24px; font-size: var(--text-small); color: var(--color-muted); max-width: 720px; }
+.foot__count {
+  margin-top: 24px;
+  font-family: var(--font-display);
+  font-weight: 200;
+  font-size: var(--text-figure);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.04;
+  color: var(--color-ink);
+  max-width: 20ch;
+}
+.foot__legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 24px;
+  font-size: var(--text-small);
+  color: var(--color-muted);
+}
+.foot__legal > * + * { margin-left: 16px; padding-left: 16px; border-left: var(--rule-hair) solid var(--color-rule); }
+.foot__legal a { transition: color var(--dur-micro) var(--ease-out); }
+.foot__legal a:hover { color: var(--color-accent); }
+
+/* ── the wall becomes a column, and the page settles ─────────────────── */
+@media (max-width: 900px) {
+  .trust__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 0; }
+  .trust__grid li:nth-child(odd) { padding-left: 0; border-left: 0; }
+  .steps__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .steps__grid li { padding: 0; border-left: 0; }
+  .dest__row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .foot__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+
+@media (max-width: 720px) {
+  html.js .nav { position: relative; background: var(--color-paper); }
+  html.js .nav.is-solid { border-bottom-color: transparent; }
+}
+
+@media (max-width: 640px) {
+  .trust { padding: 48px 0; }
+  .wall { padding: 56px 0 0; }
+  .wall__track {
+    display: block;
+    overflow-x: visible;
+    scroll-snap-type: none;
+    padding: 32px var(--gutter) 24px;
+    cursor: default;
+  }
+  html.js .wall__track { cursor: default; }
+  .plate { width: auto; }
+  .plate--low { margin-top: 0; }
+  .plate + .plate { margin-top: 40px; }
+  .steps, .dest { padding: 56px 0; }
+  .tray__in { padding: 56px 0; }
+}
+
+/* ── reduced motion: no mask, no lag, no drag — every print in its colour */
+@media (prefers-reduced-motion: reduce) {
+  html.js .print__base { display: none; }
+  html.js .print__lit { clip-path: none; -webkit-mask-image: none; mask-image: none; }
+  html.js .plate, html.js .plate.is-tray { opacity: 1; transform: none; transition: none; }
+  .plate.is-dim { opacity: 0.22; }
+  .wall__track { scroll-snap-type: none; }
+  html.js .wall__track { cursor: default; }
+}
+</style>
+<script>
+/* scripting on: the print goes black-and-white and the lamp takes over; if any script fails, the page falls back to colour prints */
+document.documentElement.classList.add('js');
+window.addEventListener('error', function (e) { if (e.target === window) { document.documentElement.classList.remove('js'); } });
+</script>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <div class="nav__top">
+      <a class="nav__brand" href="#top">Explorania</a>
+      <div class="nav__meta">
+        <ul class="nav__set" aria-label="Languages">
+          <li>EN</li><li>FR</li><li>ES</li><li>IT</li>
+        </ul>
+        <ul class="nav__set" aria-label="Currencies">
+          <li>EUR</li><li>MAD</li><li>GBP</li><li>USD</li>
+        </ul>
+        <a class="btn btn--sm" href="https://wa.me/212680892576">WhatsApp us</a>
+      </div>
+    </div>
+    <nav class="nav__links" aria-label="Excursions and destinations">
+      <a href="#wall">All excursions</a>
+      <a href="#wall" data-filter="balloon">Balloon</a>
+      <a href="#wall" data-filter="paragliding">Paragliding</a>
+      <a href="#wall" data-filter="desert">Desert</a>
+      <a href="#wall" data-filter="day">Day trips</a>
+      <a href="#wall" data-filter="multi">Multi-day</a>
+      <a href="#wall" data-filter="experiences">Experiences</a>
+      <a href="#wall" data-filter="private">Private tours</a>
+      <a href="#destinations">Destinations</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── the hero print: the safelight on the Agafay sunset ───────────── -->
+  <section class="hero" aria-labelledby="hero-h">
+    <span class="hero__stack print__stack is-lit" data-print="hero">
+      <img class="print__base" src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="" width="1200" height="800" fetchpriority="high" decoding="async">
+      <img class="print__lit" src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="Camels and a camp on the Agafay desert at sunset" width="1200" height="800" fetchpriority="high" decoding="async">
+    </span>
+    <span class="hero__scrim" aria-hidden="true"></span>
+    <div class="wrap hero__in">
+      <h1 class="hero__title" id="hero-h">EXCURSIONS AT THEIR REAL PRICE.</h1>
+      <p class="hero__lede">Twenty-one Morocco trips, seventeen prints, and the price of each on the card.</p>
+      <p class="hero__act">
+        <a class="btn" href="#wall">See the 21 prices</a>
+        <a class="btn btn--outline" href="https://wa.me/212680892576">WhatsApp us</a>
+      </p>
+    </div>
+    <div class="wrap hero__foot">
+      <p class="hero__note">Move the light.</p>
+      <p class="hero__fact">Agafay sunset camel ride with dinner and show, 270 MAD per person</p>
+    </div>
+  </section>
+
+  <!-- ── what the evening includes ─────────────────────────────────────── -->
+  <section class="well trust" aria-labelledby="trust-h">
+    <div class="wrap">
+      <h2 class="trust__h" id="trust-h">What the evening includes</h2>
+      <ul class="trust__grid">
+        <li>No booking fees, pay on the day</li>
+        <li>Free cancellation up to 24h before</li>
+        <li>Hand-picked local experts</li>
+        <li>Fast replies on WhatsApp</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── the wall: 17 prints and 4 empty frames on one track ───────────── -->
+  <section class="wall" id="wall" aria-labelledby="wall-h">
+    <div class="wrap">
+      <div class="wall__head">
+        <h2 class="wall__h" id="wall-h">Seventeen prints and four empty frames</h2>
+        <p class="wall__count" data-count aria-live="polite">21 of 21</p>
+      </div>
+      <div class="wall__bar">
+        <nav class="wall__filter" aria-label="Categories">
+          <a href="#wall" data-filter="all" class="is-on">All 21</a>
+          <a href="#wall" data-filter="balloon">Balloon 1</a>
+          <a href="#wall" data-filter="paragliding">Paragliding 1</a>
+          <a href="#wall" data-filter="desert">Desert 4</a>
+          <a href="#wall" data-filter="day">Day trips 5</a>
+          <a href="#wall" data-filter="multi">Multi-day 7</a>
+          <a href="#wall" data-filter="experiences">Experiences 2</a>
+          <a href="#wall" data-filter="private">Private tours 1</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="wall__track" data-track role="region" aria-label="The wall of prints and empty frames" tabindex="0">
+
+      <!-- 1 · Balloon -->
+      <details class="plate plate--a" data-cat="balloon">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="1">
+            <img class="print__base" src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="" width="1200" height="857" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="A hot air balloon over the Marrakech plain just after sunrise" width="1200" height="857" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">1 / 21</span>
+            <span class="plate__where">Marrakech</span>
+            <span class="plate__title">Hot air balloon flight in Marrakech with hotel transfer</span>
+            <span class="plate__meta">Morning flight. Pickup 04:00 to 05:00 (sunrise) or 06:00 to 07:00 (second flight).</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">650</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €60</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Return transfer from your hotel or riad in Marrakech</li>
+            <li>Traditional Moroccan breakfast</li>
+            <li>The hot air balloon flight (sunrise or second flight)</li>
+          </ul>
+          <p class="plate__h">Options</p>
+          <ul class="inc">
+            <li>Second flight (just after sunrise): ≈ €60 / 650 MAD</li>
+            <li>Sunrise flight (first departure): ≈ €69 / 750 MAD</li>
+          </ul>
+          <p class="plate__note">The driver sends the exact pickup time the evening before.</p>
+        </div>
+      </details>
+
+      <!-- 2 · Paragliding -->
+      <details class="plate plate--b" data-cat="paragliding">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="2">
+            <img class="print__base" src="../assets/photos/tandem-paragliding-lalla-takerkoust-1.jpg" alt="" width="1200" height="2134" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/tandem-paragliding-lalla-takerkoust-1.jpg" alt="A tandem paraglider in the air near Marrakech" width="1200" height="2134" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">2 / 21</span>
+            <span class="plate__where">Near Marrakech</span>
+            <span class="plate__title">Tandem paragliding near Marrakech with hotel transfer</span>
+            <span class="plate__meta">10 to 25 min flight. 2+ people.</span>
+            <span class="plate__price">
+              <span class="plate__mad">600</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €56</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Return transfer from your hotel or riad in Marrakech</li>
+            <li>Tandem paragliding flight with a professional pilot (10 to 25 minutes)</li>
+            <li>GoPro video and photos of your flight</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 3 · Desert -->
+      <details class="plate plate--c plate--low" data-cat="desert">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="3">
+            <img class="print__base" src="../assets/photos/agafay-quad-sunset.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/agafay-quad-sunset.jpg" alt="Quad bikes on the Agafay desert plain at sunset" width="720" height="1280" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">3 / 21</span>
+            <span class="plate__where">Agafay Desert</span>
+            <span class="plate__title">Agafay desert quad, camel ride, dinner and fire show from Marrakech</span>
+            <span class="plate__meta">1 h of quad + 20 min camel ride, with dinner and show; transfers included.</span>
+            <span class="plate__price">
+              <span class="plate__mad">300</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €28</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Return transfer from Marrakech</li>
+            <li>Visit to a cooperative</li>
+            <li>Tea break</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 4 · Desert -->
+      <details class="plate plate--a" data-cat="desert">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="4">
+            <img class="print__base" src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="Camels on the Agafay desert at sunset, a different crop of the hero print" width="1200" height="800" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">4 / 21</span>
+            <span class="plate__where">Agafay Desert</span>
+            <span class="plate__title">Agafay sunset camel ride with dinner and show, meeting point in Marrakech</span>
+            <span class="plate__meta">About 6 hours, 15:00 start.</span>
+            <span class="plate__price">
+              <span class="plate__mad">270</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €25</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Camel ride (20 to 30 min)</li>
+            <li>Traditional Moroccan dinner</li>
+            <li>Live music and show</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 5 · Desert -->
+      <details class="plate plate--d" data-cat="desert">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="5">
+            <img class="print__base" src="../assets/photos/quad-camel-ride-palm-grove-marrakech.jpg" alt="" width="1080" height="1080" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/quad-camel-ride-palm-grove-marrakech.jpg" alt="A quad bike in the Marrakech palm grove" width="1080" height="1080" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">5 / 21</span>
+            <span class="plate__where">Marrakech palm grove</span>
+            <span class="plate__title">Quad bike in the Marrakech palm grove with camel ride and hotel transfer</span>
+            <span class="plate__meta">2 h of quad + 20 min camel ride, plus transfers. 2+ people.</span>
+            <span class="plate__price">
+              <span class="plate__mad">300</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €28</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Return transfer from your hotel or riad in Marrakech</li>
+            <li>2 hours of quad biking (automatic 300 cc quad)</li>
+            <li>Helmet and mask</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 6 · Desert -->
+      <details class="plate plate--b plate--low" data-cat="desert">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="6">
+            <img class="print__base" src="../assets/photos/agafay-desert-buggy.jpg" alt="" width="720" height="1280" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/agafay-desert-buggy.jpg" alt="A buggy on the Agafay desert plain" width="720" height="1280" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">6 / 21</span>
+            <span class="plate__where">Agafay Desert</span>
+            <span class="plate__title">Agafay desert buggy, camel ride, dinner and fire show from Marrakech</span>
+            <span class="plate__meta">1 h of buggy + 20 min camel ride, with dinner and show; transfers included.</span>
+            <span class="plate__price">
+              <span class="plate__mad">700</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €65</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Return transfer from Marrakech</li>
+            <li>Visit to a cooperative</li>
+            <li>Tea break</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 7 · Day trips -->
+      <details class="plate plate--c" data-cat="day">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="7">
+            <img class="print__base" src="../assets/photos/ourika-valley-day-trip-lunch-3.jpg" alt="" width="1200" height="1600" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/ourika-valley-day-trip-lunch-3.jpg" alt="The Ourika Valley on the day trip from Marrakech" width="1200" height="1600" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">7 / 21</span>
+            <span class="plate__where">Ourika Valley</span>
+            <span class="plate__title">Ourika Valley day trip from Marrakech</span>
+            <span class="plate__meta">Full day (about 8 h).</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">110</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €10</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Hotel or riad pickup and drop-off (medina riads: nearest point the minibus can reach)</li>
+            <li>Transport by air-conditioned minivan</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 8 · Day trips -->
+      <details class="plate plate--a" data-cat="day">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="8">
+            <img class="print__base" src="../assets/photos/private-essaouira-day-trip-3.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/private-essaouira-day-trip-3.jpg" alt="Essaouira on the day trip from Marrakech" width="1200" height="800" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">8 / 21</span>
+            <span class="plate__where">Essaouira</span>
+            <span class="plate__title">Essaouira day trip from Marrakech</span>
+            <span class="plate__meta">Full day (about 10 h).</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">130</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €12</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Transport by air-conditioned minivan</li>
+            <li>Hotel or riad pickup and drop-off (first option: on request; medina riads: nearest point the minibus can reach)</li>
+            <li>Stop at an argan oil cooperative</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 9 · Day trips -->
+      <details class="plate plate--d plate--low" data-cat="day">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="9">
+            <img class="print__base" src="../assets/photos/ait-benhaddou-ouarzazate-day-trip-3.jpg" alt="" width="1200" height="1600" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/ait-benhaddou-ouarzazate-day-trip-3.jpg" alt="Aït Ben Haddou on the Ouarzazate day trip from Marrakech" width="1200" height="1600" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">9 / 21</span>
+            <span class="plate__where">Ouarzazate and Aït Ben Haddou</span>
+            <span class="plate__title">Ouarzazate and Aït Ben Haddou day trip from Marrakech</span>
+            <span class="plate__meta">Full day.</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">320</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €30</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Transport by air-conditioned minivan</li>
+            <li>Hotel pickup and drop-off (shared trip; medina riads: nearest point the minivan can reach)</li>
+            <li>Local guide (private trip)</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 10 · Day trips -->
+      <details class="plate plate--b" data-cat="day">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="10">
+            <img class="print__base" src="../assets/photos/private-ouzoud-waterfalls-day-trip-3.jpg" alt="" width="1200" height="832" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/private-ouzoud-waterfalls-day-trip-3.jpg" alt="The Ouzoud Waterfalls on the day trip from Marrakech" width="1200" height="832" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">10 / 21</span>
+            <span class="plate__where">Ouzoud Waterfalls</span>
+            <span class="plate__title">Ouzoud Waterfalls day trip with boat ride from Marrakech</span>
+            <span class="plate__meta">Full day (about 10 h).</span>
+            <span class="plate__price">
+              <span class="plate__mad">170</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €16</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Round-trip transport by air-conditioned minibus or van</li>
+            <li>Bilingual driver</li>
+            <li>Hotel pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 11 · Day trips, no photograph -->
+      <details class="plate plate--a" data-cat="day">
+        <summary class="plate__sum">
+          <span class="plate__stack plate__frame print__stack">
+            <span class="plate__empty">No photograph for this trip yet.</span>
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">11 / 21</span>
+            <span class="plate__where">Marrakech medina, from Agadir</span>
+            <span class="plate__title">Day trip from Agadir to Marrakech: guided medina tour</span>
+            <span class="plate__meta">Full day.</span>
+            <span class="plate__price">
+              <span class="plate__mad">440</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €41</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Pickup and drop-off at a hotel in Agadir from our partner’s list</li>
+            <li>Guided tour of Marrakech (Koutoubia, Bahia Palace, Jemaa el-Fna)</li>
+            <li>Air-conditioned transport</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 12 · Experiences -->
+      <details class="plate plate--c plate--low" data-cat="experiences">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="12">
+            <img class="print__base" src="../assets/photos/palmeraie-sunset-camel-ride-1.jpg" alt="" width="1200" height="1800" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/palmeraie-sunset-camel-ride-1.jpg" alt="The Marrakech palm grove on the horse ride" width="1200" height="1800" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">12 / 21</span>
+            <span class="plate__where">Marrakech palm grove</span>
+            <span class="plate__title">Horse ride in the Marrakech palm grove: 1 hour with a guide and transfers</span>
+            <span class="plate__meta">About 2 hours (1 hour in the saddle).</span>
+            <span class="plate__price">
+              <span class="plate__mad">440</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €41</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>1-hour horse ride with a guide</li>
+            <li>Hotel pickup and drop-off by air-conditioned minivan, if you want it (medina riads: nearest point the minivan can reach)</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 13 · Experiences -->
+      <details class="plate plate--b" data-cat="experiences">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="13">
+            <img class="print__base" src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="" width="1200" height="798" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="The Marrakech medina on the private guided tour" width="1200" height="798" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">13 / 21</span>
+            <span class="plate__where">Marrakech medina</span>
+            <span class="plate__title">Private guided tour of Marrakech with a local guide: medina, souks and monuments</span>
+            <span class="plate__meta">About 4 hours, 9:30 am or 2 pm start. Per group, up to 3.</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">800</span>
+              <span class="plate__unit">MAD per group, up to 3</span>
+              <span class="plate__eur">≈ €74</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Private walking tour of about 4 hours</li>
+            <li>Licensed local guide, art historian</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 14 · Private tours -->
+      <details class="plate plate--d" data-cat="private">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="14">
+            <img class="print__base" src="../assets/photos/private-atlas-mountains-day-trip-2.jpg" alt="" width="1200" height="2133" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/private-atlas-mountains-day-trip-2.jpg" alt="The Atlas Mountains near Imlil on the private day trip" width="1200" height="2133" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">14 / 21</span>
+            <span class="plate__where">Imlil and the Atlas Mountains</span>
+            <span class="plate__title">Private Imlil and Atlas Mountains day trip from Marrakech</span>
+            <span class="plate__meta">Full day (about 7 to 9 h). Per group, up to 2. 2+ people.</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">1,390</span>
+              <span class="plate__unit">MAD per group, up to 2</span>
+              <span class="plate__eur">≈ €129</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Private air-conditioned vehicle</li>
+            <li>Pickup and drop-off at your hotel in Marrakech (medina riads: nearest point the vehicle can reach)</li>
+            <li>Local guide in Imlil (about 5 hours with lunch, a 3-hour walk without)</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 15 · Multi-day -->
+      <details class="plate plate--a" data-cat="multi">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="15">
+            <img class="print__base" src="../assets/photos/zagora-desert-2-days-1.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/zagora-desert-2-days-1.jpg" alt="The Zagora desert on the 2-day tour from Marrakech" width="1200" height="800" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">15 / 21</span>
+            <span class="plate__where">Zagora</span>
+            <span class="plate__title">2-day Zagora desert tour from Marrakech: camp night, camel ride, dinner and breakfast</span>
+            <span class="plate__meta">2 days / 1 night.</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">770</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €71</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Hotel or riad pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+            <li>Air-conditioned minibus</li>
+            <li>Bilingual driver and local guide in Zagora</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 16 · Multi-day -->
+      <details class="plate plate--c plate--low" data-cat="multi">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="16">
+            <img class="print__base" src="../assets/photos/merzouga-desert-3-days-1.jpg" alt="" width="1200" height="801" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/merzouga-desert-3-days-1.jpg" alt="The Merzouga dunes on the 3-day Sahara tour" width="1200" height="801" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">16 / 21</span>
+            <span class="plate__where">Merzouga</span>
+            <span class="plate__title">3-day Merzouga Sahara tour from Marrakech: camel ride and desert camp night</span>
+            <span class="plate__meta">3 days / 2 nights.</span>
+            <span class="plate__price">
+              <span class="plate__mad">1,080</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €100</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Hotel or riad pickup and drop-off in Marrakech</li>
+            <li>Night 1 in a hotel in Tinghir</li>
+            <li>Night 2 in a tent at a Merzouga desert camp</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 17 · Multi-day -->
+      <details class="plate plate--b" data-cat="multi">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="17">
+            <img class="print__base" src="../assets/photos/marrakech-to-fes-desert-3-days-2.jpg" alt="" width="1200" height="801" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/marrakech-to-fes-desert-3-days-2.jpg" alt="The road from Marrakech to Fès via Merzouga" width="1200" height="801" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">17 / 21</span>
+            <span class="plate__where">Merzouga and Todra gorges</span>
+            <span class="plate__title">3-day Marrakech to Fès tour via Merzouga: desert camp, camel ride and Todra gorges</span>
+            <span class="plate__meta">3 days / 2 nights, ends in Fès.</span>
+            <span class="plate__price">
+              <span class="plate__mad">1,060</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €98</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Pickup at your hotel or riad in Marrakech</li>
+            <li>Air-conditioned minibus (8 or 17 seats)</li>
+            <li>One night in a hotel in Tinghir</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 18 · Multi-day, no photograph -->
+      <details class="plate plate--d" data-cat="multi">
+        <summary class="plate__sum">
+          <span class="plate__stack plate__frame print__stack">
+            <span class="plate__empty">No photograph for this trip yet.</span>
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">18 / 21</span>
+            <span class="plate__where">Zagora, Merzouga and Todra gorges</span>
+            <span class="plate__title">4-day Sahara tour from Marrakech: Zagora, Merzouga and the Todra gorges</span>
+            <span class="plate__meta">4 days / 3 nights.</span>
+            <span class="plate__price">
+              <span class="plate__from">From</span>
+              <span class="plate__mad">2,190</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €203</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Hotel or riad pickup and drop-off in Marrakech</li>
+            <li>Three nights: hotel in Zagora, camp in Merzouga, hotel in Tinghir</li>
+            <li>Blankets at the hotels and the camp</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 19 · Multi-day, no photograph -->
+      <details class="plate plate--a plate--low" data-cat="multi">
+        <summary class="plate__sum">
+          <span class="plate__stack plate__frame print__stack">
+            <span class="plate__empty">No photograph for this trip yet.</span>
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">19 / 21</span>
+            <span class="plate__where">Merzouga and Dades Valley, from Fès</span>
+            <span class="plate__title">3-day Fès to Marrakech tour via Merzouga: desert camp, camel ride and Dades Valley</span>
+            <span class="plate__meta">3 days / 2 nights, ends in Marrakech.</span>
+            <span class="plate__price">
+              <span class="plate__mad">1,620</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €150</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Pickup from your accommodation in Fès</li>
+            <li>Drop-off in Marrakech at an accessible location</li>
+            <li>Air-conditioned transport throughout</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 20 · Multi-day, no photograph -->
+      <details class="plate plate--b" data-cat="multi">
+        <summary class="plate__sum">
+          <span class="plate__stack plate__frame print__stack">
+            <span class="plate__empty">No photograph for this trip yet.</span>
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">20 / 21</span>
+            <span class="plate__where">Marrakech medina</span>
+            <span class="plate__title">5 days / 4 nights in a Marrakech medina riad: quad, camel ride and airport transfers</span>
+            <span class="plate__meta">5 days / 4 nights (arrival time depends on your flight).</span>
+            <span class="plate__price">
+              <span class="plate__mad">5,910</span>
+              <span class="plate__unit">MAD per person</span>
+              <span class="plate__eur">≈ €547</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>4 nights at the riad (or similar), bed and breakfast</li>
+            <li>Quad bike excursion in the Palmeraie</li>
+            <li>Camel ride in the Palmeraie</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- 21 · Multi-day, the wall ends on the seven-day print -->
+      <details class="plate plate--d" data-cat="multi">
+        <summary class="plate__sum">
+          <span class="plate__stack print__stack" data-print="21">
+            <img class="print__base" src="../assets/photos/sud-maroc-7-jours-dunes-sahara.jpg" alt="" width="1200" height="795" loading="lazy" decoding="async" draggable="false">
+            <img class="print__lit" src="../assets/photos/sud-maroc-7-jours-dunes-sahara.jpg" alt="The dunes of the Sahara on the 7-day private tour of southern Morocco" width="1200" height="795" loading="lazy" decoding="async" draggable="false">
+          </span>
+          <span class="plate__body">
+            <span class="plate__no">21 / 21</span>
+            <span class="plate__where">Merzouga, Aït Ben Haddou and Todra gorges</span>
+            <span class="plate__title">7-day private tour of southern Morocco from Marrakech: Merzouga desert, Aït Ben Haddou and the Todra gorges</span>
+            <span class="plate__meta">7 days / 6 nights. Per group, up to 2.</span>
+            <span class="plate__price">
+              <span class="plate__mad">8,590</span>
+              <span class="plate__unit">MAD per group, up to 2</span>
+              <span class="plate__eur">≈ €795</span>
+            </span>
+          </span>
+        </summary>
+        <div class="plate__in">
+          <p class="plate__h">What the price covers</p>
+          <ul class="inc">
+            <li>Private transport in an air-conditioned minivan for the whole tour</li>
+            <li>Driver-guide speaking English, French, Spanish or Arabic</li>
+            <li>Private transfers from and to Marrakech Menara Airport</li>
+          </ul>
+        </div>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- ── three stages ──────────────────────────────────────────────────── -->
+  <section class="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <h2 class="steps__h" id="steps-h">How booking works</h2>
+      <ol class="steps__grid">
+        <li>
+          <span class="steps__n">1</span>
+          <h3 class="steps__t">Reserve for free</h3>
+          <p class="steps__p">Pick your date and the number of people. Nothing to pay online.</p>
+        </li>
+        <li>
+          <span class="steps__n">2</span>
+          <h3 class="steps__t">We confirm on WhatsApp</h3>
+          <p class="steps__p">Our team confirms your pickup time and place on WhatsApp.</p>
+        </li>
+        <li>
+          <span class="steps__n">3</span>
+          <h3 class="steps__t">Pay on the day</h3>
+          <p class="steps__p">Enjoy your excursion and pay on the spot, in cash (MAD).</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── four destinations ─────────────────────────────────────────────── -->
+  <section class="dest" id="destinations" aria-labelledby="dest-h">
+    <div class="wrap">
+      <h2 class="dest__h" id="dest-h">Four destinations</h2>
+      <p class="dest__lede">Where our excursions go. Each destination lists its trips, at clear prices.</p>
+      <ul class="dest__list">
+        <li class="dest__row">
+          <div class="dest__label">
+            <h3 class="dest__name">Atlas Mountains</h3>
+            <p class="dest__n">5 excursions</p>
+          </div>
+          <p class="dest__copy">The High Atlas rises just south of Marrakech: Berber villages clinging to the slopes, cool valleys, waterfalls and mountain trails. For an Atlas Mountains day trip from Marrakech, choose the Ourika Valley in a shared minivan, Imlil privately with a local guide, the Ouzoud Waterfalls in the Middle Atlas, or the Tizi n’Tichka road to Aït Ben Haddou. Most leave from your hotel or riad.</p>
+        </li>
+        <li class="dest__row">
+          <div class="dest__label">
+            <h3 class="dest__name">Agafay Desert</h3>
+            <p class="dest__n">3 excursions</p>
+          </div>
+          <p class="dest__copy">A short drive from Marrakech, the Agafay Desert is a landscape of rocky plains and stony plateaus facing the Atlas. People come for the sunset, a camel ride and an evening in a Berber camp.</p>
+        </li>
+        <li class="dest__row">
+          <div class="dest__label">
+            <h3 class="dest__name">Sahara Desert</h3>
+            <p class="dest__n">5 excursions</p>
+          </div>
+          <p class="dest__copy">The Sahara means the tall dunes of Merzouga, nights in a tent and roads that cross the High Atlas. Our 2 to 7 day circuits leave from Marrakech, and one from Fès, with camel rides, a night in a desert camp and, on most, a local guide.</p>
+        </li>
+        <li class="dest__row">
+          <div class="dest__label">
+            <h3 class="dest__name">Marrakech</h3>
+            <p class="dest__n">6 excursions</p>
+          </div>
+          <p class="dest__copy">Marrakech is the medina and its souks, Jemaa el-Fna square, the palaces and the palm grove. Here are the trips and stays we offer in the city and around it: a guided tour, a horse ride, a balloon flight, a riad stay and day trips.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── reviews ───────────────────────────────────────────────────────── -->
+  <section class="reviews" aria-label="Reviews on Trustpilot">
+    <div class="wrap reviews__in">
+      <img class="reviews__mark" src="../assets/trustpilot.png" alt="Trustpilot" width="96" height="96" loading="lazy">
+      <a class="reviews__link" href="https://www.trustpilot.com/" target="_blank" rel="noopener">Reviews on Trustpilot</a>
+    </div>
+  </section>
+
+  <!-- ── the tray ──────────────────────────────────────────────────────── -->
+  <section class="well tray" aria-labelledby="tray-h">
+    <div class="wrap tray__in">
+      <h2 class="tray__h" id="tray-h">Not sure which excursion to choose?</h2>
+      <p class="tray__p">Tell us your dates and what you would like to see. We answer ourselves, and asking commits you to nothing.</p>
+      <p class="tray__act">
+        <a class="btn" href="https://wa.me/212680892576">WhatsApp us</a>
+      </p>
+      <p class="tray__replies">Replies from 9:00 to 22:00, Morocco time.</p>
+      <p class="tray__count">16 trips completed with Explorania since December 2026</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot__brand">Explorania</p>
+    <p class="foot__tagline">Excursions at their real price, paid on the day.</p>
+
+    <div class="foot__grid">
+      <div class="foot__col">
+        <p class="foot__t">Excursions</p>
+        <ul>
+          <li><a href="#wall">All excursions</a></li>
+          <li><a href="#wall" data-filter="balloon">Balloon</a></li>
+          <li><a href="#wall" data-filter="paragliding">Paragliding</a></li>
+          <li><a href="#wall" data-filter="desert">Desert</a></li>
+          <li><a href="#wall" data-filter="day">Day trips</a></li>
+          <li><a href="#wall" data-filter="multi">Multi-day</a></li>
+          <li><a href="#wall" data-filter="experiences">Experiences</a></li>
+          <li><a href="#wall" data-filter="private">Private tours</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+        </ul>
+      </div>
+      <div class="foot__col">
+        <p class="foot__t">Information</p>
+        <ul>
+          <li><a href="#top">About us</a></li>
+          <li><a href="#top">Become a partner</a></li>
+          <li><a href="mailto:contact@explorania.com">Contact</a></li>
+          <li><a href="https://www.trustpilot.com/" target="_blank" rel="noopener">Reviews on Trustpilot</a></li>
+        </ul>
+        <img class="foot__mark" src="../assets/trustpilot.png" alt="Trustpilot" width="96" height="96" loading="lazy">
+      </div>
+      <div class="foot__col">
+        <p class="foot__t">Talk to us</p>
+        <ul>
+          <li><a href="https://wa.me/212680892576">WhatsApp us</a></li>
+          <li><p>Replies from 9:00 to 22:00, Morocco time</p></li>
+          <li><a href="tel:+212680892576">+212 6 80 89 25 76</a></li>
+          <li><a href="mailto:contact@explorania.com">contact@explorania.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot__ice">Explorania is run by Mohamed Sabouh, auto-entrepreneur registered in Morocco (ICE 003718634000030).</p>
+    <p class="foot__count">16 trips completed with Explorania since December 2026</p>
+    <p class="foot__mad">Prices are set in Moroccan dirhams (MAD). Other currencies are converted as a guide.</p>
+    <div class="foot__legal">
+      <span>© 2026 Explorania</span>
+      <a href="#top">Terms of booking</a>
+      <a href="#top">Privacy policy</a>
+      <a href="#top">Cookie policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement, win = window;
+  root.classList.add('js');
+
+  var reduce = false;
+  try { reduce = !!(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+
+  var plates = [].slice.call(doc.querySelectorAll('details.plate'));
+  var track = doc.querySelector('[data-track]');
+  var countEl = doc.querySelector('[data-count]');
+  var filters = [].slice.call(doc.querySelectorAll('[data-filter]'));
+  var stacks = [].slice.call(doc.querySelectorAll('.print__stack[data-print]'));
+  var hosts = stacks.map(function (s) { return s.closest ? s.closest('.plate') : null; });
+  var heroStack = doc.querySelector('.hero .print__stack[data-print]');
+
+  /* ── the nav stands on the ground once the print leaves ─────────────── */
+  try {
+    var nav = doc.querySelector('.nav'), hero = doc.querySelector('.hero');
+    if (nav && hero && 'IntersectionObserver' in win) {
+      new IntersectionObserver(function (es) {
+        nav.classList.toggle('is-solid', !es[0].isIntersecting);
+      }, { rootMargin: '-64px 0px 0px 0px' }).observe(hero);
+    }
+  } catch (e) {}
+
+  /* ── the wall: one card open at a time ──────────────────────────────── */
+  plates.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (!d.open) return;
+      plates.forEach(function (o) { if (o !== d && o.open) { o.open = false; } });
+      rectsDirty = true;
+      wake();
+    });
+  });
+
+  /* ── the filter line and its counter ────────────────────────────────── */
+  function applyFilter(cat) {
+    var n = 0;
+    plates.forEach(function (p) {
+      var on = cat === 'all' || p.getAttribute('data-cat') === cat;
+      p.classList.toggle('is-dim', !on);
+      if (on) { n++; }
+    });
+    if (countEl) { countEl.textContent = n + ' of ' + plates.length; }
+    filters.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('data-filter') === cat); });
+    rectsDirty = true;
+    wake();
+  }
+  filters.forEach(function (a) {
+    a.addEventListener('click', function (ev) {
+      var cat = a.getAttribute('data-filter');
+      if (!cat) return;
+      ev.preventDefault();
+      applyFilter(cat);
+      if (track && a.closest('.foot') === null && win.matchMedia('(max-width: 640px)').matches) { /* keep the reader on the column */ }
+    });
+  });
+
+  /* ── the safelight: 260px amber radial mask, lerped 0.14 per frame ──── */
+  var LIGHT_R = 220, LERP = 0.14;
+  var states = new Map();
+  var rects = [];
+  var rectsDirty = true;
+  var ptr = null;
+  var keyEl = null, keyX = 0, keyY = 0;
+  var hold = null, moved = false;
+  var raf = 0, onscreen = true;
+
+  function measure() {
+    rects = stacks.map(function (s) {
+      var r = s.getBoundingClientRect();
+      return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height };
+    });
+    rectsDirty = false;
+  }
+
+  function targets() {
+    var map = new Map(), i, k, rc, dx, dy, d, cands = [];
+    if (!moved && !ptr && !keyEl && !hold && heroStack) {
+      var hi0 = stacks.indexOf(heroStack);
+      if (hi0 > -1) {
+        rc = rects[hi0];
+        map.set(heroStack, { x: rc.w * 0.66, y: rc.h * 0.42 });
+      }
+    }
+    if (ptr) {
+      for (i = 0; i < stacks.length; i++) {
+        rc = rects[i];
+        if (!rc.w || !rc.h) continue;
+        dx = Math.max(rc.l - ptr.x, 0, ptr.x - rc.r);
+        dy = Math.max(rc.t - ptr.y, 0, ptr.y - rc.b);
+        d = dx * dx + dy * dy;
+        if (d <= LIGHT_R * LIGHT_R) cands.push([d, i]);
+      }
+      cands.sort(function (a, b) { return a[0] - b[0]; });
+      for (k = 0; k < Math.min(2, cands.length); k++) {
+        i = cands[k][1];
+        rc = rects[i];
+        map.set(stacks[i], { x: ptr.x - rc.l, y: ptr.y - rc.t });
+      }
+    }
+    if (keyEl && !map.has(keyEl)) {
+      map.set(keyEl, { x: keyX, y: keyY });
+    }
+    if (hold && !map.has(hold.el)) {
+      map.set(hold.el, { x: hold.x, y: hold.y });
+    }
+    return map;
+  }
+
+  function frame() {
+    raf = 0;
+    if (rectsDirty) { measure(); }
+    var tg = targets(), moving = false, drop = [];
+    tg.forEach(function (t, el) {
+      var s = states.get(el);
+      if (!s) { s = { x: t.x, y: t.y }; states.set(el, s); el.classList.add('is-lit'); }
+      s.x += (t.x - s.x) * LERP;
+      s.y += (t.y - s.y) * LERP;
+      if (Math.abs(t.x - s.x) > 0.5 || Math.abs(t.y - s.y) > 0.5) { moving = true; }
+      el.style.setProperty('--lx', s.x.toFixed(1) + 'px');
+      el.style.setProperty('--ly', s.y.toFixed(1) + 'px');
+      var h = hosts[stacks.indexOf(el)];
+      if (h) { h.classList.add('is-lit'); }
+    });
+    states.forEach(function (s, el) { if (!tg.has(el)) { drop.push(el); } });
+    drop.forEach(function (el) {
+      states.delete(el);
+      el.classList.remove('is-lit');
+      var h = hosts[stacks.indexOf(el)];
+      if (h) { h.classList.remove('is-lit'); }
+    });
+    if (moving) { wake(); }
+  }
+
+  function wake() {
+    if (reduce || raf || doc.hidden || !onscreen) { return; }
+    raf = win.requestAnimationFrame(frame);
+  }
+
+  function refresh() {
+    rectsDirty = true;
+    if (states.size || ptr) { wake(); }
+  }
+
+  if (!reduce) {
+    /* the lamp is seeded on the camels before the first pointer move */
+    measure();
+    if (heroStack) {
+      var hidx = stacks.indexOf(heroStack);
+      if (hidx > -1) {
+        var hr = rects[hidx];
+        states.set(heroStack, { x: hr.w * 0.66, y: hr.h * 0.42 });
+        heroStack.style.setProperty('--lx', (hr.w * 0.66).toFixed(1) + 'px');
+        heroStack.style.setProperty('--ly', (hr.h * 0.42).toFixed(1) + 'px');
+      }
+    }
+
+    doc.addEventListener('pointermove', function (ev) {
+      if (ev.pointerType === 'touch' && ev.isPrimary === false) { return; }
+      ptr = { x: ev.clientX, y: ev.clientY };
+      moved = true;
+      wake();
+    }, { passive: true });
+
+    doc.addEventListener('pointerdown', function (ev) {
+      if (ev.pointerType === 'touch') {
+        var st = ev.target && ev.target.closest ? ev.target.closest('.print__stack[data-print]') : null;
+        if (!st) { return; }
+        if (rectsDirty) { measure(); }
+        var i = stacks.indexOf(st);
+        if (i < 0) { return; }
+        var rc = rects[i];
+        ptr = { x: ev.clientX, y: ev.clientY };
+        moved = true;
+        hold = { el: st, x: ev.clientX - rc.l, y: ev.clientY - rc.t };
+        win.setTimeout(function () { hold = null; ptr = null; wake(); }, 1500);
+        wake();
+        return;
+      }
+      ptr = { x: ev.clientX, y: ev.clientY };
+      moved = true;
+      wake();
+    }, { passive: true });
+
+    doc.addEventListener('pointerleave', function () { ptr = null; keyEl = null; hold = null; wake(); });
+    win.addEventListener('blur', function () { ptr = null; wake(); });
+
+    /* keyboard: tabbing across the wall develops each print in turn */
+    doc.addEventListener('focusin', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) { return; }
+      var st = t.closest('.print__stack[data-print]');
+      if (!st) {
+        var host = t.closest('.plate, .hero');
+        if (host) { st = host.querySelector('.print__stack[data-print]'); }
+      }
+      if (!st) { keyEl = null; wake(); return; }
+      if (rectsDirty) { measure(); }
+      var i = stacks.indexOf(st);
+      if (i < 0) { return; }
+      keyEl = st;
+      keyX = rects[i].w / 2;
+      keyY = rects[i].h / 2;
+      moved = true;
+      wake();
+    }, true);
+
+    win.addEventListener('scroll', refresh, { passive: true });
+    win.addEventListener('resize', refresh);
+    win.addEventListener('load', refresh);
+    doc.addEventListener('visibilitychange', function () { if (!doc.hidden) { wake(); } });
+
+    if ('IntersectionObserver' in win) {
+      var gate = new IntersectionObserver(function (es) {
+        onscreen = es.some(function (e) { return e.isIntersecting; });
+        if (onscreen) { wake(); }
+      }, { threshold: 0.01 });
+      [hero, track].forEach(function (n) { if (n) { gate.observe(n); } });
+
+      /* the prints rise once as they enter the tray */
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) { return; }
+          e.target.classList.remove('is-tray');
+          io.unobserve(e.target);
+        });
+      }, { rootMargin: '0px 0px -6% 0px' });
+      plates.forEach(function (p) { p.classList.add('is-tray'); io.observe(p); });
+    }
+  }
+
+  /* ── the wall pans: native scroll, plus pointer drag with capture ────── */
+  var drag = null, suppress = false, glideRaf = 0;
+
+  function stopGlide() {
+    if (glideRaf) { win.cancelAnimationFrame(glideRaf); glideRaf = 0; }
+    if (track) { track.classList.remove('is-drag'); }
+  }
+
+  function glide(v) {
+    if (reduce || !track) { return; }
+    var step = function () {
+      glideRaf = 0;
+      if (Math.abs(v) < 0.4) { track.classList.remove('is-drag'); return; }
+      track.scrollLeft += v;
+      v *= 0.94;
+      glideRaf = win.requestAnimationFrame(step);
+    };
+    glideRaf = win.requestAnimationFrame(step);
+  }
+
+  if (track && !reduce) {
+    track.addEventListener('pointerdown', function (ev) {
+      stopGlide();
+      suppress = false;
+      if (ev.pointerType === 'touch' || ev.button !== 0) { return; }
+      if (track.scrollWidth <= track.clientWidth + 1) { return; }
+      drag = { id: ev.pointerId, x: ev.clientX, left: track.scrollLeft, moved: false, v: 0, last: ev.clientX, t: performance.now(), cap: false };
+    });
+    track.addEventListener('pointermove', function (ev) {
+      if (!drag || ev.pointerId !== drag.id) { return; }
+      var dx = ev.clientX - drag.x;
+      if (!drag.moved && Math.abs(dx) > 4) {
+        drag.moved = true;
+        try { track.setPointerCapture(ev.pointerId); drag.cap = true; } catch (e) {}
+        track.classList.add('is-drag');
+      }
+      if (!drag.moved) { return; }
+      ev.preventDefault();
+      var now = performance.now(), dt = Math.max(now - drag.t, 1);
+      drag.v = -(ev.clientX - drag.last) / dt * 16;
+      drag.last = ev.clientX;
+      drag.t = now;
+      track.scrollLeft = drag.left - dx;
+    });
+    function endDrag(ev) {
+      if (!drag || (ev && ev.pointerId !== undefined && ev.pointerId !== drag.id)) { return; }
+      var d = drag;
+      drag = null;
+      if (d.cap) { try { track.releasePointerCapture(d.id); } catch (e) {} }
+      if (!d.moved) { return; }
+      suppress = true;
+      win.setTimeout(function () { suppress = false; }, 80);
+      if (Math.abs(d.v) > 0.6) { glide(d.v); } else { track.classList.remove('is-drag'); }
+    }
+    track.addEventListener('pointerup', endDrag);
+    track.addEventListener('pointercancel', endDrag);
+    track.addEventListener('wheel', function () { stopGlide(); suppress = false; }, { passive: true });
+    track.addEventListener('click', function (ev) {
+      if (!suppress) { return; }
+      suppress = false;
+      ev.preventDefault();
+      ev.stopPropagation();
+    }, true);
+  }
+})();
+</script>
+
+</body>
+</html>

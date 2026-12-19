@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorania: three adventure design directions</title>
+<meta name="description" content="Three interactive home-page directions for Explorania, a Morocco excursions site: a night route map, a WebGL grain field, and a darkroom safelight wall.">
+<style>
+/* Hallmark · shape: the index of the round-two directions, a plain ruled shelf (heading, three numbered entries, the passed-over row, one note) · genre: editorial · theme: none, a shelf of its own · job: choose · deal: manual · hero: left-aligned heading and one sentence over the list · nav: none · footer: none · imagery: none · signature: none · copy: from content-brief.md and ROUND2.md
+ * posture: quiet · axes: plain shelf, no theme · contrast: pass · fold: pass · v2.0.0 */
+:root {
+  --ink: #101418;
+  --ground: #fafbfc;
+  --muted: #5a6570;
+  --rule: #dfe3e8;
+  --accent: #b8420c;
+  --face: system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body { margin: 0; background: var(--ground); color: var(--ink); font-family: var(--face); font-size: 16px; line-height: 1.5; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 56px 24px 72px; }
+h1 { text-wrap: balance; font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -0.015em; margin: 0 0 12px; overflow-wrap: break-word; min-width: 0; }
+.lede { margin: 0 0 40px; color: var(--muted); max-width: 64ch; }
+ol { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+li { border-bottom: 1px solid var(--rule); padding: 24px 0; }
+li a { color: var(--ink); text-decoration: none; font-size: clamp(22px, 2.6vw, 30px); font-weight: 700; letter-spacing: -0.015em; }
+li a:hover { color: var(--accent); }
+li a:active { color: var(--ink); }
+li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.tag { display: inline-block; color: var(--muted); font-size: 14px; margin-bottom: 2px; }
+li p { margin: 8px 0 0; color: var(--muted); max-width: 74ch; }
+li p strong { color: var(--ink); font-weight: 600; }
+h2 { font-size: 15px; font-weight: 600; color: var(--muted); margin: 44px 0 8px; }
+.old { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 15px; }
+.old a { color: var(--muted); }
+.old a:hover { color: var(--ink); }
+.old a:active { color: var(--accent); }
+.old a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.note { margin: 36px 0 0; color: var(--muted); font-size: 14px; max-width: 72ch; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Explorania, three adventure takes</h1>
+  <p class="lede">Same content as before (the brief in <code>content-brief.md</code>), rebuilt around exploration and motion. Each one has a moving, interactive first screen built from the real photos and real data. The plan behind each is in <code>ROUND2.md</code>.</p>
+  <ol>
+    <li>
+      <span class="tag">direction A</span><br>
+      <a href="A-the-ember-line.html">The Ember Line</a>
+      <p><strong>Kiln night map.</strong> Morocco at night with three fires (Marrakech, Agadir, Fès) and 21 ember trails that draw themselves as you scroll; a spark heads each trail, embers drift past your pointer, and the pinned print changes with each waypoint.</p>
+    </li>
+    <li>
+      <span class="tag">direction B</span><br>
+      <a href="B-the-grain-field.html">The Grain Field</a>
+      <p><strong>WebGL grain field.</strong> The hot-air balloon photograph dissolved into ~50,000 real-coloured grains that slowly turn, tilt with your pointer and settle on scroll; below, a sticky price rail re-forms one canvas into each trip’s own photo as you move down the 21.</p>
+    </li>
+    <li>
+      <span class="tag">direction C</span><br>
+      <a href="C-the-safelight-wall.html">The Safelight Wall</a>
+      <p><strong>Darkroom safelight.</strong> The Agafay sunset hangs as a black-and-white print and your pointer is the amber safelight that develops the colour; below, 17 prints and 4 empty frames hang on a draggable wall, each with its price card.</p>
+    </li>
+  </ol>
+
+  <h2>Passed over from round one</h2>
+  <ul class="old">
+    <li><a href="1-the-tariff.html">The Tariff</a></li>
+    <li><a href="2-the-evening-plate.html">The Evening Plate</a></li>
+    <li><a href="3-the-price-poster.html">The Price Poster</a></li>
+    <li><a href="4-the-measured-table.html">The Measured Table</a></li>
+  </ul>
+
+  <p class="note">Serve the project root with any static server so <code>../assets/</code> resolves. Fonts come from Google Fonts and Fontshare; offline the stacks fall back to system faces. Every direction keeps the full content readable with JavaScript off and respects reduced motion.</p>
+</div>
+</body>
+</html>

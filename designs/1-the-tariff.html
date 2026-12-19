@@ -1,0 +1,1399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorania: twenty-one Morocco excursions, priced in dirhams</title>
+<meta name="description" content="Twenty-one Morocco excursions at their real price, paid in cash on the day. Every price lists what it covers. Reserve for free, confirm on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Hanken+Grotesk:wght@400;500&family=DM+Mono:wght@400;500&display=swap">
+<style>
+/* Hallmark · shape: The Tariff, an index-first tariff spine (masthead, four ruled trust cells, 21 ruled rows ascending by dirham, three ruled step rows, four destination columns, one indigo band, ruled footer) · genre: editorial · theme: Loom (dealt 2/3) · job: book · draw: morocco-excursions-priced-trips-3ad5-034fbbd3-2026-12-19-r0 · hero: a left-aligned typographic masthead, no picture, the ink rule and rows 1 to 4 already in the fold · nav: a two-row ruled masthead over a 2px ink rule · footer: a mast, the wordmark over three ruled link columns · imagery: photographs only inside opened rows and four destination squares · signature: the 110 MAD opening row, its figure set at 64px on the ink rule · copy: verbatim
+ * posture: committed · axes: ruled ledger sorted by dirham, no photograph above the fold · contrast: pass · fold: pass · v2.0.0 */
+
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V4 · weakest: H, the tariff head, the filter line and the 2px ink rule all compete for the fold; the head row was cut to one ruled line of labels so the 110 MAD figure stays the loudest thing on the first screen */
+
+/* Hallmark · dismissed 23 · the one indigo band is the theme's stated visual jump at the ask, indigo appears on paper nowhere else but one 48px action and two hover underlines */
+/* Hallmark · dismissed 58 · the content brief puts all 21 titles and their includes lists on this page; the ledger keeps them one open row at a time, copy: verbatim */
+/* Hallmark · dismissed 69 · a tariff prints one price column by nature; no figure is repeated in a second section */
+/* Hallmark · dismissed 42 · the two-row masthead and the three-column mast footer are the shapes the Loom material asks for, named in the stamp */
+/* Hallmark · dismissed 64 · DM Mono is used for one role only, the guide euro figure that compares down the ruled column */
+
+:root {
+  color-scheme: light;
+
+  /* Loom colour: ecru stock, warm black, one deep indigo */
+  --color-paper: #f4f0e6;      /* ecru stock */
+  --color-paper-2: #ece4d5;    /* sand band / well */
+  --color-ink: #1d1713;        /* warm near-black */
+  --color-muted: #5e5650;      /* leads, labels, captions */
+  --color-rule: #cec6b8;       /* 1px rule between rows */
+  --color-accent: #1d3172;     /* deep indigo: button, one band, hover underline */
+  --color-accent-2: #314a94;   /* indigo lightened on hover */
+  --color-accent-ink: #f4f0e6; /* type on indigo */
+
+  /* type */
+  --font-display: "Libre Caslon Display", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", "Segoe UI", system-ui, Arial, sans-serif;
+  --font-outlier: "DM Mono", "Cascadia Mono", Consolas, monospace;
+
+  --text-display: clamp(2.5rem, 5.9375vw, 4.75rem);
+  --text-section: clamp(2rem, 2.5vw, 2.5rem);
+  --text-figure: 2.5rem;
+  --text-figure-lead: 4rem;
+  --text-title: 1.0625rem;
+  --text-body: 1.0625rem;
+  --text-label: 0.875rem;
+  --text-small: 0.75rem;
+
+  /* space scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* lines, masks, measures */
+  --rule-1: 1px solid var(--color-rule);
+  --rule-2: 2px solid var(--color-ink);
+  --line-muted: 1px solid var(--color-muted);
+  --ring-photo: inset 0 0 0 1px rgb(29 23 19 / 0.08);
+  --focus-ring: 3px solid var(--color-accent);
+  --focus-ring-inv: 3px solid var(--color-accent-ink);
+  --container: 1180px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  /* avoid-ai-design-ignore: SD9 — the ecru paper is the dealt Loom theme's stock, pinned by designs/PLAN.md */
+  background: var(--color-paper);
+  caret-color: var(--color-accent);
+  scrollbar-color: var(--color-muted) var(--color-paper);
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--color-ink); }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 1.04;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+.wrap {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--space-5);
+}
+
+:where(a, button, input, select, summary) { -webkit-tap-highlight-color: transparent; }
+
+.skip {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  padding: var(--space-2) var(--space-4);
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip:focus-visible { transform: none; outline: var(--focus-ring); }
+
+/* ── nav: a two-row ruled masthead over a 2px ink rule ─────────────────── */
+.nav { border-bottom: var(--rule-2); background: var(--color-paper); }
+.nav-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  padding-block: var(--space-3) var(--space-2);
+}
+.mark {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  line-height: 1;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+  margin-inline-end: auto;
+  white-space: nowrap;
+}
+.nav-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+}
+.langs, .curs { display: flex; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.langs a, .curs a {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.langs a:hover, .curs a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; }
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  padding-block: 0 var(--space-3);
+}
+.nav-links a {
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-muted);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-thickness: 1px; }
+.nav-links a[aria-current="true"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-accent); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+
+/* ── one action recipe: the indigo square ───────────────────────────────── */
+.act {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-decoration: none;
+  border: 0;
+  border-radius: 0;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.act:hover { background: var(--color-accent-2); }
+.act:active { background: var(--color-ink); }
+.act[disabled], .act:disabled { opacity: 0.45; cursor: not-allowed; }
+.act-nav { padding: var(--space-2) var(--space-4); min-height: 40px; }
+.act-inv { background: var(--color-accent-ink); color: var(--color-accent); }
+.act-inv:hover { background: var(--color-paper-2); color: var(--color-accent); }
+
+.txt-link {
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: none;
+  border-bottom: 2px solid var(--color-ink);
+  padding-bottom: var(--space-1);
+  white-space: nowrap;
+}
+.txt-link:hover { border-bottom-color: var(--color-accent); color: var(--color-accent); }
+
+/* ── masthead: type, no picture ─────────────────────────────────────────── */
+.mast {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-5);
+  padding-block: var(--space-5) var(--space-6);
+}
+.mast-body { grid-column: 1 / span 7; }
+.mast h1 {
+  font-size: var(--text-display);
+  line-height: 1;
+  margin-block-end: var(--space-4);
+}
+.mast-lede {
+  font-size: 1.125rem;
+  color: var(--color-muted);
+  max-width: 44ch;
+  margin-block-end: var(--space-5);
+}
+.mast-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-5);
+}
+.mast-note {
+  grid-column: 10 / span 3;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  line-height: 1.4;
+  align-self: end;
+  border-top: var(--rule-1);
+}
+.mast-note li { padding-block: var(--space-2); border-bottom: var(--rule-1); }
+
+/* ── trust strip: four ruled cells ──────────────────────────────────────── */
+.trust { border-top: var(--rule-1); border-bottom: var(--rule-1); }
+.trust-in {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.trust-in li {
+  padding-block: var(--space-4);
+  padding-inline-end: var(--space-4);
+  font-size: var(--text-label);
+  font-weight: 500;
+  line-height: 1.35;
+}
+.trust-in li + li { padding-inline-start: var(--space-4); border-left: var(--rule-1); }
+
+/* ── the tariff ─────────────────────────────────────────────────────────── */
+.tariff { border-top: var(--rule-2); padding-block: var(--space-5) var(--space-7); }
+.tariff-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-5);
+  margin-block-end: var(--space-2);
+}
+.tariff-head h2 { font-size: var(--text-section); }
+
+.find {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-3);
+  padding-block-end: var(--space-3);
+}
+.fld { display: flex; flex-direction: column; gap: var(--space-1); flex: 1 1 180px; min-width: 0; }
+.fld > span { font-size: var(--text-small); font-weight: 500; color: var(--color-muted); }
+.fld input, .fld select {
+  min-height: 48px;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-paper);
+  border: var(--line-muted);
+  border-radius: 0;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 400;
+}
+.fld input::placeholder { color: var(--color-muted); opacity: 1; }
+.fld input:focus-visible, .fld select:focus-visible { outline: var(--focus-ring); outline-offset: 0; }
+.fld input:disabled, .fld select:disabled { opacity: 0.5; cursor: not-allowed; }
+.find .act { flex: 0 0 auto; }
+
+.ledger-head, .ledger summary {
+  display: grid;
+  grid-template-columns: 72px 88px minmax(0, 1fr) 156px 56px 132px;
+  column-gap: var(--space-3);
+  align-items: baseline;
+}
+.ledger-head {
+  padding-block: var(--space-1) var(--space-2);
+  border-top: var(--rule-1);
+  border-bottom: var(--rule-2);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-muted);
+}
+.ledger-head span:last-child, .ledger .c-mad { text-align: right; }
+
+.ledger { list-style: none; margin: 0; padding: 0; }
+.ledger > li { border-bottom: var(--rule-1); }
+.ledger > li[hidden] { display: none; }
+
+.ledger summary {
+  padding-block: var(--space-2);
+  cursor: pointer;
+  list-style: none;
+}
+.ledger summary::-webkit-details-marker { display: none; }
+.ledger summary:hover .c-trip-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+
+.c-place, .c-cat, .c-len, .c-eur {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  line-height: 1.35;
+}
+.c-trip {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.35;
+  min-width: 0;
+}
+.tog {
+  flex: 0 0 auto;
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-muted);
+  width: 12px;
+}
+.tog::before { content: "+"; }
+details[open] .tog::before { content: "\2212"; }
+details[open] .tog { color: var(--color-accent); }
+.c-eur { font-family: var(--font-outlier); font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; }
+.c-mad { display: block; }
+.mad {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-figure);
+  line-height: 1.04;
+  font-variant-numeric: tabular-nums;
+}
+.mad-of {
+  display: block;
+  font-family: var(--font-body);
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-muted);
+  line-height: 1.3;
+}
+/* the signature: the 110 MAD opening row, its figure set at 64px on the rule */
+.ledger > li:first-child .mad { font-size: var(--text-figure-lead); line-height: 1; }
+.ledger > li:first-child summary { padding-block: var(--space-4) var(--space-3); }
+
+.panel {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-5);
+  padding-block: var(--space-4) var(--space-6);
+  border-top: var(--rule-1);
+}
+.panel-solo { grid-template-columns: minmax(0, 1fr); }
+.thumb { width: 96px; height: 96px; object-fit: cover; box-shadow: var(--ring-photo); }
+.facts-h {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-muted);
+  padding-block-end: var(--space-1);
+}
+.inc { list-style: none; margin: 0; padding: 0; }
+.inc li {
+  font-size: var(--text-label);
+  padding-block: var(--space-2);
+  border-bottom: var(--rule-1);
+  max-width: 62ch;
+}
+.facts-extra { margin-block-start: var(--space-3); }
+.opt { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); padding-block: var(--space-2); border-bottom: var(--rule-1); font-size: var(--text-label); max-width: 62ch; }
+.opt-name { font-weight: 500; }
+.opt-fig { font-family: var(--font-outlier); font-size: var(--text-small); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.fact-line {
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  padding-block: var(--space-2);
+  border-bottom: var(--rule-1);
+  max-width: 62ch;
+  line-height: 1.45;
+}
+.no-match { padding-block: var(--space-5); font-size: var(--text-label); color: var(--color-muted); }
+.no-match[hidden] { display: none; }
+
+/* ── how booking works: three ruled rows ────────────────────────────────── */
+.steps-l { border-top: var(--rule-1); padding-block: var(--space-7); }
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.sec-head { grid-column: 1 / span 4; }
+.sec-head h2 { font-size: var(--text-section); }
+.sec-body { grid-column: 6 / span 7; }
+.steps { list-style: none; margin: 0; padding: 0; border-top: var(--rule-2); }
+.steps li {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+  padding-block: var(--space-4);
+  border-bottom: var(--rule-1);
+}
+.step-no {
+  font-family: var(--font-display);
+  font-size: var(--text-figure);
+  line-height: 1;
+  color: var(--color-muted);
+}
+.steps h3 { font-size: 1.375rem; margin-block-end: var(--space-1); }
+.steps p { font-size: var(--text-label); color: var(--color-muted); max-width: 52ch; }
+
+/* ── destinations: four ruled columns, four squares ─────────────────────── */
+.dest { padding-block: var(--space-7); border-top: var(--rule-1); }
+.dest-head { margin-block-end: var(--space-5); }
+.dest-head h2 { font-size: var(--text-section); margin-block-end: var(--space-2); }
+.dest-head p { font-size: var(--text-label); color: var(--color-muted); }
+.dest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+.dest-col { border-top: var(--rule-2); padding-block-start: var(--space-4); }
+.dest-col img { width: 100%; max-width: 200px; aspect-ratio: 1 / 1; object-fit: cover; margin-block-end: var(--space-4); box-shadow: var(--ring-photo); }
+.dest-col h3 { font-size: 1.5rem; margin-block-end: var(--space-1); }
+.dest-count { font-size: var(--text-small); font-weight: 500; color: var(--color-muted); margin-block-end: var(--space-3); }
+.dest-col p:last-child { font-size: var(--text-label); line-height: 1.5; color: var(--color-ink); }
+
+/* ── the one indigo band ────────────────────────────────────────────────── */
+.ask { background: var(--color-accent); color: var(--color-accent-ink); padding-block: var(--space-8); }
+.ask-in {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-5);
+  align-items: end;
+}
+.ask h2 { grid-column: 1 / span 6; font-size: var(--text-section); color: var(--color-accent-ink); }
+.ask-say { grid-column: 1 / span 5; font-size: var(--text-label); line-height: 1.5; }
+.ask-acts { grid-column: 6 / span 4; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-3); }
+.ask-hrs { font-size: var(--text-small); }
+.ask :focus-visible { outline: var(--focus-ring-inv); outline-offset: 3px; }
+
+/* ── footer: a mast, three ruled columns ────────────────────────────────── */
+.foot { border-top: var(--rule-2); padding-block: var(--space-7) var(--space-6); }
+.foot-mast { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) var(--space-5); margin-block-end: var(--space-6); }
+.foot-mark { width: 48px; height: 48px; object-fit: contain; }
+.foot-word { font-family: var(--font-display); font-size: 2.5rem; line-height: 1; letter-spacing: -0.01em; }
+.foot-tag { font-size: var(--text-label); color: var(--color-muted); margin-block-start: var(--space-1); }
+.foot-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  border-top: var(--rule-1);
+  padding-block-start: var(--space-5);
+}
+.foot-col h3 { font-family: var(--font-body); font-size: var(--text-small); font-weight: 500; color: var(--color-muted); margin-block-end: var(--space-2); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; }
+.foot-col li { border-bottom: var(--rule-1); padding-block: var(--space-2); font-size: var(--text-label); }
+.foot-col a { text-decoration: none; }
+.foot-col a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.foot-tp { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding-block: var(--space-5); border-top: var(--rule-1); margin-block-start: var(--space-5); }
+.foot-tp img { width: 96px; }
+.foot-tp a { font-size: var(--text-label); font-weight: 500; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+.foot-ice { font-size: var(--text-small); color: var(--color-muted); line-height: 1.5; max-width: 70ch; padding-block-end: var(--space-3); }
+.foot-note { font-size: var(--text-small); color: var(--color-muted); padding-block-end: var(--space-4); }
+.foot-legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  align-items: baseline;
+  border-top: var(--rule-1);
+  padding-block-start: var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-muted);
+  list-style: none;
+  margin: 0;
+  padding-inline: 0;
+}
+.foot-legal a { color: var(--color-muted); text-decoration: none; }
+.foot-legal a:hover { color: var(--color-ink); text-decoration: underline; }
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1023px) {
+  .nav-links a { display: none; }
+  .nav-links a.keep { display: inline; }
+  .mast-body { grid-column: 1 / span 12; }
+  .mast-note { grid-column: 1 / span 12; align-self: start; }
+  .sec-head, .sec-body { grid-column: 1 / span 12; }
+  .dest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ask h2, .ask-say, .ask-acts { grid-column: 1 / span 12; }
+}
+
+@media (max-width: 899px) {
+  .trust-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-in li + li { border-left: 0; }
+  .trust-in li:nth-child(even) { padding-inline-start: var(--space-4); border-left: var(--rule-1); }
+  .ledger-head { display: none; }
+  .ledger summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+  .c-trip { flex: 1 1 100%; order: -3; }
+  .c-mad { order: -2; margin-inline-start: auto; }
+  .c-eur { order: -1; }
+  .panel { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+  .panel-solo { display: block; }
+  .facts { flex: 1 1 240px; min-width: 0; }
+  .foot-cols { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 599px) {
+  .dest-grid { grid-template-columns: minmax(0, 1fr); }
+  .steps li { grid-template-columns: 48px minmax(0, 1fr); gap: var(--space-3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#tariff">Skip to the 21 prices</a>
+
+<header class="nav">
+  <div class="wrap">
+    <div class="nav-row">
+      <a class="mark" href="#top">Explorania</a>
+      <div class="nav-meta">
+        <ul class="langs">
+          <li><a href="#">EN</a></li>
+          <li><a href="#">FR</a></li>
+          <li><a href="#">ES</a></li>
+          <li><a href="#">IT</a></li>
+        </ul>
+        <ul class="curs">
+          <li><a href="#">EUR</a></li>
+          <li><a href="#">MAD</a></li>
+          <li><a href="#">GBP</a></li>
+          <li><a href="#">USD</a></li>
+        </ul>
+        <a class="act act-nav" href="https://wa.me/212680892576">WhatsApp us</a>
+      </div>
+    </div>
+    <nav class="nav-links" aria-label="Excursions">
+      <a class="keep" href="#tariff">All excursions</a>
+      <a href="#tariff" data-cat="Balloon">Balloon</a>
+      <a href="#tariff" data-cat="Paragliding">Paragliding</a>
+      <a href="#tariff" data-cat="Desert">Desert</a>
+      <a href="#tariff" data-cat="Day trips">Day trips</a>
+      <a href="#tariff" data-cat="Multi-day">Multi-day</a>
+      <a href="#tariff" data-cat="Experiences">Experiences</a>
+      <a href="#tariff" data-cat="Private tours">Private tours</a>
+      <a class="keep" href="#destinations">Destinations</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="mast wrap" aria-labelledby="mast-h">
+    <div class="mast-body">
+      <h1 id="mast-h">Pay exactly what you see.</h1>
+      <p class="mast-lede">Twenty-one Morocco trips, priced in dirhams, paid in cash on the day.</p>
+      <p class="mast-acts">
+        <a class="act" href="#tariff">See the 21 prices</a>
+        <a class="txt-link" href="https://wa.me/212680892576">WhatsApp us</a>
+      </p>
+    </div>
+    <ul class="mast-note">
+      <li>21 excursions</li>
+      <li>Marrakech 19, Agadir 1, Fès 1</li>
+      <li>≈ EUR is a guide</li>
+      <li>Replies 9:00 to 22:00, Morocco time</li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="trust-h">
+    <h2 class="sr-only" id="trust-h">What every booking includes</h2>
+    <ul class="trust-in wrap">
+      <li>No booking fees, pay on the day</li>
+      <li>Free cancellation up to 24h before</li>
+      <li>Hand-picked local experts</li>
+      <li>Fast replies on WhatsApp</li>
+    </ul>
+  </section>
+
+  <section class="tariff" id="tariff" aria-labelledby="tariff-h">
+    <div class="wrap">
+      <div class="tariff-head">
+        <h2 id="tariff-h">The 21 prices, lowest first</h2>
+      </div>
+
+      <form class="find" role="search" method="get" action="#tariff">
+        <label class="fld">
+          <span>Where to?</span>
+          <input id="where" name="where" type="search" placeholder="Marrakech, Agafay, Fès" autocomplete="off">
+        </label>
+        <label class="fld">
+          <span>Date</span>
+          <input name="date" type="text" placeholder="Any date" autocomplete="off">
+        </label>
+        <label class="fld">
+          <span>Adults</span>
+          <select name="adults">
+            <option>1 adult</option>
+            <option>2 adults</option>
+            <option>3 adults</option>
+            <option>4 adults</option>
+            <option>5 adults</option>
+            <option>6 adults</option>
+            <option>7 adults</option>
+            <option>8 adults</option>
+            <option>9 adults</option>
+            <option>10 adults</option>
+          </select>
+        </label>
+        <button class="act" type="submit">Search</button>
+      </form>
+
+      <div class="ledger-head">
+        <span>Place</span>
+        <span>Category</span>
+        <span>Trip</span>
+        <span>Length</span>
+        <span>≈ EUR</span>
+        <span>MAD</span>
+      </div>
+
+      <ol class="ledger" id="ledger">
+
+        <!-- row 1: 110 MAD -->
+        <li data-search="marrakech day trips ourika valley day trip from marrakech full day about 8 h atlas mountains">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Day trips</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Ourika Valley day trip from Marrakech</span>
+              <span class="c-len">Full day (about 8 h)</span>
+              <span class="c-eur">≈ €10</span>
+              <span class="c-mad"><span class="mad">110</span><span class="mad-of">From</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/ourika-valley-day-trip-lunch-3.jpg" alt="Lunch by the Ourika Valley river" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Hotel or riad pickup and drop-off (medina riads: nearest point the minibus can reach)</li>
+                  <li>Transport by air-conditioned minivan</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 2: 130 MAD -->
+        <li data-search="marrakech day trips essaouira day trip from marrakech full day about 10 h">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Day trips</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Essaouira day trip from Marrakech</span>
+              <span class="c-len">Full day (about 10 h)</span>
+              <span class="c-eur">≈ €12</span>
+              <span class="c-mad"><span class="mad">130</span><span class="mad-of">From</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/private-essaouira-day-trip-3.jpg" alt="Essaouira harbour and ramparts" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Transport by air-conditioned minivan</li>
+                  <li>Hotel or riad pickup and drop-off (first option: on request; medina riads: nearest point the minibus can reach)</li>
+                  <li>Stop at an argan oil cooperative</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 3: 170 MAD -->
+        <li data-search="marrakech day trips ouzoud waterfalls day trip with boat ride from marrakech full day about 10 h">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Day trips</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Ouzoud Waterfalls day trip with boat ride from Marrakech</span>
+              <span class="c-len">Full day (about 10 h)</span>
+              <span class="c-eur">≈ €16</span>
+              <span class="c-mad"><span class="mad">170</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/private-ouzoud-waterfalls-day-trip-3.jpg" alt="The Ouzoud Waterfalls" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Round-trip transport by air-conditioned minibus or van</li>
+                  <li>Bilingual driver</li>
+                  <li>Hotel pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 4: 270 MAD -->
+        <li data-search="marrakech desert agafay sunset camel ride with dinner and show meeting point in marrakech about 6 hours 15:00 start">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Desert</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Agafay sunset camel ride with dinner and show, meeting point in Marrakech</span>
+              <span class="c-len">About 6 hours (15:00 start)</span>
+              <span class="c-eur">≈ €25</span>
+              <span class="c-mad"><span class="mad">270</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="A camel caravan at sunset in the Agafay desert" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Camel ride (20 to 30 min)</li>
+                  <li>Traditional Moroccan dinner</li>
+                  <li>Live music and show</li>
+                </ul>
+                <p class="fact-line">Pickup 15:00, meeting point in Marrakech.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 5: 300 MAD -->
+        <li data-search="marrakech desert agafay desert quad camel ride dinner and fire show from marrakech 1 h of quad 20 min camel ride">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Desert</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Agafay desert quad, camel ride, dinner and fire show from Marrakech</span>
+              <span class="c-len">1 h of quad + 20 min camel ride, with dinner and show; transfers included</span>
+              <span class="c-eur">≈ €28</span>
+              <span class="c-mad"><span class="mad">300</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/agafay-quad-sunset.jpg" alt="Quad biking in the Agafay desert at sunset" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Return transfer from Marrakech</li>
+                  <li>Visit to a cooperative</li>
+                  <li>Tea break</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 6: 300 MAD -->
+        <li data-search="marrakech desert quad bike in the marrakech palm grove with camel ride and hotel transfer 2 h of quad 20 min camel ride">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Desert</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Quad bike in the Marrakech palm grove with camel ride and hotel transfer</span>
+              <span class="c-len">2 h of quad + 20 min camel ride, plus transfers</span>
+              <span class="c-eur">≈ €28</span>
+              <span class="c-mad"><span class="mad">300</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/quad-camel-ride-palm-grove-marrakech.jpg" alt="Quad biking in the Marrakech palm grove" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Return transfer from your hotel or riad in Marrakech</li>
+                  <li>2 hours of quad biking (automatic 300 cc quad)</li>
+                  <li>Helmet and mask</li>
+                </ul>
+                <p class="fact-line">2+ people.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 7: 320 MAD -->
+        <li data-search="marrakech day trips ouarzazate and ait ben haddou day trip from marrakech full day">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Day trips</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Ouarzazate and Aït Ben Haddou day trip from Marrakech</span>
+              <span class="c-len">Full day</span>
+              <span class="c-eur">≈ €30</span>
+              <span class="c-mad"><span class="mad">320</span><span class="mad-of">From</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/ait-benhaddou-ouarzazate-day-trip-3.jpg" alt="Aït Ben Haddou above the valley" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Transport by air-conditioned minivan</li>
+                  <li>Hotel pickup and drop-off (shared trip; medina riads: nearest point the minivan can reach)</li>
+                  <li>Local guide (private trip)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 8: 440 MAD, Agadir: no photograph -->
+        <li data-search="agadir day trips day trip from agadir to marrakech guided medina tour full day">
+          <details>
+            <summary>
+              <span class="c-place">Agadir</span>
+              <span class="c-cat">Day trips</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Day trip from Agadir to Marrakech: guided medina tour</span>
+              <span class="c-len">Full day</span>
+              <span class="c-eur">≈ €41</span>
+              <span class="c-mad"><span class="mad">440</span></span>
+            </summary>
+            <div class="panel panel-solo">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Pickup and drop-off at a hotel in Agadir from our partner’s list</li>
+                  <li>Guided tour of Marrakech (Koutoubia, Bahia Palace, Jemaa el-Fna)</li>
+                  <li>Air-conditioned transport</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 9: 440 MAD -->
+        <li data-search="marrakech experiences horse ride in the marrakech palm grove 1 hour with a guide and transfers about 2 hours">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Experiences</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Horse ride in the Marrakech palm grove: 1 hour with a guide and transfers</span>
+              <span class="c-len">About 2 hours (1 hour in the saddle)</span>
+              <span class="c-eur">≈ €41</span>
+              <span class="c-mad"><span class="mad">440</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/palmeraie-sunset-camel-ride-1.jpg" alt="Camels and palms in the Palmeraie at sunset" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>1-hour horse ride with a guide</li>
+                  <li>Hotel pickup and drop-off by air-conditioned minivan, if you want it (medina riads: nearest point the minivan can reach)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 10: 600 MAD -->
+        <li data-search="marrakech paragliding tandem paragliding near marrakech with hotel transfer 10 to 25 min flight">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Paragliding</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Tandem paragliding near Marrakech with hotel transfer</span>
+              <span class="c-len">10 to 25 min flight</span>
+              <span class="c-eur">≈ €56</span>
+              <span class="c-mad"><span class="mad">600</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/tandem-paragliding-lalla-takerkoust-1.jpg" alt="Tandem paragliding above Lalla Takerkoust" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Return transfer from your hotel or riad in Marrakech</li>
+                  <li>Tandem paragliding flight with a professional pilot (10 to 25 minutes)</li>
+                  <li>GoPro video and photos of your flight</li>
+                </ul>
+                <p class="fact-line">2+ people.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 11: 650 MAD -->
+        <li data-search="marrakech balloon hot air balloon flight in marrakech with hotel transfer morning">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Balloon</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Hot air balloon flight in Marrakech with hotel transfer</span>
+              <span class="c-len">Morning</span>
+              <span class="c-eur">≈ €60</span>
+              <span class="c-mad"><span class="mad">650</span><span class="mad-of">From</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="Hot air balloons over the plain outside Marrakech at sunrise" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Return transfer from your hotel or riad in Marrakech</li>
+                  <li>Traditional Moroccan breakfast</li>
+                  <li>The hot air balloon flight (sunrise or second flight)</li>
+                </ul>
+                <div class="facts-extra">
+                  <p class="facts-h">Options and prices</p>
+                  <p class="opt"><span class="opt-name">Sunrise flight (first departure)</span><span>750 MAD per person</span><span class="opt-fig">≈ €69</span></p>
+                  <p class="opt"><span class="opt-name">Second flight (just after sunrise)</span><span>650 MAD per person</span><span class="opt-fig">≈ €60</span></p>
+                  <p class="fact-line">Pickup 04:00 to 05:00 for the sunrise flight, or 06:00 to 07:00 for the second flight. The driver sends the exact time the evening before.</p>
+                </div>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 12: 700 MAD -->
+        <li data-search="marrakech desert agafay desert buggy camel ride dinner and fire show from marrakech 1 h of buggy">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Desert</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Agafay desert buggy, camel ride, dinner and fire show from Marrakech</span>
+              <span class="c-len">1 h of buggy + 20 min camel ride, with dinner and show; transfers included</span>
+              <span class="c-eur">≈ €65</span>
+              <span class="c-mad"><span class="mad">700</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/agafay-desert-buggy.jpg" alt="A buggy on the stony Agafay plateau" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Return transfer from Marrakech</li>
+                  <li>Visit to a cooperative</li>
+                  <li>Tea break</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 13: 770 MAD -->
+        <li data-search="marrakech multi-day 2-day zagora desert tour from marrakech camp night camel ride dinner and breakfast 2 days 1 night">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Multi-day</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>2-day Zagora desert tour from Marrakech: camp night, camel ride, dinner and breakfast</span>
+              <span class="c-len">2 days / 1 night</span>
+              <span class="c-eur">≈ €71</span>
+              <span class="c-mad"><span class="mad">770</span><span class="mad-of">From</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/zagora-desert-2-days-1.jpg" alt="The Zagora desert road" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Hotel or riad pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+                  <li>Air-conditioned minibus</li>
+                  <li>Bilingual driver and local guide in Zagora</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 14: 800 MAD -->
+        <li data-search="marrakech experiences private guided tour of marrakech with a local guide medina souks and monuments about 4 hours">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Experiences</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Private guided tour of Marrakech with a local guide: medina, souks and monuments</span>
+              <span class="c-len">About 4 hours (9:30 am or 2 pm start)</span>
+              <span class="c-eur">≈ €74</span>
+              <span class="c-mad"><span class="mad">800</span><span class="mad-of">From, per group, up to 3</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="A Marrakech medina street" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Private walking tour of about 4 hours</li>
+                  <li>Licensed local guide, art historian</li>
+                </ul>
+                <p class="fact-line">Per group, up to 3 people. Start at 9:30 am or 2 pm.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 15: 1,060 MAD -->
+        <li data-search="marrakech multi-day 3-day marrakech to fes tour via merzouga desert camp camel ride and todra gorges 3 days 2 nights">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Multi-day</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>3-day Marrakech to Fès tour via Merzouga: desert camp, camel ride and Todra gorges</span>
+              <span class="c-len">3 days / 2 nights, ends in Fès</span>
+              <span class="c-eur">≈ €98</span>
+              <span class="c-mad"><span class="mad">1,060</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/marrakech-to-fes-desert-3-days-2.jpg" alt="The road south of Marrakech towards the desert" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Pickup at your hotel or riad in Marrakech</li>
+                  <li>Air-conditioned minibus (8 or 17 seats)</li>
+                  <li>One night in a hotel in Tinghir</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 16: 1,080 MAD -->
+        <li data-search="marrakech multi-day 3-day merzouga sahara tour from marrakech camel ride and desert camp night 3 days 2 nights">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Multi-day</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>3-day Merzouga Sahara tour from Marrakech: camel ride and desert camp night</span>
+              <span class="c-len">3 days / 2 nights</span>
+              <span class="c-eur">≈ €100</span>
+              <span class="c-mad"><span class="mad">1,080</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/merzouga-desert-3-days-1.jpg" alt="The dunes at Merzouga" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Hotel or riad pickup and drop-off in Marrakech</li>
+                  <li>Night 1 in a hotel in Tinghir</li>
+                  <li>Night 2 in a tent at a Merzouga desert camp</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 17: 1,390 MAD -->
+        <li data-search="marrakech private tours private imlil and atlas mountains day trip from marrakech full day about 7 to 9 h">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Private tours</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>Private Imlil and Atlas Mountains day trip from Marrakech</span>
+              <span class="c-len">Full day (about 7 to 9 h)</span>
+              <span class="c-eur">≈ €129</span>
+              <span class="c-mad"><span class="mad">1,390</span><span class="mad-of">From, per group, up to 2</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/private-atlas-mountains-day-trip-2.jpg" alt="The High Atlas above Imlil" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Private air-conditioned vehicle</li>
+                  <li>Pickup and drop-off at your hotel in Marrakech (medina riads: nearest point the vehicle can reach)</li>
+                  <li>Local guide in Imlil (about 5 hours with lunch, a 3-hour walk without)</li>
+                </ul>
+                <p class="fact-line">Per group, up to 2 people. 2+ people.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 18: 1,620 MAD, Fès: no photograph -->
+        <li data-search="fes multi-day 3-day fes to marrakech tour via merzouga desert camp camel ride and dades valley 3 days 2 nights">
+          <details>
+            <summary>
+              <span class="c-place">Fès</span>
+              <span class="c-cat">Multi-day</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>3-day Fès to Marrakech tour via Merzouga: desert camp, camel ride and Dades Valley</span>
+              <span class="c-len">3 days / 2 nights, ends in Marrakech</span>
+              <span class="c-eur">≈ €150</span>
+              <span class="c-mad"><span class="mad">1,620</span></span>
+            </summary>
+            <div class="panel panel-solo">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Pickup from your accommodation in Fès</li>
+                  <li>Drop-off in Marrakech at an accessible location</li>
+                  <li>Air-conditioned transport throughout</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 19: 2,190 MAD, no photograph -->
+        <li data-search="marrakech multi-day 4-day sahara tour from marrakech zagora merzouga and the todra gorges 4 days 3 nights">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Multi-day</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>4-day Sahara tour from Marrakech: Zagora, Merzouga and the Todra gorges</span>
+              <span class="c-len">4 days / 3 nights</span>
+              <span class="c-eur">≈ €203</span>
+              <span class="c-mad"><span class="mad">2,190</span><span class="mad-of">From</span></span>
+            </summary>
+            <div class="panel panel-solo">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Hotel or riad pickup and drop-off in Marrakech</li>
+                  <li>Three nights: hotel in Zagora, camp in Merzouga, hotel in Tinghir</li>
+                  <li>Blankets at the hotels and the camp</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 20: 5,910 MAD, no photograph -->
+        <li data-search="marrakech multi-day 5 days 4 nights in a marrakech medina riad quad camel ride and airport transfers 5 days 4 nights">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Multi-day</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>5 days / 4 nights in a Marrakech medina riad: quad, camel ride and airport transfers</span>
+              <span class="c-len">5 days / 4 nights (arrival time depends on your flight)</span>
+              <span class="c-eur">≈ €547</span>
+              <span class="c-mad"><span class="mad">5,910</span></span>
+            </summary>
+            <div class="panel panel-solo">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>4 nights at the riad (or similar), bed and breakfast</li>
+                  <li>Quad bike excursion in the Palmeraie</li>
+                  <li>Camel ride in the Palmeraie</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+        </li>
+
+        <!-- row 21: 8,590 MAD -->
+        <li data-search="marrakech multi-day 7-day private tour of southern morocco from marrakech merzouga desert ait ben haddou and the todra gorges 7 days 6 nights">
+          <details>
+            <summary>
+              <span class="c-place">Marrakech</span>
+              <span class="c-cat">Multi-day</span>
+              <span class="c-trip"><span class="tog" aria-hidden="true"></span>7-day private tour of southern Morocco from Marrakech: Merzouga desert, Aït Ben Haddou and the Todra gorges</span>
+              <span class="c-len">7 days / 6 nights</span>
+              <span class="c-eur">≈ €795</span>
+              <span class="c-mad"><span class="mad">8,590</span><span class="mad-of">Per group, up to 2</span></span>
+            </summary>
+            <div class="panel">
+              <img class="thumb" src="../assets/photos/sud-maroc-7-jours-dunes-sahara.jpg" alt="Dunes in the south of Morocco" width="96" height="96" loading="lazy">
+              <div class="facts">
+                <p class="facts-h">What the price covers</p>
+                <ul class="inc">
+                  <li>Private transport in an air-conditioned minivan for the whole tour</li>
+                  <li>Driver-guide speaking English, French, Spanish or Arabic</li>
+                  <li>Private transfers from and to Marrakech Menara Airport</li>
+                </ul>
+                <p class="fact-line">Per group, up to 2 people.</p>
+              </div>
+            </div>
+          </details>
+        </li>
+
+      </ol>
+      <p class="no-match" id="no-match" hidden>No excursion matches that place. Try Marrakech, Agafay, Fès or Agadir.</p>
+      <p class="foot-note">Prices are per person unless the row says per group. The dirham figure is the price; the euro figure is a guide.</p>
+    </div>
+  </section>
+
+  <section class="steps-l" aria-labelledby="steps-h">
+    <div class="wrap two-col">
+      <div class="sec-head">
+        <h2 id="steps-h">How booking works</h2>
+      </div>
+      <div class="sec-body">
+        <ol class="steps">
+          <li>
+            <span class="step-no" aria-hidden="true">1</span>
+            <div>
+              <h3>Reserve for free</h3>
+              <p>Pick your date and the number of people. Nothing to pay online.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">2</span>
+            <div>
+              <h3>We confirm on WhatsApp</h3>
+              <p>Our team confirms your pickup time and place on WhatsApp.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-no" aria-hidden="true">3</span>
+            <div>
+              <h3>Pay on the day</h3>
+              <p>Enjoy your excursion and pay on the spot, in cash (MAD).</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="dest" id="destinations" aria-labelledby="dest-h">
+    <div class="wrap">
+      <div class="dest-head">
+        <h2 id="dest-h">Where our excursions go</h2>
+        <p>Each destination lists its trips, at clear prices.</p>
+      </div>
+      <div class="dest-grid">
+        <article class="dest-col">
+          <img src="../assets/photos/private-atlas-mountains-day-trip-2.jpg" alt="The High Atlas above Imlil" width="200" height="200" loading="lazy">
+          <h3>Atlas Mountains</h3>
+          <p class="dest-count">5 excursions</p>
+          <p>The High Atlas rises just south of Marrakech: Berber villages clinging to the slopes, cool valleys, waterfalls and mountain trails. For an Atlas Mountains day trip from Marrakech, choose the Ourika Valley in a shared minivan, Imlil privately with a local guide, the Ouzoud Waterfalls in the Middle Atlas, or the Tizi n’Tichka road to Aït Ben Haddou. Most leave from your hotel or riad.</p>
+        </article>
+        <article class="dest-col">
+          <img src="../assets/photos/agafay-desert-buggy.jpg" alt="A buggy on the stony Agafay plateau" width="200" height="200" loading="lazy">
+          <h3>Agafay Desert</h3>
+          <p class="dest-count">3 excursions</p>
+          <p>A short drive from Marrakech, the Agafay Desert is a landscape of rocky plains and stony plateaus facing the Atlas. People come for the sunset, a camel ride and an evening in a Berber camp.</p>
+        </article>
+        <article class="dest-col">
+          <img src="../assets/photos/merzouga-desert-3-days-1.jpg" alt="The dunes at Merzouga" width="200" height="200" loading="lazy">
+          <h3>Sahara Desert</h3>
+          <p class="dest-count">5 excursions</p>
+          <p>The Sahara means the tall dunes of Merzouga, nights in a tent and roads that cross the High Atlas. Our 2 to 7 day circuits leave from Marrakech, and one from Fès, with camel rides, a night in a desert camp and, on most, a local guide.</p>
+        </article>
+        <article class="dest-col">
+          <img src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="A street in the Marrakech medina" width="200" height="200" loading="lazy">
+          <h3>Marrakech</h3>
+          <p class="dest-count">6 excursions</p>
+          <p>Marrakech is the medina and its souks, Jemaa el-Fna square, the palaces and the palm grove. Here are the trips and stays we offer in the city and around it: a guided tour, a horse ride, a balloon flight, a riad stay and day trips.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" aria-labelledby="ask-h">
+    <div class="wrap ask-in">
+      <h2 id="ask-h">Not sure which excursion to choose?</h2>
+      <p class="ask-say">Tell us your dates and what you would like to see. We answer ourselves, and asking commits you to nothing.</p>
+      <p class="ask-acts">
+        <a class="act act-inv" href="https://wa.me/212680892576">WhatsApp us</a>
+        <span class="ask-hrs">Replies from 9:00 to 22:00, Morocco time.</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-mast">
+      <img class="foot-mark" src="../assets/brand-mark.webp" alt="" width="48" height="48">
+      <div>
+        <p class="foot-word">Explorania</p>
+        <p class="foot-tag">Excursions at their real price, paid on the day.</p>
+      </div>
+    </div>
+
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h3>Excursions</h3>
+        <ul>
+          <li><a href="#tariff">All excursions</a></li>
+          <li><a href="#tariff">Balloon</a></li>
+          <li><a href="#tariff">Paragliding</a></li>
+          <li><a href="#tariff">Desert</a></li>
+          <li><a href="#tariff">Day trips</a></li>
+          <li><a href="#tariff">Multi-day</a></li>
+          <li><a href="#tariff">Experiences</a></li>
+          <li><a href="#tariff">Private tours</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Information</h3>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Become a partner</a></li>
+          <li><a href="#">Contact</a></li>
+          <li><a href="https://www.trustpilot.com/" target="_blank" rel="noopener">Reviews on Trustpilot</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>Talk to us</h3>
+        <ul>
+          <li><a href="https://wa.me/212680892576">WhatsApp us</a></li>
+          <li>Replies from 9:00 to 22:00, Morocco time</li>
+          <li><a href="tel:+212680892576">+212 6 80 89 25 76</a></li>
+          <li><a href="mailto:contact@explorania.com">contact@explorania.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="foot-tp">
+      <img src="../assets/trustpilot.png" alt="Trustpilot" width="96" height="23" loading="lazy">
+      <a href="https://www.trustpilot.com/" target="_blank" rel="noopener">Reviews on Trustpilot</a>
+    </div>
+
+    <p class="foot-ice">Explorania is run by Mohamed Sabouh, auto-entrepreneur registered in Morocco (ICE 003718634000030).</p>
+    <p class="foot-note">Prices are set in Moroccan dirhams (MAD). Other currencies are converted as a guide.</p>
+
+    <ul class="foot-legal">
+      <li>© 2026 Explorania</li>
+      <li><a href="#">Terms of booking</a></li>
+      <li><a href="#">Privacy policy</a></li>
+      <li><a href="#">Cookie policy</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var field = document.getElementById('where');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('#ledger > li'));
+  var empty = document.getElementById('no-match');
+  if (!field || !rows.length) return;
+
+  function keep(q, cat) {
+    var shown = 0;
+    rows.forEach(function (li) {
+      var hay = li.getAttribute('data-search') || '';
+      var cell = li.querySelector('.c-cat');
+      var own = cell ? cell.textContent.trim().toLowerCase() : '';
+      var hitPlace = !q || hay.indexOf(q) !== -1;
+      var hitCat = !cat || own === cat;
+      var hit = hitPlace && hitCat;
+      li.hidden = !hit;
+      if (hit) shown++;
+    });
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  field.addEventListener('input', function () { keep(field.value.trim().toLowerCase(), ''); });
+
+  var form = field.form;
+  if (form) form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    keep(field.value.trim().toLowerCase(), '');
+  });
+
+  var links = document.querySelectorAll('.nav-links a');
+  Array.prototype.forEach.call(links, function (a) {
+    var cat = a.getAttribute('data-cat');
+    if (!cat) return;
+    a.addEventListener('click', function () {
+      field.value = '';
+      keep('', cat.toLowerCase());
+      Array.prototype.forEach.call(links, function (b) { b.removeAttribute('aria-current'); });
+      a.setAttribute('aria-current', 'true');
+    });
+  });
+})();
+</script>
+</body>
+</html>

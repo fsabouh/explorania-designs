@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorania: a night map of twenty-one Morocco excursions</title>
+<meta name="description" content="Twenty-one excursions drawn as ember trails out of Marrakech, Agadir and Fès. Every price in Moroccan dirhams with what it covers. Reserve for free, confirm on WhatsApp, pay on the day.">
+<link rel="icon" href="../assets/brand-mark.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=boska@500&display=swap">
+<!-- avoid-ai-design-ignore: T2 Geist is the dealt Kiln theme's body face, named in designs/ROUND2.md section A; Boska is its display face -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&display=swap">
+<style>
+/* Hallmark · shape: The Ember Line, a night map of Morocco with the route board pinned beside it (sticky two-row nav, hero headline left over the drawn map right, four trust columns parted by hairlines, the route board, three booking steps, the destinations band, one Trustpilot line, the closing band, ruled footer) · genre: atmospheric · theme: Kiln (dealt 3/3, reduction colourway) · job: book · deal: morocco-excursion-routes-night-2495·034fbbd3·2026-12-19·r0 · hero: left-aligned Boska headline in columns 1 to 6, the night map in columns 7 to 12 with the first trail already burning and the pinned print hanging at its lower right · nav: two rows, wordmark and the language and currency switches above nine real links, sticky, a hairline under it once it leaves the hero · footer: wordmark and tagline beside three link columns over one legal line · imagery: the 17 real JPGs, the four trips without one carry the honest empty state · signature: the cooling trail, white-hot at the spark and oxblood where it began, with the fire it left from still ringed on the map · copy: verbatim from content-brief.md
+ * posture: committed · axes: line-work on oxblood night ground, heat ramp only on the trail · contrast: pass · fold: pass · v2.0.0 */
+
+/* Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V5 · weakest: V, the first screen is line-work and one 300px print, so the map's hand-authored coast, the thirteen rings and the three fires had to be re-cut twice, and the hairlines switched to non-scaling strokes, before the ridge and the city names read at the narrow viewport */
+
+/* Hallmark · waiver 27 motion licence · one scripted motion per page (the trail draw plus the ember canvas in the route section), reduced-motion still: every trail drawn statically, no canvas created, no head dot */
+
+/* Hallmark · dismissed F8 · the thirteen trail rules are one declared scroll behaviour, the trail draw, each stage owning its own named view-timeline so its own trail burns while its own stage arrives; no other scroll pattern on the page */
+
+/* avoid-ai-design-ignore-file: T7 — Boska is served by Fontshare (api.fontshare.com/v2/css?f[]=boska@500, linked in head, not a Google family= URL, which is all the detector reads), and Geist by Google Fonts */
+
+:root {
+  color-scheme: dark;
+
+  /* Kiln, reduction colourway: oxblood night, cream ink, a heat ramp that colours the trail only */
+  --color-paper: #2f0a0b;
+  --color-paper-2: #3b1212;
+  --color-paper-3: #471a17;
+  --color-ink: #f5eee0;
+  --color-ink-2: #dacfbf;
+  --color-muted: #bba794;
+  --color-rule: rgb(245 238 224 / 0.14);
+  --color-rule-2: rgb(245 238 224 / 0.34);
+  --color-accent: #ffb876;
+  --color-accent-ink: #2f0a0b;
+  --color-heat-2: #8a050d;
+  --color-heat-3: #e13b00;
+  --color-heat-4: #ff8a00;
+  --color-heat-5: #ffcf66;
+  --color-heat-6: #fff9db;
+  --color-focus: #ffcf66;
+
+  /* type */
+  --font-display: "Boska", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  --font-body: "Geist", "Segoe UI", system-ui, Arial, sans-serif;
+  --text-hero: clamp(2.25rem, 5.2vw, 3.5rem);
+  --text-stage: clamp(1.875rem, 3.4vw, 2.75rem);
+  --text-title: 1.5rem;
+  --text-figure: 2.125rem;
+  --text-body: 1.0625rem;
+  --text-lede: 1.125rem;
+  --text-label: 0.875rem;
+  --text-foot: 0.9375rem;
+  --text-small: 0.8125rem;
+
+  /* radius, motion, lines */
+  --radius-card: 28px;
+  --radius-well: 16px;
+  --radius-pill: 999px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* measures and surfaces */
+  --container: 1180px;
+  --gutter: 20px;
+  --nav-h: 92px;
+  --shadow-card: 0 50px 90px -30px rgb(12 3 3 / 0.55);
+  --ring-photo: inset 0 0 0 1px rgb(245 238 224 / 0.08);
+  --focus-ring: 3px solid var(--color-focus);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  background: var(--color-paper);
+  caret-color: var(--color-heat-5);
+  scrollbar-color: var(--color-muted) var(--color-paper);
+}
+
+body {
+  overflow-x: clip;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.55;
+}
+
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+
+img { display: block; max-width: 100%; height: auto; }
+
+[hidden] { display: none !important; }
+
+a { color: inherit; text-decoration: none; }
+
+a:active, summary:active { color: var(--color-heat-5); }
+
+:focus-visible { outline: var(--focus-ring); outline-offset: 3px; }
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  margin: 0;
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+p, ul, ol, figure, nav { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+strong { font-weight: 500; }
+
+.wrap {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.label { font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+
+/* ── nav ─────────────────────────────────────────────────────────────── */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: var(--color-paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-short) linear;
+}
+.nav.is-stuck { border-bottom-color: var(--color-rule); }
+.nav__top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 12px 0 8px; }
+.nav__brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; letter-spacing: -0.01em; line-height: 1.1; }
+.nav__meta { display: flex; align-items: center; gap: 20px; }
+.nav__set { display: flex; gap: 8px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+.nav__links { display: flex; flex-wrap: wrap; gap: 4px 16px; padding: 0 0 12px; }
+.nav__links a { font-size: var(--text-label); font-weight: 500; color: var(--color-ink-2); transition: color var(--dur-short) var(--ease-out); }
+.nav__links a:hover { color: var(--color-heat-5); }
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-size: var(--text-body);
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.pill:hover { background: var(--color-heat-5); }
+.pill--ghost { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 1px var(--color-rule-2); transition: color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out); }
+.pill--ghost:hover { background: transparent; color: var(--color-heat-5); box-shadow: inset 0 0 0 1px var(--color-heat-5); }
+.pill--sm { min-height: 40px; padding: 0 16px; font-size: var(--text-label); }
+
+/* ── hero: the night map ─────────────────────────────────────────────── */
+.hero { padding: 24px 0 72px; }
+.hero__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr); gap: 24px; align-items: start; }
+.hero__copy { padding-top: 32px; }
+.hero__map { position: relative; }
+.hero__title { font-size: var(--text-hero); }
+.hero__lede { margin-top: 24px; max-width: 440px; font-size: var(--text-lede); color: var(--color-ink-2); }
+.hero__act { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.hero__read { margin-top: 24px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+
+.mapbox { position: relative; }
+.map { display: block; width: 100%; height: auto; touch-action: pan-y; }
+.map__outline { fill: none; stroke: var(--color-rule); stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.map__atlas { fill: none; stroke: var(--color-rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.map__fire { fill: none; stroke: var(--color-ink); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.map__city { font-family: var(--font-body); font-size: 24px; font-weight: 500; fill: var(--color-ink); }
+.map__ring { fill: none; stroke: var(--color-rule-2); stroke-width: 1.5px; vector-effect: non-scaling-stroke; transition: stroke var(--dur-short) var(--ease-out); }
+.map__ring.is-near { stroke: var(--color-heat-5); }
+.map__hit { fill: transparent; stroke: none; }
+.map__w:hover .map__ring, .map__w:focus-visible .map__ring { stroke: var(--color-heat-5); }
+.map__trail { fill: none; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke var(--dur-long) var(--ease-out); }
+.map__trail.is-hot { stroke: var(--color-heat-6); }
+.map__trail.is-dim { stroke: var(--color-rule); }
+.map__dot { fill: var(--color-heat-6); opacity: 0; }
+.map__note { font-family: var(--font-body); font-size: 21px; font-weight: 500; fill: var(--color-muted); }
+.map__city, .map__note, .map__callout { paint-order: stroke; stroke: var(--color-paper); stroke-width: 6px; stroke-linejoin: round; }
+.map__callout { font-family: var(--font-body); font-size: 24px; font-weight: 500; fill: var(--color-heat-5); opacity: 0; transition: opacity var(--dur-micro) linear; }
+.map__callout.is-on { opacity: 1; }
+.map-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.stop-2 { stop-color: var(--color-heat-2); }
+.stop-4 { stop-color: var(--color-heat-4); }
+.stop-6 { stop-color: var(--color-heat-6); }
+
+.embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+.print {
+  position: absolute;
+  width: 300px;
+  padding: 12px;
+  border-radius: var(--radius-card);
+  background: var(--color-paper-3);
+  box-shadow: var(--shadow-card);
+}
+.print img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-well); }
+.print__cap { margin-top: 12px; }
+.print__t { font-family: var(--font-display); font-size: 1.25rem; font-weight: 500; line-height: 1.08; letter-spacing: -0.01em; }
+.print__p { margin-top: 4px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+.print--hero { right: 8px; bottom: 24px; }
+.print__lead { position: absolute; left: 24px; bottom: 100%; width: 1px; height: 80px; background: var(--color-rule-2); transform-origin: bottom center; transform: rotate(-22deg); }
+
+/* ── what the fire promises ──────────────────────────────────────────── */
+.promises { padding: 24px 0 24px; }
+.sec__h { font-size: clamp(1.75rem, 2.6vw, 2.25rem); }
+.promises__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 32px;
+  border-top: 1px solid var(--color-rule);
+}
+.promises__list li { padding: 24px 20px 0 0; }
+.promises__list li + li { border-left: 1px solid var(--color-rule); padding-left: 20px; }
+.promises__list p { color: var(--color-ink-2); }
+
+/* ── the route board ─────────────────────────────────────────────────── */
+.route { padding: 48px 0 72px; }
+.route__in { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px; align-items: start; }
+.route__map { position: sticky; top: calc(var(--nav-h) + 12px); align-self: start; }
+.print--route {
+  width: 208px;
+  right: -8px;
+  bottom: -16px;
+  padding: 8px;
+  opacity: 1;
+  transition: opacity var(--dur-short) var(--ease-in-out);
+}
+.print--route.is-swapping { opacity: 0; }
+.print--route .print__cap { margin-top: 8px; }
+.print--route .print__t { font-size: var(--text-body); }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-rule);
+}
+.filters a { font-size: var(--text-label); font-weight: 500; color: var(--color-muted); transition: color var(--dur-short) var(--ease-out); }
+.filters a:hover { color: var(--color-heat-5); }
+.filters a[aria-current="true"] { color: var(--color-heat-6); }
+
+.stage { border-top: 1px solid var(--color-rule); padding: 40px 0 8px; }
+.stage + .stage { margin-top: 40px; }
+.stage__name { font-size: var(--text-stage); }
+.stage__fact { margin-top: 12px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+.stage__plate {
+  margin-top: 24px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-card);
+  box-shadow: var(--ring-photo);
+}
+.empty {
+  margin-top: 24px;
+  display: grid;
+  place-items: center;
+  min-height: 132px;
+  padding: 24px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-card);
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--color-muted);
+  text-align: center;
+}
+.trip__in .empty { margin-top: 0; min-height: 120px; }
+
+.stage__trips { margin-top: 32px; }
+.trip { border-top: 1px solid var(--color-rule); }
+.trip:last-child { border-bottom: 1px solid var(--color-rule); }
+.trip summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 24px;
+  align-items: start;
+  padding: 20px 0;
+  cursor: pointer;
+  list-style: none;
+}
+.trip summary::-webkit-details-marker { display: none; }
+.trip__title {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  transition: color var(--dur-short) var(--ease-out);
+}
+.trip summary:hover .trip__title { color: var(--color-heat-5); }
+.trip__meta { display: block; margin-top: 8px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+.trip__price { text-align: right; font-size: var(--text-figure); line-height: 1; }
+.trip__from { display: block; margin-bottom: 4px; font-family: var(--font-body); font-size: var(--text-label); font-weight: 500; line-height: 1.3; color: var(--color-muted); }
+.trip__mad {
+  font-family: var(--font-display);
+  font-size: 1em;
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.trip__unit { display: block; margin-top: 4px; font-family: var(--font-body); font-size: 0.62em; font-weight: 500; line-height: 1.3; color: var(--color-muted); white-space: nowrap; }
+.trip__eur { display: block; margin-top: 4px; font-family: var(--font-body); font-size: 0.62em; font-weight: 400; line-height: 1.3; color: var(--color-muted); }
+
+.trip__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; padding: 0 0 28px; }
+.trip__in--photo { grid-template-columns: minmax(0, 208px) minmax(0, 1fr); }
+.trip__in img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-well); box-shadow: var(--ring-photo); }
+.trip__h { font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+.inc { display: grid; gap: 8px; margin-top: 12px; }
+.inc li { position: relative; padding-left: 16px; color: var(--color-ink-2); }
+.inc li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 4px; height: 1px; background: var(--color-heat-4); }
+.trip__opt { margin-top: 16px; font-size: var(--text-label); color: var(--color-muted); }
+
+/* ── the three things that happen ────────────────────────────────────── */
+.steps { padding: 24px 0 72px; }
+.steps__list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 32px;
+  border-top: 1px solid var(--color-rule);
+}
+.steps__list li { padding-top: 24px; }
+.steps__n { font-family: var(--font-display); font-size: var(--text-figure); font-weight: 500; line-height: 1; color: var(--color-muted); font-variant-numeric: lining-nums tabular-nums; }
+.steps__t { margin-top: 16px; font-size: var(--text-title); }
+.steps__d { margin-top: 8px; color: var(--color-ink-2); }
+
+/* ── four destinations: the first band ───────────────────────────────── */
+.dest { background: var(--color-paper-2); padding: 72px 0; }
+.dest__lede { margin-top: 16px; max-width: 560px; color: var(--color-ink-2); }
+.dest__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 40px; }
+.dest__item { border-top: 1px solid var(--color-rule-2); padding-top: 20px; }
+.dest__item h3 { font-size: var(--text-title); }
+.dest__item p { margin-top: 12px; font-size: var(--text-foot); color: var(--color-ink-2); }
+.dest__c { margin-top: 16px; font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+
+/* ── reviews: one line ───────────────────────────────────────────────── */
+.reviews { padding: 56px 0; }
+.reviews__line { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding-top: 32px; border-top: 1px solid var(--color-rule); }
+.reviews__mark { box-sizing: content-box; width: 96px; height: auto; padding: 8px; background: var(--color-ink); border-radius: 12px; }
+.reviews__link { font-size: var(--text-label); font-weight: 500; color: var(--color-ink-2); transition: color var(--dur-short) var(--ease-out); }
+.reviews__link:hover { color: var(--color-heat-5); }
+
+/* ── the last of the fire: the second band ───────────────────────────── */
+.close { background: var(--color-paper-2); padding: 72px 0; }
+.close__p { margin-top: 16px; max-width: 560px; color: var(--color-ink-2); }
+.close__act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
+.close__note { font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+.close__count { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--color-rule); font-size: var(--text-label); font-weight: 500; color: var(--color-muted); }
+
+/* ── footer ──────────────────────────────────────────────────────────── */
+.foot { border-top: 1px solid var(--color-rule); padding: 56px 0 40px; }
+.foot__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); gap: 24px; }
+.foot__brand { font-family: var(--font-display); font-size: 1.5rem; font-weight: 500; line-height: 1.1; }
+.foot__tag { margin-top: 12px; max-width: 320px; font-size: var(--text-foot); color: var(--color-muted); }
+.foot__t { font-size: var(--text-label); font-weight: 500; color: var(--color-ink-2); }
+.foot__col ul { margin-top: 16px; display: grid; gap: 8px; }
+.foot__col li, .foot__col p { font-size: var(--text-foot); color: var(--color-muted); }
+.foot__col a { transition: color var(--dur-short) var(--ease-out); }
+.foot__col a:hover { color: var(--color-heat-5); }
+.foot__mark { box-sizing: content-box; margin-top: 20px; width: 96px; height: auto; padding: 8px; background: var(--color-ink); border-radius: 12px; }
+.foot__ice { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--color-rule); font-size: var(--text-foot); color: var(--color-muted); }
+.foot__count { margin-top: 8px; font-size: var(--text-label); font-weight: 500; color: var(--color-ink-2); }
+.foot__legal { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: var(--text-small); color: var(--color-muted); }
+.foot__legal a { transition: color var(--dur-short) var(--ease-out); }
+.foot__legal a:hover { color: var(--color-heat-5); }
+
+/* ── the one scroll-linked behaviour: the trail draw ─────────────────── */
+@keyframes trail-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@supports (animation-timeline: view()) {
+  @supports (timeline-scope: --route) {
+    @media (prefers-reduced-motion: no-preference) {
+      /* one behaviour: each trail draws while its own stage arrives, the scope lifting the timelines into the map */
+      .js .route { timeline-scope: --r1, --r2, --r3, --r4, --r5, --r6, --r7, --r8, --r9, --r10, --r11, --r12, --r13; }
+      .js #stage-marrakech { view-timeline-name: --r1; view-timeline-axis: block; }
+      .js #stage-above { view-timeline-name: --r2; view-timeline-axis: block; }
+      .js #stage-agafay { view-timeline-name: --r3; view-timeline-axis: block; }
+      .js #stage-ourika { view-timeline-name: --r4; view-timeline-axis: block; }
+      .js #stage-ouzoud { view-timeline-name: --r5; view-timeline-axis: block; }
+      .js #stage-imlil { view-timeline-name: --r6; view-timeline-axis: block; }
+      .js #stage-aitben { view-timeline-name: --r7; view-timeline-axis: block; }
+      .js #stage-essaouira { view-timeline-name: --r8; view-timeline-axis: block; }
+      .js #stage-zagora { view-timeline-name: --r9; view-timeline-axis: block; }
+      .js #stage-merzouga { view-timeline-name: --r10; view-timeline-axis: block; }
+      .js #stage-mfes { view-timeline-name: --r11; view-timeline-axis: block; }
+      .js #stage-fmar { view-timeline-name: --r12; view-timeline-axis: block; }
+      .js #stage-agadir { view-timeline-name: --r13; view-timeline-axis: block; }
+      .js .t1 { animation: trail-draw 1s linear both; animation-timeline: --r1; animation-range: entry 12% cover 50%; }
+      .js .t2 { animation: trail-draw 1s linear both; animation-timeline: --r2; animation-range: entry 12% cover 50%; }
+      .js .t3 { animation: trail-draw 1s linear both; animation-timeline: --r3; animation-range: entry 12% cover 50%; }
+      .js .t4 { animation: trail-draw 1s linear both; animation-timeline: --r4; animation-range: entry 12% cover 50%; }
+      .js .t5 { animation: trail-draw 1s linear both; animation-timeline: --r5; animation-range: entry 12% cover 50%; }
+      .js .t6 { animation: trail-draw 1s linear both; animation-timeline: --r6; animation-range: entry 12% cover 50%; }
+      .js .t7 { animation: trail-draw 1s linear both; animation-timeline: --r7; animation-range: entry 12% cover 50%; }
+      .js .t8 { animation: trail-draw 1s linear both; animation-timeline: --r8; animation-range: entry 12% cover 50%; }
+      .js .t9 { animation: trail-draw 1s linear both; animation-timeline: --r9; animation-range: entry 12% cover 50%; }
+      .js .t10 { animation: trail-draw 1s linear both; animation-timeline: --r10; animation-range: entry 12% cover 50%; }
+      .js .t11 { animation: trail-draw 1s linear both; animation-timeline: --r11; animation-range: entry 12% cover 50%; }
+      .js .t12 { animation: trail-draw 1s linear both; animation-timeline: --r12; animation-range: entry 12% cover 50%; }
+      .js .t13 { animation: trail-draw 1s linear both; animation-timeline: --r13; animation-range: entry 12% cover 50%; }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .map__dot { display: none; }
+}
+
+/* ── responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .hero__in, .route__in { grid-template-columns: minmax(0, 1fr); }
+  .route__map { position: static; }
+  .hero__copy { padding-top: 16px; }
+  .print--hero { position: static; width: auto; margin-top: 24px; }
+  .print__lead { display: none; }
+  .promises__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promises__list li:nth-child(odd) { border-left: 0; padding-left: 0; }
+  .dest__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot__brand-col { grid-column: 1 / -1; }
+}
+
+@media (max-width: 880px) {
+  .nav { position: static; }
+  .nav__links { gap: 4px 12px; }
+  .steps__list { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .steps__list li { padding-bottom: 20px; border-bottom: 1px solid var(--color-rule); }
+}
+
+@media (max-width: 620px) {
+  :root { --gutter: 16px; }
+  .nav__top { flex-wrap: wrap; gap: 8px; }
+  .nav__meta { gap: 12px; }
+  .hero__act .pill { flex: 1 1 auto; }
+  .trip summary { grid-template-columns: minmax(0, 1fr); }
+  .trip__price { text-align: left; display: flex; align-items: baseline; gap: 8px; }
+  .trip__from, .trip__unit, .trip__eur { display: inline; margin: 0; }
+  .trip__in--photo { grid-template-columns: minmax(0, 1fr); }
+  .promises__list, .dest__grid, .foot__grid { grid-template-columns: minmax(0, 1fr); }
+  .promises__list li + li { border-left: 0; padding-left: 0; border-top: 1px solid var(--color-rule); }
+  .promises__list li:nth-child(odd) { border-top: 1px solid var(--color-rule); }
+  .print--route { position: static; width: auto; margin-top: 16px; }
+}
+
+@media (min-width: 1700px) {
+  :root { --gutter: 48px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <div class="nav__top">
+      <a class="nav__brand" href="#top">Explorania</a>
+      <div class="nav__meta">
+        <ul class="nav__set"><li>EN</li><li>FR</li><li>ES</li><li>IT</li></ul>
+        <ul class="nav__set"><li>EUR</li><li>MAD</li><li>GBP</li><li>USD</li></ul>
+        <a class="pill pill--sm" href="https://wa.me/212680892576">WhatsApp us</a>
+      </div>
+    </div>
+    <nav class="nav__links" aria-label="Excursions and destinations">
+      <a href="#route">All excursions</a>
+      <a href="#stage-above">Balloon</a>
+      <a href="#stage-above">Paragliding</a>
+      <a href="#stage-agafay">Desert</a>
+      <a href="#stage-ourika">Day trips</a>
+      <a href="#stage-zagora">Multi-day</a>
+      <a href="#stage-marrakech">Experiences</a>
+      <a href="#stage-imlil">Private tours</a>
+      <a href="#destinations">Destinations</a>
+    </nav>
+  </div>
+</header>
+
+<!-- one set of heat gradients, shared by both maps: tail (oxblood) to head (white-hot) -->
+<svg class="map-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g1" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="430" y2="496"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g2" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="336" y2="408"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g3" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="326" y2="566"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g4" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="486" y2="556"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g5" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="512" y2="364"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g6" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="372" y2="622"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g7" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="540" y2="668"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g8" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="232" y2="452"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g9" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="596" y2="748"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g10" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="742" y2="640"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g11" gradientUnits="userSpaceOnUse" x1="402" y1="462" x2="591" y2="192"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g12" gradientUnits="userSpaceOnUse" x1="591" y1="192" x2="402" y2="462"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+    <linearGradient id="g13" gradientUnits="userSpaceOnUse" x1="306" y1="643" x2="402" y2="462"><stop offset="0" class="stop-2"/><stop offset="0.55" class="stop-4"/><stop offset="1" class="stop-6"/></linearGradient>
+  </defs>
+</svg>
+
+<main>
+
+  <!-- ── the night map: hero ───────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="wrap hero__in">
+      <div class="hero__copy">
+        <h1 class="hero__title" id="hero-h">Explore more. Pay exactly what you see.</h1>
+        <p class="hero__lede">Twenty-one excursions drawn as routes out of Marrakech, Agadir and Fès.</p>
+        <p class="hero__act">
+          <a class="pill" href="#route">See the 21 trips</a>
+          <a class="pill pill--ghost" href="https://wa.me/212680892576">WhatsApp us</a>
+        </p>
+        <p class="hero__read">Marrakech 19 departures. Agadir 1. Fès 1.</p>
+      </div>
+
+      <div class="hero__map">
+        <div class="mapbox" data-mapbox="hero">
+          <svg class="map" data-map="hero" viewBox="0 0 960 1040" role="img" aria-label="Schematic map of Morocco: 21 excursion routes drawn from Marrakech, Agadir and Fès">
+            <path class="map__outline" d="M541 84 C524 104 519 112 518 122 C500 146 490 170 477 194 C452 202 440 212 430 222 C406 228 388 234 374 242 C358 272 340 312 328 361 C314 402 302 442 295 481 C292 520 298 580 306 643 C296 700 282 752 270 800 C246 840 222 890 202 936 C192 958 184 972 176 982 C340 992 520 992 660 984 C700 900 730 810 764 700 C790 610 812 520 826 391 C812 300 800 220 795 142"/>
+            <path class="map__outline" d="M541 84 C548 76 558 72 571 76 C604 84 632 100 657 116 C694 118 730 118 758 126 C774 132 786 136 795 142"/>
+            <path class="map__atlas" d="M300 636 C330 620 352 612 380 604 C420 590 452 566 486 536 C506 505 518 462 536 428 C560 380 590 330 618 286 C632 262 640 246 648 228"/>
+            <g>
+              <path class="map__trail" data-w="1" pathLength="1" stroke="url(#g1)" d="M402 462 C412 470 422 482 430 496"/>
+              <path class="map__trail" data-w="2" pathLength="1" stroke="url(#g2)" d="M402 462 C378 444 352 436 336 408"/>
+              <path class="map__trail" data-w="3" pathLength="1" stroke="url(#g3)" d="M402 462 C382 500 344 522 326 566"/>
+              <path class="map__trail" data-w="4" pathLength="1" stroke="url(#g4)" d="M402 462 C436 476 460 516 486 556"/>
+              <path class="map__trail" data-w="5" pathLength="1" stroke="url(#g5)" d="M402 462 C452 448 478 400 512 364"/>
+              <path class="map__trail" data-w="6" pathLength="1" stroke="url(#g6)" d="M402 462 C394 512 380 566 372 622"/>
+              <path class="map__trail" data-w="7" pathLength="1" stroke="url(#g7)" d="M402 462 C472 486 508 588 540 668"/>
+              <path class="map__trail" data-w="8" pathLength="1" stroke="url(#g8)" d="M402 462 C352 448 296 442 232 452"/>
+              <path class="map__trail" data-w="9" pathLength="1" stroke="url(#g9)" d="M402 462 C452 560 528 692 596 748"/>
+              <path class="map__trail" data-w="10" pathLength="1" stroke="url(#g10)" d="M402 462 C470 560 600 668 742 640"/>
+              <path class="map__trail" data-w="11" pathLength="1" stroke="url(#g11)" d="M402 462 C520 560 660 640 720 540 C762 470 748 320 660 232 C636 214 612 200 591 192"/>
+              <path class="map__trail" data-w="12" pathLength="1" stroke="url(#g12)" d="M591 192 C620 208 652 224 672 250 C730 320 742 450 706 512 C660 588 520 546 402 462"/>
+              <path class="map__trail" data-w="13" pathLength="1" stroke="url(#g13)" d="M306 643 C252 622 236 560 258 508 C282 452 340 442 402 462"/>
+            </g>
+            <g>
+              <a class="map__w" href="#stage-marrakech" aria-label="Marrakech, 4 trips"><circle class="map__hit" cx="430" cy="496" r="26"/><circle class="map__ring" data-w="1" cx="430" cy="496" r="3.5"/></a>
+              <a class="map__w" href="#stage-above" aria-label="Above Marrakech, 2 trips"><circle class="map__hit" cx="336" cy="408" r="26"/><circle class="map__ring" data-w="2" cx="336" cy="408" r="3.5"/></a>
+              <a class="map__w" href="#stage-agafay" aria-label="Agafay, 3 trips"><circle class="map__hit" cx="326" cy="566" r="26"/><circle class="map__ring" data-w="3" cx="326" cy="566" r="3.5"/></a>
+              <a class="map__w" href="#stage-ourika" aria-label="Ourika Valley, 1 trip"><circle class="map__hit" cx="486" cy="556" r="26"/><circle class="map__ring" data-w="4" cx="486" cy="556" r="3.5"/></a>
+              <a class="map__w" href="#stage-ouzoud" aria-label="Ouzoud Waterfalls, 1 trip"><circle class="map__hit" cx="512" cy="364" r="26"/><circle class="map__ring" data-w="5" cx="512" cy="364" r="3.5"/></a>
+              <a class="map__w" href="#stage-imlil" aria-label="Imlil and the High Atlas, 1 trip"><circle class="map__hit" cx="372" cy="622" r="26"/><circle class="map__ring" data-w="6" cx="372" cy="622" r="3.5"/></a>
+              <a class="map__w" href="#stage-aitben" aria-label="Aït Ben Haddou and Ouarzazate, 1 trip"><circle class="map__hit" cx="540" cy="668" r="26"/><circle class="map__ring" data-w="7" cx="540" cy="668" r="3.5"/></a>
+              <a class="map__w" href="#stage-essaouira" aria-label="Essaouira, 1 trip"><circle class="map__hit" cx="232" cy="452" r="26"/><circle class="map__ring" data-w="8" cx="232" cy="452" r="3.5"/></a>
+              <a class="map__w" href="#stage-zagora" aria-label="Zagora, 1 trip"><circle class="map__hit" cx="596" cy="748" r="26"/><circle class="map__ring" data-w="9" cx="596" cy="748" r="3.5"/></a>
+              <a class="map__w" href="#stage-merzouga" aria-label="Merzouga and the Sahara, 3 trips"><circle class="map__hit" cx="742" cy="640" r="26"/><circle class="map__ring" data-w="10" cx="742" cy="640" r="3.5"/></a>
+              <a class="map__w" href="#stage-mfes" aria-label="Marrakech to Fès, 1 trip"><circle class="map__hit" cx="739" cy="393" r="26"/><circle class="map__ring" data-w="11" cx="739" cy="393" r="3.5"/></a>
+              <a class="map__w" href="#stage-fmar" aria-label="Fès to Marrakech, 1 trip"><circle class="map__hit" cx="581" cy="547" r="26"/><circle class="map__ring" data-w="12" cx="581" cy="547" r="3.5"/></a>
+              <a class="map__w" href="#stage-agadir" aria-label="Agadir to Marrakech, 1 trip"><circle class="map__hit" cx="258" cy="508" r="26"/><circle class="map__ring" data-w="13" cx="258" cy="508" r="3.5"/></a>
+            </g>
+            <g>
+              <circle class="map__fire" cx="402" cy="462" r="11"/>
+              <circle class="map__fire" cx="306" cy="643" r="11"/>
+              <circle class="map__fire" cx="591" cy="192" r="11"/>
+              <text class="map__city" x="418" y="448">Marrakech</text>
+              <text class="map__city" x="322" y="662">Agadir</text>
+              <text class="map__city" x="606" y="186">Fès</text>
+            </g>
+            <text class="map__note" x="56" y="1024">Schematic map, not to scale</text>
+            <circle class="map__dot" r="2" cx="402" cy="462"/>
+            <text class="map__callout" x="418" y="520"></text>
+          </svg>
+        </div>
+
+        <figure class="print print--hero">
+          <span class="print__lead" aria-hidden="true"></span>
+          <img src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="Marrakech medina on the private guided tour" width="1200" height="900">
+          <figcaption class="print__cap">
+            <p class="print__t">Private guided tour of Marrakech</p>
+            <p class="print__p">800 MAD per group, up to 3</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── what the fire promises ────────────────────────────────────────── -->
+  <section class="promises" aria-labelledby="promises-h">
+    <div class="wrap">
+      <h2 class="sec__h" id="promises-h">What the fire promises</h2>
+      <ul class="promises__list">
+        <li><p>No booking fees, pay on the day</p></li>
+        <li><p>Free cancellation up to 24h before</p></li>
+        <li><p>Hand-picked local experts</p></li>
+        <li><p>Fast replies on WhatsApp</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ── the route board: the pinned map and thirteen waypoint stages ──── -->
+  <section class="route" id="route" aria-labelledby="route-h">
+    <div class="wrap route__in">
+
+      <div class="route__map">
+        <div class="mapbox" data-mapbox="route">
+          <svg class="map" data-map="route" viewBox="0 0 960 1040" role="img" aria-label="Schematic map of Morocco: 21 excursion routes drawn from Marrakech, Agadir and Fès">
+            <path class="map__outline" d="M541 84 C524 104 519 112 518 122 C500 146 490 170 477 194 C452 202 440 212 430 222 C406 228 388 234 374 242 C358 272 340 312 328 361 C314 402 302 442 295 481 C292 520 298 580 306 643 C296 700 282 752 270 800 C246 840 222 890 202 936 C192 958 184 972 176 982 C340 992 520 992 660 984 C700 900 730 810 764 700 C790 610 812 520 826 391 C812 300 800 220 795 142"/>
+            <path class="map__outline" d="M541 84 C548 76 558 72 571 76 C604 84 632 100 657 116 C694 118 730 118 758 126 C774 132 786 136 795 142"/>
+            <path class="map__atlas" d="M300 636 C330 620 352 612 380 604 C420 590 452 566 486 536 C506 505 518 462 536 428 C560 380 590 330 618 286 C632 262 640 246 648 228"/>
+            <g>
+              <path class="map__trail t1" data-w="1" pathLength="1" stroke="url(#g1)" d="M402 462 C412 470 422 482 430 496"/>
+              <path class="map__trail t2" data-w="2" pathLength="1" stroke="url(#g2)" d="M402 462 C378 444 352 436 336 408"/>
+              <path class="map__trail t3" data-w="3" pathLength="1" stroke="url(#g3)" d="M402 462 C382 500 344 522 326 566"/>
+              <path class="map__trail t4" data-w="4" pathLength="1" stroke="url(#g4)" d="M402 462 C436 476 460 516 486 556"/>
+              <path class="map__trail t5" data-w="5" pathLength="1" stroke="url(#g5)" d="M402 462 C452 448 478 400 512 364"/>
+              <path class="map__trail t6" data-w="6" pathLength="1" stroke="url(#g6)" d="M402 462 C394 512 380 566 372 622"/>
+              <path class="map__trail t7" data-w="7" pathLength="1" stroke="url(#g7)" d="M402 462 C472 486 508 588 540 668"/>
+              <path class="map__trail t8" data-w="8" pathLength="1" stroke="url(#g8)" d="M402 462 C352 448 296 442 232 452"/>
+              <path class="map__trail t9" data-w="9" pathLength="1" stroke="url(#g9)" d="M402 462 C452 560 528 692 596 748"/>
+              <path class="map__trail t10" data-w="10" pathLength="1" stroke="url(#g10)" d="M402 462 C470 560 600 668 742 640"/>
+              <path class="map__trail t11" data-w="11" pathLength="1" stroke="url(#g11)" d="M402 462 C520 560 660 640 720 540 C762 470 748 320 660 232 C636 214 612 200 591 192"/>
+              <path class="map__trail t12" data-w="12" pathLength="1" stroke="url(#g12)" d="M591 192 C620 208 652 224 672 250 C730 320 742 450 706 512 C660 588 520 546 402 462"/>
+              <path class="map__trail t13" data-w="13" pathLength="1" stroke="url(#g13)" d="M306 643 C252 622 236 560 258 508 C282 452 340 442 402 462"/>
+            </g>
+            <g>
+              <a class="map__w" href="#stage-marrakech" aria-label="Marrakech, 4 trips"><circle class="map__hit" cx="430" cy="496" r="26"/><circle class="map__ring" data-w="1" cx="430" cy="496" r="3.5"/></a>
+              <a class="map__w" href="#stage-above" aria-label="Above Marrakech, 2 trips"><circle class="map__hit" cx="336" cy="408" r="26"/><circle class="map__ring" data-w="2" cx="336" cy="408" r="3.5"/></a>
+              <a class="map__w" href="#stage-agafay" aria-label="Agafay, 3 trips"><circle class="map__hit" cx="326" cy="566" r="26"/><circle class="map__ring" data-w="3" cx="326" cy="566" r="3.5"/></a>
+              <a class="map__w" href="#stage-ourika" aria-label="Ourika Valley, 1 trip"><circle class="map__hit" cx="486" cy="556" r="26"/><circle class="map__ring" data-w="4" cx="486" cy="556" r="3.5"/></a>
+              <a class="map__w" href="#stage-ouzoud" aria-label="Ouzoud Waterfalls, 1 trip"><circle class="map__hit" cx="512" cy="364" r="26"/><circle class="map__ring" data-w="5" cx="512" cy="364" r="3.5"/></a>
+              <a class="map__w" href="#stage-imlil" aria-label="Imlil and the High Atlas, 1 trip"><circle class="map__hit" cx="372" cy="622" r="26"/><circle class="map__ring" data-w="6" cx="372" cy="622" r="3.5"/></a>
+              <a class="map__w" href="#stage-aitben" aria-label="Aït Ben Haddou and Ouarzazate, 1 trip"><circle class="map__hit" cx="540" cy="668" r="26"/><circle class="map__ring" data-w="7" cx="540" cy="668" r="3.5"/></a>
+              <a class="map__w" href="#stage-essaouira" aria-label="Essaouira, 1 trip"><circle class="map__hit" cx="232" cy="452" r="26"/><circle class="map__ring" data-w="8" cx="232" cy="452" r="3.5"/></a>
+              <a class="map__w" href="#stage-zagora" aria-label="Zagora, 1 trip"><circle class="map__hit" cx="596" cy="748" r="26"/><circle class="map__ring" data-w="9" cx="596" cy="748" r="3.5"/></a>
+              <a class="map__w" href="#stage-merzouga" aria-label="Merzouga and the Sahara, 3 trips"><circle class="map__hit" cx="742" cy="640" r="26"/><circle class="map__ring" data-w="10" cx="742" cy="640" r="3.5"/></a>
+              <a class="map__w" href="#stage-mfes" aria-label="Marrakech to Fès, 1 trip"><circle class="map__hit" cx="739" cy="393" r="26"/><circle class="map__ring" data-w="11" cx="739" cy="393" r="3.5"/></a>
+              <a class="map__w" href="#stage-fmar" aria-label="Fès to Marrakech, 1 trip"><circle class="map__hit" cx="581" cy="547" r="26"/><circle class="map__ring" data-w="12" cx="581" cy="547" r="3.5"/></a>
+              <a class="map__w" href="#stage-agadir" aria-label="Agadir to Marrakech, 1 trip"><circle class="map__hit" cx="258" cy="508" r="26"/><circle class="map__ring" data-w="13" cx="258" cy="508" r="3.5"/></a>
+            </g>
+            <g>
+              <circle class="map__fire" cx="402" cy="462" r="11"/>
+              <circle class="map__fire" cx="306" cy="643" r="11"/>
+              <circle class="map__fire" cx="591" cy="192" r="11"/>
+              <text class="map__city" x="418" y="448">Marrakech</text>
+              <text class="map__city" x="322" y="662">Agadir</text>
+              <text class="map__city" x="606" y="186">Fès</text>
+            </g>
+            <text class="map__note" x="56" y="1024">Schematic map, not to scale</text>
+            <circle class="map__dot" r="2" cx="402" cy="462"/>
+            <text class="map__callout" x="418" y="520"></text>
+          </svg>
+          <canvas class="embers" data-embers aria-hidden="true"></canvas>
+        </div>
+
+        <figure class="print print--route" data-print>
+          <img data-print-img src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="Marrakech medina on the private guided tour" width="1200" height="900" loading="lazy">
+          <p class="empty" data-print-empty hidden>No photograph for this trip yet.</p>
+          <figcaption class="print__cap">
+            <p class="print__t" data-print-t>Marrakech</p>
+            <p class="print__p" data-print-p>4 trips</p>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="route__stages">
+        <h2 class="sec__h" id="route-h">The route</h2>
+        <nav class="filters" aria-label="Categories">
+          <a href="#route" data-cat="all" aria-current="true">All 21</a>
+          <a href="#stage-above" data-cat="balloon">Balloon 1</a>
+          <a href="#stage-above" data-cat="paragliding">Paragliding 1</a>
+          <a href="#stage-agafay" data-cat="desert">Desert 4</a>
+          <a href="#stage-ourika" data-cat="day">Day trips 5</a>
+          <a href="#stage-zagora" data-cat="multi">Multi-day 7</a>
+          <a href="#stage-marrakech" data-cat="experiences">Experiences 2</a>
+          <a href="#stage-imlil" data-cat="private">Private tours 1</a>
+        </nav>
+
+        <!-- stage 1 -->
+        <article class="stage" id="stage-marrakech" data-w="1" data-c="desert experiences multi" data-label="Marrakech, 4 trips" data-photo="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg">
+          <h3 class="stage__name">Marrakech</h3>
+          <p class="stage__fact">Departures from Marrakech. 4 trips.</p>
+          <img class="stage__plate" src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="Marrakech medina on the private guided tour" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+
+            <details class="trip" data-w="1">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Quad bike in the Marrakech palm grove with camel ride and hotel transfer</span>
+                  <span class="trip__meta">2 h of quad + 20 min camel ride, plus transfers. 2+ people.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">300</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €28</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/quad-camel-ride-palm-grove-marrakech.jpg" alt="Quad biking in the Marrakech palm grove" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Return transfer from your hotel or riad in Marrakech</li>
+                    <li>2 hours of quad biking (automatic 300 cc quad)</li>
+                    <li>Helmet and mask</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="1">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Horse ride in the Marrakech palm grove: 1 hour with a guide and transfers</span>
+                  <span class="trip__meta">About 2 hours (1 hour in the saddle).</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">440</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €41</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/palmeraie-sunset-camel-ride-1.jpg" alt="Horse ride in the Marrakech palm grove" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>1-hour horse ride with a guide</li>
+                    <li>Hotel pickup and drop-off by air-conditioned minivan, if you want it (medina riads: nearest point the minivan can reach)</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="1">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Private guided tour of Marrakech with a local guide: medina, souks and monuments</span>
+                  <span class="trip__meta">About 4 hours (9:30 am or 2 pm start). Per group, up to 3.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">800</span>
+                  <span class="trip__unit">MAD per group, up to 3</span>
+                  <span class="trip__eur">≈ €74</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="Marrakech medina on the private guided tour" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Private walking tour of about 4 hours</li>
+                    <li>Licensed local guide, art historian</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="1">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">5 days / 4 nights in a Marrakech medina riad: quad, camel ride and airport transfers</span>
+                  <span class="trip__meta">5 days / 4 nights (arrival time depends on your flight).</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">5,910</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €547</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <p class="empty">No photograph for this trip yet.</p>
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>4 nights at the riad (or similar), bed and breakfast</li>
+                    <li>Quad bike excursion in the Palmeraie</li>
+                    <li>Camel ride in the Palmeraie</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+          </div>
+        </article>
+
+        <!-- stage 2 -->
+        <article class="stage" id="stage-above" data-w="2" data-c="balloon paragliding" data-label="Above Marrakech, 2 trips" data-photo="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg">
+          <h3 class="stage__name">Above Marrakech</h3>
+          <p class="stage__fact">Departures from Marrakech. 2 trips.</p>
+          <img class="stage__plate" src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="Hot air balloon flight over the desert at dawn" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+
+            <details class="trip" data-w="2">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Tandem paragliding near Marrakech with hotel transfer</span>
+                  <span class="trip__meta">Flight 10 to 25 min. 2+ people.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">600</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €56</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/tandem-paragliding-lalla-takerkoust-1.jpg" alt="Tandem paragliding near Marrakech" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Return transfer from your hotel or riad in Marrakech</li>
+                    <li>Tandem paragliding flight with a professional pilot (10 to 25 minutes)</li>
+                    <li>GoPro video and photos of your flight</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="2">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Hot air balloon flight in Marrakech with hotel transfer</span>
+                  <span class="trip__meta">Morning flight, sunrise or second departure.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">650</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €60</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="Hot air balloon flight over the desert at dawn" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Return transfer from your hotel or riad in Marrakech</li>
+                    <li>Traditional Moroccan breakfast</li>
+                    <li>The hot air balloon flight (sunrise or second flight)</li>
+                  </ul>
+                  <p class="trip__opt">Options: sunrise flight (first departure) 750 MAD, ≈ €69; second flight (just after sunrise) 650 MAD, ≈ €60. Pickup 04:00 to 05:00 for the sunrise flight or 06:00 to 07:00 for the second flight. The driver sends the exact time the evening before.</p>
+                </div>
+              </div>
+            </details>
+
+          </div>
+        </article>
+
+        <!-- stage 3 -->
+        <article class="stage" id="stage-agafay" data-w="3" data-c="desert" data-label="Agafay, 3 trips" data-photo="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg">
+          <h3 class="stage__name">Agafay</h3>
+          <p class="stage__fact">Departures from Marrakech. 3 trips.</p>
+          <img class="stage__plate" src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="Agafay desert at sunset, camel ride and dinner" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+
+            <details class="trip" data-w="3">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Agafay sunset camel ride with dinner and show, meeting point in Marrakech</span>
+                  <span class="trip__meta">About 6 hours (15:00 start).</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">270</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €25</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="Agafay desert at sunset, camel ride and dinner" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Camel ride (20 to 30 min)</li>
+                    <li>Traditional Moroccan dinner</li>
+                    <li>Live music and show</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="3">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Agafay desert quad, camel ride, dinner and fire show from Marrakech</span>
+                  <span class="trip__meta">1 h of quad + 20 min camel ride, with dinner and show; transfers included.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">300</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €28</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/agafay-quad-sunset.jpg" alt="Quad biking in the Agafay desert at sunset" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Return transfer from Marrakech</li>
+                    <li>Visit to a cooperative</li>
+                    <li>Tea break</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="3">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Agafay desert buggy, camel ride, dinner and fire show from Marrakech</span>
+                  <span class="trip__meta">1 h of buggy + 20 min camel ride, with dinner and show; transfers included.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">700</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €65</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/agafay-desert-buggy.jpg" alt="Buggy in the Agafay desert" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Return transfer from Marrakech</li>
+                    <li>Visit to a cooperative</li>
+                    <li>Tea break</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+          </div>
+        </article>
+
+        <!-- stage 4 -->
+        <article class="stage" id="stage-ourika" data-w="4" data-c="day" data-label="Ourika Valley, 1 trip" data-photo="../assets/photos/ourika-valley-day-trip-lunch-3.jpg">
+          <h3 class="stage__name">Ourika Valley</h3>
+          <p class="stage__fact">Departures from Marrakech. 1 trip.</p>
+          <img class="stage__plate" src="../assets/photos/ourika-valley-day-trip-lunch-3.jpg" alt="Ourika Valley day trip by the river" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+            <details class="trip" data-w="4">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Ourika Valley day trip from Marrakech</span>
+                  <span class="trip__meta">Full day (about 8 h).</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">110</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €10</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Hotel or riad pickup and drop-off (medina riads: nearest point the minibus can reach)</li>
+                    <li>Transport by air-conditioned minivan</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 5 -->
+        <article class="stage" id="stage-ouzoud" data-w="5" data-c="day" data-label="Ouzoud Waterfalls, 1 trip" data-photo="../assets/photos/private-ouzoud-waterfalls-day-trip-3.jpg">
+          <h3 class="stage__name">Ouzoud Waterfalls</h3>
+          <p class="stage__fact">Departures from Marrakech. 1 trip.</p>
+          <img class="stage__plate" src="../assets/photos/private-ouzoud-waterfalls-day-trip-3.jpg" alt="Ouzoud Waterfalls" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+            <details class="trip" data-w="5">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Ouzoud Waterfalls day trip with boat ride from Marrakech</span>
+                  <span class="trip__meta">Full day (about 10 h).</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">170</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €16</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Round-trip transport by air-conditioned minibus or van</li>
+                    <li>Bilingual driver</li>
+                    <li>Hotel pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 6 -->
+        <article class="stage" id="stage-imlil" data-w="6" data-c="private" data-label="Imlil and the High Atlas, 1 trip" data-photo="../assets/photos/private-atlas-mountains-day-trip-2.jpg">
+          <h3 class="stage__name">Imlil and the High Atlas</h3>
+          <p class="stage__fact">Departures from Marrakech. 1 trip.</p>
+          <img class="stage__plate" src="../assets/photos/private-atlas-mountains-day-trip-2.jpg" alt="Imlil and the High Atlas mountains" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+            <details class="trip" data-w="6">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Private Imlil and Atlas Mountains day trip from Marrakech</span>
+                  <span class="trip__meta">Full day (about 7 to 9 h). 2+ people.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">1,390</span>
+                  <span class="trip__unit">MAD per group, up to 2</span>
+                  <span class="trip__eur">≈ €129</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Private air-conditioned vehicle</li>
+                    <li>Pickup and drop-off at your hotel in Marrakech (medina riads: nearest point the vehicle can reach)</li>
+                    <li>Local guide in Imlil (about 5 hours with lunch, a 3-hour walk without)</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 7 -->
+        <article class="stage" id="stage-aitben" data-w="7" data-c="day" data-label="Aït Ben Haddou and Ouarzazate, 1 trip" data-photo="../assets/photos/ait-benhaddou-ouarzazate-day-trip-3.jpg">
+          <h3 class="stage__name">Aït Ben Haddou and Ouarzazate</h3>
+          <p class="stage__fact">Departures from Marrakech. 1 trip.</p>
+          <img class="stage__plate" src="../assets/photos/ait-benhaddou-ouarzazate-day-trip-3.jpg" alt="Aït Ben Haddou and Ouarzazate" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+            <details class="trip" data-w="7">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Ouarzazate and Aït Ben Haddou day trip from Marrakech</span>
+                  <span class="trip__meta">Full day.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">320</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €30</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Transport by air-conditioned minivan</li>
+                    <li>Hotel pickup and drop-off (shared trip; medina riads: nearest point the minivan can reach)</li>
+                    <li>Local guide (private trip)</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 8 -->
+        <article class="stage" id="stage-essaouira" data-w="8" data-c="day" data-label="Essaouira, 1 trip" data-photo="../assets/photos/private-essaouira-day-trip-3.jpg">
+          <h3 class="stage__name">Essaouira</h3>
+          <p class="stage__fact">Departures from Marrakech. 1 trip.</p>
+          <img class="stage__plate" src="../assets/photos/private-essaouira-day-trip-3.jpg" alt="Essaouira on the Atlantic coast" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+            <details class="trip" data-w="8">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Essaouira day trip from Marrakech</span>
+                  <span class="trip__meta">Full day (about 10 h).</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">130</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €12</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Transport by air-conditioned minivan</li>
+                    <li>Hotel or riad pickup and drop-off (first option: on request; medina riads: nearest point the minibus can reach)</li>
+                    <li>Stop at an argan oil cooperative</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 9 -->
+        <article class="stage" id="stage-zagora" data-w="9" data-c="multi" data-label="Zagora, 1 trip" data-photo="../assets/photos/zagora-desert-2-days-1.jpg">
+          <h3 class="stage__name">Zagora</h3>
+          <p class="stage__fact">Departures from Marrakech. 1 trip.</p>
+          <img class="stage__plate" src="../assets/photos/zagora-desert-2-days-1.jpg" alt="Zagora desert camp" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+            <details class="trip" data-w="9">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">2-day Zagora desert tour from Marrakech: camp night, camel ride, dinner and breakfast</span>
+                  <span class="trip__meta">2 days / 1 night.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">770</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €71</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Hotel or riad pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+                    <li>Air-conditioned minibus</li>
+                    <li>Bilingual driver and local guide in Zagora</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 10 -->
+        <article class="stage" id="stage-merzouga" data-w="10" data-c="multi" data-label="Merzouga and the Sahara, 3 trips" data-photo="../assets/photos/merzouga-desert-3-days-1.jpg">
+          <h3 class="stage__name">Merzouga and the Sahara</h3>
+          <p class="stage__fact">Departures from Marrakech. 3 trips.</p>
+          <img class="stage__plate" src="../assets/photos/merzouga-desert-3-days-1.jpg" alt="The dunes of Merzouga" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+
+            <details class="trip" data-w="10">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">3-day Merzouga Sahara tour from Marrakech: camel ride and desert camp night</span>
+                  <span class="trip__meta">3 days / 2 nights.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">1,080</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €100</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/merzouga-desert-3-days-1.jpg" alt="The dunes of Merzouga" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Hotel or riad pickup and drop-off in Marrakech</li>
+                    <li>Night 1 in a hotel in Tinghir</li>
+                    <li>Night 2 in a tent at a Merzouga desert camp</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="10">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">4-day Sahara tour from Marrakech: Zagora, Merzouga and the Todra gorges</span>
+                  <span class="trip__meta">4 days / 3 nights.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__from">From</span>
+                  <span class="trip__mad">2,190</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €203</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <p class="empty">No photograph for this trip yet.</p>
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Hotel or riad pickup and drop-off in Marrakech</li>
+                    <li>Three nights: hotel in Zagora, camp in Merzouga, hotel in Tinghir</li>
+                    <li>Blankets at the hotels and the camp</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+            <details class="trip" data-w="10">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">7-day private tour of southern Morocco from Marrakech: Merzouga desert, Aït Ben Haddou and the Todra gorges</span>
+                  <span class="trip__meta">7 days / 6 nights. Per group, up to 2.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">8,590</span>
+                  <span class="trip__unit">MAD per group, up to 2</span>
+                  <span class="trip__eur">≈ €795</span>
+                </span>
+              </summary>
+              <div class="trip__in trip__in--photo">
+                <img src="../assets/photos/sud-maroc-7-jours-dunes-sahara.jpg" alt="The dunes of the Sahara on the 7-day tour" width="1200" height="900" loading="lazy">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Private transport in an air-conditioned minivan for the whole tour</li>
+                    <li>Driver-guide speaking English, French, Spanish or Arabic</li>
+                    <li>Private transfers from and to Marrakech Menara Airport</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+
+          </div>
+        </article>
+
+        <!-- stage 11 -->
+        <article class="stage" id="stage-mfes" data-w="11" data-c="multi" data-label="Marrakech to Fès, 1 trip" data-photo="../assets/photos/marrakech-to-fes-desert-3-days-2.jpg">
+          <h3 class="stage__name">Marrakech to Fès</h3>
+          <p class="stage__fact">Departure from Marrakech, ends in Fès. 1 trip.</p>
+          <img class="stage__plate" src="../assets/photos/marrakech-to-fes-desert-3-days-2.jpg" alt="On the road from Marrakech to Fès via Merzouga" width="1200" height="675" loading="lazy">
+          <div class="stage__trips">
+            <details class="trip" data-w="11">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">3-day Marrakech to Fès tour via Merzouga: desert camp, camel ride and Todra gorges</span>
+                  <span class="trip__meta">3 days / 2 nights, ends in Fès.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">1,060</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €98</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Pickup at your hotel or riad in Marrakech</li>
+                    <li>Air-conditioned minibus (8 or 17 seats)</li>
+                    <li>One night in a hotel in Tinghir</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 12 -->
+        <article class="stage" id="stage-fmar" data-w="12" data-c="multi" data-label="Fès to Marrakech, 1 trip" data-photo="">
+          <h3 class="stage__name">Fès to Marrakech</h3>
+          <p class="stage__fact">Departure from Fès, ends in Marrakech. 1 trip.</p>
+          <p class="empty">No photograph for this trip yet.</p>
+          <div class="stage__trips">
+            <details class="trip" data-w="12">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">3-day Fès to Marrakech tour via Merzouga: desert camp, camel ride and Dades Valley</span>
+                  <span class="trip__meta">3 days / 2 nights, ends in Marrakech.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">1,620</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €150</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Pickup from your accommodation in Fès</li>
+                    <li>Drop-off in Marrakech at an accessible location</li>
+                    <li>Air-conditioned transport throughout</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+        <!-- stage 13 -->
+        <article class="stage" id="stage-agadir" data-w="13" data-c="day" data-label="Agadir to Marrakech, 1 trip" data-photo="">
+          <h3 class="stage__name">Agadir to Marrakech</h3>
+          <p class="stage__fact">Departure from Agadir, ends in Marrakech. 1 trip.</p>
+          <p class="empty">No photograph for this trip yet.</p>
+          <div class="stage__trips">
+            <details class="trip" data-w="13">
+              <summary>
+                <span class="trip__main">
+                  <span class="trip__title">Day trip from Agadir to Marrakech: guided medina tour</span>
+                  <span class="trip__meta">Full day.</span>
+                </span>
+                <span class="trip__price">
+                  <span class="trip__mad">440</span>
+                  <span class="trip__unit">MAD per person</span>
+                  <span class="trip__eur">≈ €41</span>
+                </span>
+              </summary>
+              <div class="trip__in">
+                <div>
+                  <p class="trip__h">What the price covers</p>
+                  <ul class="inc">
+                    <li>Pickup and drop-off at a hotel in Agadir from our partner’s list</li>
+                    <li>Guided tour of Marrakech (Koutoubia, Bahia Palace, Jemaa el-Fna)</li>
+                    <li>Air-conditioned transport</li>
+                  </ul>
+                </div>
+              </div>
+            </details>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ── the three things that happen ──────────────────────────────────── -->
+  <section class="steps" aria-labelledby="steps-h">
+    <div class="wrap">
+      <h2 class="sec__h" id="steps-h">The three things that happen</h2>
+      <ol class="steps__list">
+        <li>
+          <p class="steps__n">1</p>
+          <h3 class="steps__t">Reserve for free</h3>
+          <p class="steps__d">Pick your date and the number of people. Nothing to pay online.</p>
+        </li>
+        <li>
+          <p class="steps__n">2</p>
+          <h3 class="steps__t">We confirm on WhatsApp</h3>
+          <p class="steps__d">Our team confirms your pickup time and place on WhatsApp.</p>
+        </li>
+        <li>
+          <p class="steps__n">3</p>
+          <h3 class="steps__t">Pay on the day</h3>
+          <p class="steps__d">Enjoy your excursion and pay on the spot, in cash (MAD).</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── four destinations: the first band ─────────────────────────────── -->
+  <section class="dest" id="destinations" aria-labelledby="dest-h">
+    <div class="wrap">
+      <h2 class="sec__h" id="dest-h">Where our excursions go</h2>
+      <p class="dest__lede">Each destination lists its trips, at clear prices.</p>
+      <div class="dest__grid">
+        <div class="dest__item">
+          <h3>Atlas Mountains</h3>
+          <p>The High Atlas rises just south of Marrakech: Berber villages clinging to the slopes, cool valleys, waterfalls and mountain trails. For an Atlas Mountains day trip from Marrakech, choose the Ourika Valley in a shared minivan, Imlil privately with a local guide, the Ouzoud Waterfalls in the Middle Atlas, or the Tizi n’Tichka road to Aït Ben Haddou. Most leave from your hotel or riad.</p>
+          <p class="dest__c">5 excursions</p>
+        </div>
+        <div class="dest__item">
+          <h3>Agafay Desert</h3>
+          <p>A short drive from Marrakech, the Agafay Desert is a landscape of rocky plains and stony plateaus facing the Atlas. People come for the sunset, a camel ride and an evening in a Berber camp.</p>
+          <p class="dest__c">3 excursions</p>
+        </div>
+        <div class="dest__item">
+          <h3>Sahara Desert</h3>
+          <p>The Sahara means the tall dunes of Merzouga, nights in a tent and roads that cross the High Atlas. Our 2 to 7 day circuits leave from Marrakech, and one from Fès, with camel rides, a night in a desert camp and, on most, a local guide.</p>
+          <p class="dest__c">5 excursions</p>
+        </div>
+        <div class="dest__item">
+          <h3>Marrakech</h3>
+          <p>Marrakech is the medina and its souks, Jemaa el-Fna square, the palaces and the palm grove. Here are the trips and stays we offer in the city and around it: a guided tour, a horse ride, a balloon flight, a riad stay and day trips.</p>
+          <p class="dest__c">6 excursions</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── reviews: one line ─────────────────────────────────────────────── -->
+  <section class="reviews" aria-label="Reviews">
+    <div class="wrap">
+      <div class="reviews__line">
+        <img class="reviews__mark" src="../assets/trustpilot.png" alt="Trustpilot" width="96" height="96" loading="lazy">
+        <a class="reviews__link" href="https://www.trustpilot.com/" target="_blank" rel="noopener">Reviews on Trustpilot</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── the last of the fire: the second band ─────────────────────────── -->
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 class="sec__h" id="close-h">Not sure which excursion to choose?</h2>
+      <p class="close__p">Tell us your dates and what you would like to see. We answer ourselves, and asking commits you to nothing.</p>
+      <p class="close__act">
+        <a class="pill" href="https://wa.me/212680892576">WhatsApp us</a>
+        <span class="close__note">Replies from 9:00 to 22:00, Morocco time.</span>
+      </p>
+      <p class="close__count">16 trips completed with Explorania since December 2026</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand-col">
+        <p class="foot__brand">Explorania</p>
+        <p class="foot__tag">Excursions at their real price, paid on the day.</p>
+      </div>
+      <div class="foot__col">
+        <p class="foot__t">Excursions</p>
+        <ul>
+          <li><a href="#route">All excursions</a></li>
+          <li><a href="#stage-above">Balloon</a></li>
+          <li><a href="#stage-above">Paragliding</a></li>
+          <li><a href="#stage-agafay">Desert</a></li>
+          <li><a href="#stage-ourika">Day trips</a></li>
+          <li><a href="#stage-zagora">Multi-day</a></li>
+          <li><a href="#stage-marrakech">Experiences</a></li>
+          <li><a href="#stage-imlil">Private tours</a></li>
+          <li><a href="#destinations">Destinations</a></li>
+        </ul>
+      </div>
+      <div class="foot__col">
+        <p class="foot__t">Information</p>
+        <ul>
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Become a partner</a></li>
+          <li><a href="mailto:contact@explorania.com">Contact</a></li>
+          <li><a href="https://www.trustpilot.com/" target="_blank" rel="noopener">Reviews on Trustpilot</a></li>
+        </ul>
+        <img class="foot__mark" src="../assets/trustpilot.png" alt="Trustpilot" width="96" height="96" loading="lazy">
+      </div>
+      <div class="foot__col">
+        <p class="foot__t">Talk to us</p>
+        <ul>
+          <li><a href="https://wa.me/212680892576">WhatsApp us</a></li>
+          <li><p>Replies from 9:00 to 22:00, Morocco time</p></li>
+          <li><a href="tel:+212680892576">+212 6 80 89 25 76</a></li>
+          <li><a href="mailto:contact@explorania.com">contact@explorania.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p class="foot__ice">Explorania is run by Mohamed Sabouh, auto-entrepreneur registered in Morocco (ICE 003718634000030).</p>
+    <p class="foot__count">16 trips completed with Explorania since December 2026</p>
+    <p class="foot__tag">Prices are set in Moroccan dirhams (MAD). Other currencies are converted as a guide.</p>
+    <div class="foot__legal">
+      <span>© 2026 Explorania</span>
+      <a href="#">Terms of booking</a>
+      <a href="#">Privacy policy</a>
+      <a href="#">Cookie policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var doc = document, root = doc.documentElement, win = window;
+  var reduce = false;
+  try { root.classList.add('js'); } catch (err) {}
+  try { reduce = !!(win.matchMedia && win.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (err) {}
+
+  /* the nav carries a hairline once it leaves the hero */
+  try {
+    var nav = doc.querySelector('.nav'), heroSec = doc.querySelector('.hero');
+    if (nav && heroSec && 'IntersectionObserver' in win) {
+      var nio = new IntersectionObserver(function (es) {
+        nav.classList.toggle('is-stuck', !es[0].isIntersecting);
+      }, { rootMargin: '-88px 0px 0px 0px' });
+      nio.observe(heroSec);
+    }
+  } catch (err) {}
+
+  /* ── the map records ──────────────────────────────────────────────── */
+  var maps = [], routeMap = null, heroMap = null, stages = [], labelOf = {}, photoOf = {};
+  var cur = 1, geo = null;
+
+  function readMap(svg) {
+    var m = {
+      svg: svg,
+      trails: {}, rings: {}, pos: {},
+      dot: svg.querySelector('.map__dot'),
+      callout: svg.querySelector('.map__callout'),
+      near: null,
+      vb: { x: 0, y: 0, w: 960, h: 1040 }
+    };
+    var i, w, list = svg.querySelectorAll('.map__trail');
+    for (i = 0; i < list.length; i++) {
+      w = list[i].getAttribute('data-w');
+      m.trails[w] = list[i];
+      try { list[i]._len = list[i].getTotalLength(); } catch (err) { list[i]._len = 0; }
+    }
+    list = svg.querySelectorAll('.map__ring');
+    for (i = 0; i < list.length; i++) {
+      w = list[i].getAttribute('data-w');
+      m.rings[w] = list[i];
+      m.pos[w] = { x: parseFloat(list[i].getAttribute('cx')) || 0, y: parseFloat(list[i].getAttribute('cy')) || 0 };
+    }
+    var vb = (svg.getAttribute('viewBox') || '').split(/[\s,]+/);
+    if (vb.length === 4) m.vb = { x: +vb[0], y: +vb[1], w: +vb[2], h: +vb[3] };
+    return m;
+  }
+
+  function setDot(map, x, y) {
+    if (!map || !map.dot || reduce) return;
+    if (x == null) { map.dot.style.opacity = '0'; return; }
+    map.dot.setAttribute('cx', x.toFixed(1));
+    map.dot.setAttribute('cy', y.toFixed(1));
+    map.dot.style.opacity = '1';
+  }
+
+  function setCallout(map, w) {
+    if (!map || !map.callout) return;
+    if (!w) { map.callout.classList.remove('is-on'); return; }
+    var p = map.pos[w] || { x: 0, y: 0 }, txt = labelOf[w] || '';
+    var right = p.x > map.vb.w * 0.58;
+    map.callout.textContent = txt;
+    map.callout.setAttribute('text-anchor', right ? 'end' : 'start');
+    map.callout.setAttribute('x', (right ? p.x - 12 : p.x + 12).toFixed(0));
+    map.callout.setAttribute('y', (p.y - 10).toFixed(0));
+    map.callout.classList.toggle('is-on', !!txt);
+  }
+
+  function headPoint(map, w, frac) {
+    var tr = map && map.trails[w];
+    if (!tr || !tr._len) return null;
+    try { return tr.getPointAtLength(tr._len * frac); } catch (err) { return null; }
+  }
+
+  function drawnFraction(w) {
+    if (!geo) return 1;
+    var g = geo[(+w) - 1];
+    if (!g) return 1;
+    var vh = win.innerHeight || 800, sy = win.pageYOffset || 0;
+    var start = g.top - vh * 0.92, end = g.top - vh * 0.34;
+    var f = (sy - start) / Math.max(1, end - start);
+    return f < 0 ? 0 : (f > 1 ? 1 : f);
+  }
+
+  function setNear(map, w, frac) {
+    if (!map) return;
+    if (map.near === (w || null)) {
+      if (w) {
+        var q = headPoint(map, w, frac == null ? 1 : frac);
+        if (q) setDot(map, q.x, q.y);
+      }
+      return;
+    }
+    if (map.near) {
+      if (map.rings[map.near]) map.rings[map.near].classList.remove('is-near');
+      if (map.trails[map.near]) map.trails[map.near].classList.remove('is-hot');
+    }
+    map.near = w || null;
+    if (!w) { setCallout(map, null); setDot(map, null); return; }
+    if (map.rings[w]) map.rings[w].classList.add('is-near');
+    if (map.trails[w]) map.trails[w].classList.add('is-hot');
+    setCallout(map, w);
+    var p = headPoint(map, w, frac == null ? 1 : frac);
+    if (p) setDot(map, p.x, p.y);
+  }
+
+  function nearestRing(map, x, y) {
+    var best = null, bd = 3600, w, p, d;
+    for (w in map.pos) {
+      if (!Object.prototype.hasOwnProperty.call(map.pos, w)) continue;
+      p = map.pos[w];
+      d = (p.x - x) * (p.x - x) + (p.y - y) * (p.y - y);
+      if (d < bd) { bd = d; best = w; }
+    }
+    return best;
+  }
+
+  function wirePointer(map, embers) {
+    var queued = false, lastEv = null;
+    map.svg.addEventListener('pointermove', function (ev) {
+      lastEv = ev;
+      if (queued) return;
+      queued = true;
+      win.requestAnimationFrame(function () {
+        queued = false;
+        if (!lastEv) return;
+        var r = map.svg.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        var x = (lastEv.clientX - r.left) / r.width * map.vb.w + map.vb.x;
+        var y = (lastEv.clientY - r.top) / r.height * map.vb.h + map.vb.y;
+        var w = nearestRing(map, x, y);
+        var frac = (map === routeMap && w === cur) ? drawnFraction(w) : 1;
+        setNear(map, w, frac);
+        if (embers && map === routeMap) embers.move(x * embers.scale(), y * embers.scale());
+      });
+    }, { passive: true });
+    map.svg.addEventListener('pointerleave', function () {
+      setNear(map, null);
+      if (embers && map === routeMap) embers.leave();
+    });
+  }
+
+  /* ── the stage in the middle of the viewport drives the pinned print ── */
+  var printFig = doc.querySelector('[data-print]'),
+      printImg = doc.querySelector('[data-print-img]'),
+      printEmpty = doc.querySelector('[data-print-empty]'),
+      printT = doc.querySelector('[data-print-t]'),
+      printP = doc.querySelector('[data-print-p]');
+
+  function selectStage(w) {
+    if (!printFig) return;
+    var ph = photoOf[w] || '';
+    var lbl = (labelOf[w] || '').split(', ');
+    printFig.classList.add('is-swapping');
+    win.setTimeout(function () {
+      if (printImg && printEmpty) {
+        if (ph) { printImg.src = ph; printImg.hidden = false; printEmpty.hidden = true; }
+        else { printImg.hidden = true; printEmpty.hidden = false; }
+      }
+      if (printT) printT.textContent = lbl[0] || '';
+      if (printP) printP.textContent = lbl[1] || '';
+      printFig.classList.remove('is-swapping');
+    }, reduce ? 0 : 220);
+  }
+
+  /* ── the ember canvas: one loop, geometry cached on resize ──────────── */
+  function startEmbers() {
+    var canvas = doc.querySelector('[data-embers]');
+    if (!canvas || reduce || !canvas.getContext) return null;
+    var box = canvas.parentElement;
+    if (!box) return null;
+    var ctx = null;
+    try { ctx = canvas.getContext('2d'); } catch (err) {}
+    if (!ctx) return null;
+    var cs = null;
+    try { cs = win.getComputedStyle(root); } catch (err) {}
+    if (!cs) return null;
+    var heats = [];
+    ['--color-heat-3', '--color-heat-4', '--color-heat-5'].forEach(function (n) {
+      var v = (cs.getPropertyValue(n) || '').trim();
+      if (v) heats.push(v);
+    });
+    if (!heats.length) return null;
+
+    var W = 1, H = 1, k = 1, motes = [], running = false, last = 0, acc = 0, raf = 0;
+    var cap = (navigator.deviceMemory && navigator.deviceMemory <= 4) ? 48 : 90;
+    var ptr = { x: 0, y: 0, vx: 0, vy: 0, t: 0, on: false };
+    var head = { x: 0, y: 0 };
+    var api = { feed: null };
+
+    function size() {
+      var r = box.getBoundingClientRect();
+      W = Math.max(1, Math.round(r.width));
+      H = Math.max(1, Math.round(r.height));
+      var dpr = Math.min(win.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(W * dpr);
+      canvas.height = Math.round(H * dpr);
+      try { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); } catch (err) {}
+      k = W / 960;
+    }
+
+    function frame(ts) {
+      if (!running) return;
+      var dt = (ts - last) / 1000;
+      last = ts;
+      if (!(dt > 0) || dt > 0.1) dt = 0.016;
+      ctx.clearRect(0, 0, W, H);
+      ptr.vx *= 0.9;
+      ptr.vy *= 0.9;
+      if (api.feed) api.feed();
+      acc += dt * 20;
+      var n = Math.floor(acc);
+      acc -= n;
+      while (n-- > 0 && motes.length < cap) {
+        var src = (ptr.on && Math.random() < 0.55) ? ptr : head;
+        motes.push({
+          x: src.x + (Math.random() - 0.5) * 12,
+          y: src.y + (Math.random() - 0.5) * 10,
+          vx: (Math.random() - 0.5) * 10,
+          vy: -(30 + Math.random() * 30),
+          r: 1 + Math.random() * 1.5,
+          age: 0,
+          max: 1.4 + Math.random() * 1.8,
+          c: heats[(Math.random() * heats.length) | 0]
+        });
+      }
+      for (var i = motes.length - 1; i >= 0; i--) {
+        var m = motes[i];
+        m.age += dt;
+        if (m.age >= m.max || m.y < -24) { motes.splice(i, 1); continue; }
+        m.vx += (ptr.vx * 0.45 - m.vx) * Math.min(1, dt * 3);
+        m.x += m.vx * dt;
+        m.y += m.vy * dt;
+        ctx.globalAlpha = (1 - m.age / m.max) * 0.85;
+        ctx.fillStyle = m.c;
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.r, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      raf = win.requestAnimationFrame(frame);
+    }
+
+    function start() {
+      if (running) return;
+      running = true;
+      last = 0;
+      size();
+      raf = win.requestAnimationFrame(frame);
+    }
+    function stop() {
+      running = false;
+      if (raf) win.cancelAnimationFrame(raf);
+      raf = 0;
+      try { ctx.clearRect(0, 0, W, H); } catch (err) {}
+    }
+
+    api.size = size;
+    api.start = start;
+    api.stop = stop;
+    api.scale = function () { return k; };
+    api.setHead = function (x, y) { head.x = x; head.y = y; };
+    api.move = function (x, y) {
+      var now = (win.performance && win.performance.now) ? win.performance.now() : +new Date();
+      if (ptr.t) {
+        var dt = (now - ptr.t) / 1000;
+        if (dt > 0.008 && dt < 0.4) {
+          ptr.vx = ptr.vx * 0.5 + ((x - ptr.x) / dt) * 0.5;
+          ptr.vy = ptr.vy * 0.5 + ((y - ptr.y) / dt) * 0.5;
+          if (ptr.vx > 900) ptr.vx = 900; else if (ptr.vx < -900) ptr.vx = -900;
+          if (ptr.vy > 900) ptr.vy = 900; else if (ptr.vy < -900) ptr.vy = -900;
+        }
+      }
+      ptr.x = x; ptr.y = y; ptr.t = now; ptr.on = true;
+    };
+    api.leave = function () { ptr.on = false; };
+    return api;
+  }
+
+  /* ── the trail draw: CSS view() where supported, IO plus rAF where not ── */
+  function animateTrail(map, w) {
+    var tr = map.trails[w];
+    if (!tr) return;
+    var t0 = 0, dur = 720;
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var p = (ts - t0) / dur;
+      if (p > 1) p = 1;
+      tr.style.strokeDashoffset = String(1 - p);
+      if (p < 1) win.requestAnimationFrame(step);
+      else tr.style.strokeDashoffset = '0';
+    }
+    win.requestAnimationFrame(step);
+  }
+
+  function measure() {
+    geo = [];
+    for (var i = 0; i < stages.length; i++) {
+      var r = stages[i].getBoundingClientRect();
+      geo.push({ top: r.top + (win.pageYOffset || 0), h: r.height });
+    }
+  }
+
+  function boot() {
+    stages = [].slice.call(doc.querySelectorAll('.stage'));
+    stages.forEach(function (s) {
+      labelOf[s.getAttribute('data-w')] = s.getAttribute('data-label') || '';
+      photoOf[s.getAttribute('data-w')] = s.getAttribute('data-photo') || '';
+    });
+
+    var list = doc.querySelectorAll('.map');
+    for (var i = 0; i < list.length; i++) {
+      var m = readMap(list[i]);
+      maps.push(m);
+      if (list[i].getAttribute('data-map') === 'route') routeMap = m; else heroMap = m;
+    }
+
+    var embers = startEmbers();
+
+    function feedHead() {
+      if (!routeMap || routeMap.near) return;
+      var f = drawnFraction(cur);
+      var p = headPoint(routeMap, cur, f);
+      if (!p) return;
+      setDot(routeMap, p.x, p.y);
+      if (embers) embers.setHead(p.x * embers.scale(), p.y * embers.scale());
+    }
+
+    maps.forEach(function (map) { wirePointer(map, embers); });
+
+    /* the filter line: cut each trail to the chosen category */
+    var filters = [].slice.call(doc.querySelectorAll('.filters a'));
+    filters.forEach(function (a) {
+      a.addEventListener('click', function () {
+        var cat = a.getAttribute('data-cat');
+        filters.forEach(function (o) {
+          if (o === a) o.setAttribute('aria-current', 'true');
+          else o.removeAttribute('aria-current');
+        });
+        maps.forEach(function (map) {
+          stages.forEach(function (s) {
+            var w = s.getAttribute('data-w');
+            var has = cat === 'all' || (' ' + (s.getAttribute('data-c') || '') + ' ').indexOf(' ' + cat + ' ') > -1;
+            if (map.trails[w]) map.trails[w].classList.toggle('is-dim', !has);
+          });
+        });
+      });
+    });
+
+    /* keyboard: a focused row raises its trail and pins its waypoint label */
+    doc.addEventListener('focusin', function (ev) {
+      var t = ev.target;
+      var d = t && t.closest ? t.closest('.trip') : null;
+      if (!d) return;
+      var w = d.getAttribute('data-w');
+      maps.forEach(function (map) { setNear(map, w, 1); });
+    });
+    doc.addEventListener('focusout', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest || !t.closest('.trip')) return;
+      maps.forEach(function (map) { setNear(map, null); });
+    });
+
+    /* the stage crossing the middle of the viewport is the current stop */
+    if ('IntersectionObserver' in win && stages.length) {
+      var cur_io = new IntersectionObserver(function (entries) {
+        for (var j = 0; j < entries.length; j++) {
+          if (!entries[j].isIntersecting) continue;
+          var w = +entries[j].target.getAttribute('data-w');
+          if (w && w !== cur) { cur = w; selectStage(w); }
+        }
+      }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+      stages.forEach(function (s) { cur_io.observe(s); });
+    }
+
+    /* fallback draw where the browser has no scroll-driven animations */
+    var scrub = false;
+    try {
+      scrub = !!(win.CSS && win.CSS.supports && win.CSS.supports('animation-timeline: view()') && win.CSS.supports('timeline-scope: --r'));
+    } catch (err) {}
+    if (!scrub && !reduce && routeMap && 'IntersectionObserver' in win) {
+      var tio = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          var w = en.target.getAttribute('data-w');
+          var tr = routeMap.trails[w];
+          if (!tr || tr.getAttribute('data-drawn')) return;
+          tr.setAttribute('data-drawn', '1');
+          animateTrail(routeMap, w);
+          tio.unobserve(en.target);
+        });
+      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
+      stages.forEach(function (s) { tio.observe(s); });
+    }
+
+    /* the ambient loop runs only while the route section is on screen */
+    if (embers) {
+      embers.feed = feedHead;
+      var rsec = doc.getElementById('route');
+      if (rsec && 'IntersectionObserver' in win) {
+        var eio = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { embers.start(); embers.feed(); }
+          else embers.stop();
+        }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 });
+        eio.observe(rsec);
+      } else {
+        embers.start();
+      }
+      doc.addEventListener('visibilitychange', function () {
+        if (doc.hidden) embers.stop();
+        else if (rsec && routeMap && routeMap.svg.getBoundingClientRect().bottom > 0) embers.start();
+      });
+    }
+
+    measure();
+    if (!reduce) {
+      /* the trails start hidden where the scroll timeline drives them */
+      win.addEventListener('resize', debounce(function () { measure(); if (embers) embers.size(); }, 160));
+    }
+    doc.addEventListener('toggle', debounce(measure, 120), true);
+    win.addEventListener('load', measure);
+    if (embers) embers.size();
+    if (routeMap) feedHead();
+  }
+
+  function debounce(fn, ms) {
+    var t = 0;
+    return function () { win.clearTimeout(t); t = win.setTimeout(fn, ms); };
+  }
+
+  if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', function () { try { boot(); } catch (err) {} });
+  else { try { boot(); } catch (err) {} }
+})();
+</script>
+</body>
+</html>

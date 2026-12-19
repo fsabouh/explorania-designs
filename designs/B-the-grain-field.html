@@ -1,0 +1,1945 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorania: twenty-one Morocco excursions, seen grain by grain</title>
+<meta name="description" content="Twenty-one Morocco excursions, each held as a cloud of measured points built from its own photograph, with the real price in Moroccan dirhams and a guide in euros. Reserve for free, confirm on WhatsApp, pay cash on the day.">
+<!-- avoid-ai-design-ignore-file: SD2, SD9, the round 2 brief fixes this page's palette: Vantage terrain / steel names a blue-black ground at #04090c and one lime signal at #bcf053 as the theme's material, so neither the dark ground nor the green is a default this build fell into -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght,CRSV,SHRP@200..500,0,0..100&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: Map / Diagram as a measured field, "The Grain Field" · genre: modern-minimal · theme: Vantage (deal 1/3 of 3, terrain / steel) · job: book · hero: stage, six columns of copy, headline at y 132, the balloon photograph held as a WebGL point cloud in columns 7 to 13 with the fold cutting its lower third · nav: on the ground, wordmark in Geologica 300 sharpened at 22px, the nine real links in Geologica 400, EN FR ES IT and EUR MAD GBP USD in muted, one lime pill · footer: the ground, a brand band carrying the mark, the wordmark and the tagline over three link columns (Excursions / Information / Talk to us), the ICE line under them, the Trustpilot mark at 96px, the MAD note, 2026 with three policy links parted by hairlines · imagery: seventeen real JPGs, each sampled into grains of about three pixels that carry the photograph's own colour, and also shown at 88px beside its own block; the four trips with no photograph get a flat rectangle of muted grains and an empty 1px box · signature: the grain field, one canvas that turns a real photograph into measured points, starting on the balloon in the first screen and re-forming 21 times down the page
+ * axes: blue-black ground, pale steel ink, hairline frames drawn only at their corners, one lime signal, Geologica 300 sharpened for the heads · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V5 · weakest: E, the field repeats one block shape 21 times; the variety is carried by the canvas changing photograph and by price scale, and the rail beside it keeps the order readable */
+/* Hallmark · dismissed 58 · the brief's own content is 21 excursion titles, 21 covers lists and 4 destination paragraphs; each covers list sits inside a closed details element and the blocks are the product the page sells, not prose about it */
+/* Hallmark · waiver · motion licence: one scripted motion per page, reduced-motion still. The cloud drives the hero turn, the sweep and the one scroll-linked settle; pointer tilts; the field's re-form is a settle, not a scrub. Reduced motion draws one still frame with the sweep stopped mid-scene and no turn, no tilt, no scroll read. No WebGL, a shader failure or an unreadable image shows the real photograph instead. */
+/* Hallmark · build note · the field's three columns split the 12-column grid 4 / 4 / 4 so the sticky rail, the scrolling blocks and the sticky canvas stay in register; below 1024px the rail and the canvas pane are withdrawn and the 21 blocks stand as one column */
+
+:root {
+  --color-paper: #04090c;
+  --color-paper-2: #091015;
+  --color-ink: #ebeff2;
+  --color-ink-2: #bdc6ca;
+  --color-muted: #89949a;
+  --color-rule: #1d2529;
+  --color-rule-2: #30393f;
+  --color-accent: #bcf053;
+  --color-accent-hi: #cbfd6c;
+  --color-accent-ink: #0f1703;
+  --color-point-lo: #3b5062;
+  --color-point-mid: #86a3b3;
+  --color-point-hi: #e4f6fa;
+  --font-display: "Geologica", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Geologica", ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --radius-card: 4px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --tick: 10px;
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+  --dur-morph: 900ms;
+  --dur-preview: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --tracking-display: -0.035em;
+  --display-weight: 300;
+  --gap: 24px;
+  --measure: 1200px;
+  --text-h1: clamp(36px, 4.7vw, 60px);
+  --text-h2: clamp(26px, 2.4vw, 34px);
+  --text-h3: clamp(21px, 1.9vw, 25px);
+  --text-trip: clamp(23px, 2.3vw, 32px);
+  --text-price: clamp(34px, 3.4vw, 44px);
+  --text-figure: clamp(64px, 8vw, 104px);
+  --text-lede: 18px;
+  --text-body: 17px;
+  --text-md: 15px;
+  --text-sm: 14px;
+  --text-xs: 13px;
+  --text-xxs: 11px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { overflow-x: clip; }
+body {
+  overflow-x: clip;
+  margin: 0;
+  background-color: var(--color-paper);
+  color: var(--color-ink-2);
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  font-variation-settings: "SHRP" 0;
+  scrollbar-color: var(--color-rule-2) var(--color-paper);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background-color: var(--color-accent); color: var(--color-accent-ink); }
+
+h1, h2, h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  font-variation-settings: "SHRP" 100;
+  letter-spacing: var(--tracking-display);
+  line-height: 1.02;
+  color: var(--color-ink);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+  min-width: 0;
+}
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img, canvas { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+
+.wrap { width: 100%; max-width: var(--measure); margin: 0 auto; padding: 0 var(--gap); }
+
+.skip { position: absolute; left: var(--gap); top: -64px; z-index: 9; padding: 12px 16px; border-radius: var(--radius-pill); background-color: var(--color-accent); color: var(--color-accent-ink); font-weight: 400; font-size: var(--text-sm); transition: top var(--dur-short) var(--ease-out); }
+.skip:focus-visible { top: 12px; }
+
+/* buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  color: var(--color-accent-ink);
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: var(--text-md);
+  font-variation-settings: "SHRP" 0;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.btn:hover { background-color: var(--color-accent-hi); }
+.btn:active { transform: translateY(1px); }
+.btn--line {
+  background-color: transparent;
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 var(--rule-hair) var(--color-rule-2);
+  transition: background-color var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+}
+.btn--line:hover { background-color: var(--color-paper-2); box-shadow: inset 0 0 0 var(--rule-hair) var(--color-muted); }
+.btn:active, .btn--line:active { transform: translateY(1px); }
+
+/* corner ticks: a hairline frame drawn only at its corners */
+.ticks { position: relative; }
+.ticks::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border: var(--rule-hair) solid var(--color-rule-2);
+  -webkit-mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+  mask: conic-gradient(at var(--tick) var(--tick), transparent 75%, var(--color-ink) 0) 0 0 / calc(100% - var(--tick)) calc(100% - var(--tick));
+}
+
+/* nav */
+.top { padding: 20px 0 0; position: relative; z-index: 3; }
+.top-in { display: flex; align-items: center; flex-wrap: nowrap; gap: 8px 12px; }
+.wordmark {
+  flex: none;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-variation-settings: "SHRP" 100;
+  font-size: 22px;
+  letter-spacing: var(--tracking-display);
+  line-height: 1;
+  color: var(--color-ink);
+}
+.nav { display: flex; flex-wrap: wrap; gap: 4px 8px; flex: 0 1 auto; min-width: 0; }
+.nav-link { font-size: var(--text-xs); color: var(--color-ink-2); padding: 4px 0; transition: color var(--dur-short) var(--ease-out); }
+.nav-link:hover { color: var(--color-ink); }
+.nav-link[aria-current="true"] { color: var(--color-ink); }
+.meta-nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin-left: auto; flex: none; font-size: var(--text-xs); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.nav-wa { min-height: 40px; padding: 0 16px; font-size: var(--text-sm); flex: none; }
+
+/* hero */
+.hero { position: relative; display: flex; flex-direction: column; min-height: 100dvh; overflow: clip; padding-top: 12px; }
+.hero-in { flex: 1 1 auto; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: stretch; }
+.hero-copy { grid-column: 1 / 7; min-width: 0; padding: 76px 0 56px; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.hero-h1 { font-size: var(--text-h1); line-height: 1; }
+.lede { font-size: var(--text-lede); line-height: 1.5; color: var(--color-ink-2); max-width: 30ch; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 8px; }
+.readout { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.hero-visual { grid-column: 7 / 13; position: relative; min-width: 0; }
+.cloud-box { position: absolute; top: 0; left: 0; right: 0; height: 132%; border-radius: var(--radius-card); }
+.cloud {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-card);
+}
+.cloud-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); }
+.callout { position: absolute; left: 31%; top: 70%; margin: 0; display: flex; align-items: center; }
+.callout-line { position: relative; display: block; width: 48px; height: var(--rule-hair); background-color: var(--color-ink); }
+.callout-line::before { content: ""; position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: var(--radius-pill); background-color: var(--color-ink); }
+.callout-txt { background-color: var(--color-paper); padding: 8px 12px; }
+.callout-title { display: block; font-weight: 400; font-size: var(--text-sm); color: var(--color-ink); line-height: 1.3; transition: color var(--dur-short) var(--ease-out); }
+.callout-title:hover { color: var(--color-accent); }
+.num { font-variant-numeric: tabular-nums; }
+.callout-price { font-weight: 400; font-size: var(--text-body); color: var(--color-ink); font-variant-numeric: tabular-nums; line-height: 1.3; }
+.callout-price .u { font-size: var(--text-xs); color: var(--color-muted); }
+.callout-unit { font-size: var(--text-xs); color: var(--color-muted); font-weight: 400; }
+
+/* trust */
+.trust { padding: 88px 0 8px; }
+.sec-head { font-size: var(--text-h2); margin-bottom: 24px; }
+.trust-list { border-top: var(--rule-hair) solid var(--color-rule); }
+.trust-list li { border-bottom: var(--rule-hair) solid var(--color-rule); padding: 20px 0; font-weight: 400; font-size: var(--text-body); color: var(--color-ink); }
+
+/* the field */
+.field { padding: 88px 0 96px; }
+.field-in { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); align-items: start; }
+.field-head-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 24px; margin-bottom: 8px; }
+.field-head-row .sec-head { margin-bottom: 0; }
+.rail-col { grid-column: 1 / 5; position: sticky; top: 24px; min-width: 0; }
+.rail-note { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.rail { margin-top: 16px; border-top: var(--rule-hair) solid var(--color-rule); max-height: calc(100dvh - 132px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--color-rule-2) var(--color-paper); }
+.rail li { border-bottom: var(--rule-hair) solid var(--color-rule); }
+.rail-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 12px 0 12px 16px; }
+.rail-row::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; background-color: var(--color-accent); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.rail-row.is-current::before { opacity: 1; }
+.rail-title { font-weight: 400; font-size: var(--text-md); line-height: 1.3; color: var(--color-ink-2); transition: color var(--dur-short) var(--ease-out); }
+.rail-row:hover .rail-title { color: var(--color-ink); }
+.rail-row.is-current .rail-title { color: var(--color-ink); }
+.rail-fig { text-align: right; font-variant-numeric: tabular-nums; }
+.rail-mad { display: block; font-weight: 400; font-size: var(--text-md); line-height: 1.3; color: var(--color-ink); }
+.rail-eur { display: block; font-weight: 400; font-size: var(--text-xxs); line-height: 1.4; color: var(--color-muted); }
+.rail-row:focus-visible { outline-offset: -2px; }
+
+.blocks { grid-column: 5 / 9; min-width: 0; }
+.trip { border-top: var(--rule-hair) solid var(--color-rule); padding: 28px 0 36px; min-height: 300px; display: flex; flex-direction: column; gap: 12px; }
+.trip-title { font-size: var(--text-trip); }
+.trip-measure { font-weight: 400; font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.trip-price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 12px; font-variant-numeric: tabular-nums; }
+.trip-from { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.trip-mad { font-family: var(--font-display); font-weight: 300; font-variation-settings: "SHRP" 100; font-size: var(--text-price); line-height: 1; letter-spacing: -0.03em; color: var(--color-ink); }
+.trip-price .u { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.trip-group { font-weight: 400; font-size: var(--text-xs); color: var(--color-muted); }
+.trip-eur { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.trip-thumb { margin: 4px 0 0; display: flex; align-items: flex-start; gap: 16px; }
+.trip-thumb img { flex: none; width: 88px; height: 66px; object-fit: cover; border-radius: var(--radius-card); }
+.trip-thumb--empty { align-items: center; }
+.thumb-slot { flex: none; width: 88px; height: 88px; border: var(--rule-hair) solid var(--color-rule-2); border-radius: var(--radius-card); display: grid; place-items: center; padding: 8px; }
+.thumb-slot span { font-weight: 400; font-size: var(--text-xxs); line-height: 1.3; color: var(--color-muted); text-align: center; }
+.trip-thumb figcaption { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); line-height: 1.4; max-width: 24ch; }
+.trip-covers { border-top: var(--rule-hair) solid var(--color-rule); padding-top: 12px; }
+.trip-covers summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 32px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 400;
+  font-size: var(--text-sm);
+  color: var(--color-ink);
+  transition: color var(--dur-short) var(--ease-out);
+}
+.trip-covers summary::-webkit-details-marker { display: none; }
+.trip-covers summary::after { content: ""; flex: none; width: 8px; height: 8px; border-right: var(--rule-hair) solid var(--color-muted); border-bottom: var(--rule-hair) solid var(--color-muted); transform: rotate(45deg); transition: transform var(--dur-short) var(--ease-out); }
+.trip-covers[open] summary::after { transform: rotate(-135deg); }
+.trip-covers summary:hover { color: var(--color-accent); }
+.covers { padding: 12px 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.covers li { position: relative; padding-left: 16px; font-size: var(--text-md); line-height: 1.45; color: var(--color-ink-2); }
+.covers li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 8px; height: var(--rule-hair); background-color: var(--color-rule-2); }
+.covers-note { margin-top: 12px; padding-top: 12px; border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); font-weight: 400; }
+.covers-opt { margin-top: 12px; padding-top: 12px; border-top: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); line-height: 1.5; color: var(--color-ink-2); }
+.covers-opt span { display: block; font-weight: 400; color: var(--color-ink); }
+
+.field-pane { grid-column: 9 / 13; position: sticky; top: 24px; display: none; min-width: 0; }
+html.js .field-pane { display: block; }
+.pane-box { position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--radius-card); overflow: hidden; }
+.pane-box .cloud { position: absolute; inset: 0; width: 100%; height: 100%; }
+.pane-fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: var(--radius-card); }
+.pane-note { margin-top: 12px; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+
+/* booking steps */
+.steps { padding: 8px 0 96px; }
+.steps-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-top: 32px; }
+.step { padding: 24px; min-width: 0; }
+.step-n { display: block; margin-bottom: 12px; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.step h3 { font-size: var(--text-h3); font-weight: 400; font-variation-settings: "SHRP" 0; letter-spacing: -0.01em; margin-bottom: 8px; }
+.step p { font-size: var(--text-md); line-height: 1.5; color: var(--color-ink-2); }
+
+/* destinations */
+.dests { padding: 0 0 96px; }
+.dests-note { margin-top: 12px; font-size: var(--text-body); color: var(--color-ink-2); max-width: 52ch; }
+.dests-in { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px var(--gap); margin-top: 40px; }
+.dest { min-width: 0; border-top: var(--rule-hair) solid var(--color-rule-2); padding-top: 16px; }
+.dest h3 { font-size: var(--text-h3); font-weight: 400; font-variation-settings: "SHRP" 0; letter-spacing: -0.01em; }
+.dest-count { margin-top: 4px; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.dest p + p { margin-top: 12px; }
+.dest-copy { font-size: var(--text-md); line-height: 1.6; color: var(--color-ink-2); }
+
+/* reviews row */
+.reviews { padding: 0 0 96px; }
+.review-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; padding: 20px 0; border-top: var(--rule-hair) solid var(--color-rule); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.review-mark { width: 96px; height: auto; }
+.review-link { font-weight: 400; font-size: var(--text-md); color: var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule-2); transition: border-color var(--dur-short) var(--ease-out); }
+.review-link:hover { border-color: var(--color-accent); }
+.review-note { font-size: var(--text-sm); color: var(--color-muted); font-weight: 400; }
+
+/* closing band */
+.close { background-color: var(--color-paper-2); padding: 88px 0; }
+.close-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 48px var(--gap); align-items: end; }
+.close-copy { min-width: 0; }
+.close-p { font-family: var(--font-display); font-weight: 300; font-variation-settings: "SHRP" 100; letter-spacing: -0.025em; line-height: 1.15; font-size: var(--text-h3); color: var(--color-ink); max-width: 34ch; overflow-wrap: break-word; }
+.close-cta { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.close-cta p { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.close-fig { min-width: 0; padding: 24px; }
+.count { font-family: var(--font-display); font-weight: 200; font-variation-settings: "SHRP" 100; font-size: var(--text-figure); line-height: 1; letter-spacing: -0.04em; color: var(--color-ink); font-variant-numeric: tabular-nums; }
+.count-note { margin-top: 8px; font-weight: 400; font-size: var(--text-sm); line-height: 1.45; color: var(--color-muted); max-width: 24ch; }
+
+/* footer */
+.foot { padding: 72px 0 40px; }
+.foot-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 16px 24px; padding-bottom: 32px; border-bottom: var(--rule-hair) solid var(--color-rule); }
+.foot-mark { width: 48px; height: 48px; border-radius: var(--radius-card); }
+.foot-name { font-family: var(--font-display); font-weight: 300; font-variation-settings: "SHRP" 100; font-size: 28px; letter-spacing: var(--tracking-display); line-height: 1; color: var(--color-ink); }
+.foot-tag { font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); font-weight: 400; max-width: 34ch; }
+.foot-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px var(--gap); align-items: start; margin-top: 40px; }
+.foot-ice { margin-top: 40px; font-size: var(--text-xs); line-height: 1.5; color: var(--color-muted); font-weight: 400; max-width: 46ch; }
+.foot-col { min-width: 0; }
+.foot-label { font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); margin-bottom: 12px; }
+.foot-col ul { display: flex; flex-direction: column; gap: 8px; }
+.foot-col a, .foot-col span { font-size: var(--text-sm); color: var(--color-ink-2); font-weight: 400; line-height: 1.4; transition: color var(--dur-short) var(--ease-out); }
+.foot-col a:hover { color: var(--color-accent); }
+.foot-mark-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; padding-top: 24px; border-top: var(--rule-hair) solid var(--color-rule); }
+.foot-note { margin-top: 24px; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.legal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 0; margin-top: 16px; font-weight: 400; font-size: var(--text-sm); color: var(--color-muted); }
+.legal > * { padding: 0 16px; border-left: var(--rule-hair) solid var(--color-rule-2); }
+.legal > :first-child { padding-left: 0; border-left: 0; }
+.legal a { transition: color var(--dur-short) var(--ease-out); }
+.legal a:hover { color: var(--color-ink); }
+
+/* breakpoints */
+@media (max-width: 1199px) {
+  .top-in { gap: 8px 8px; }
+  .wordmark { font-size: 18px; }
+  .nav { gap: 4px 8px; }
+  .nav-link { font-size: var(--text-xxs); }
+  .meta-nav { gap: 4px 4px; font-size: var(--text-xxs); }
+  .nav-wa { min-height: 36px; padding: 0 12px; font-size: var(--text-xs); }
+}
+@media (max-width: 1023px) {
+  .top-in { flex-wrap: wrap; }
+  .nav { flex: 1 1 auto; }
+  .hero { min-height: 0; padding-bottom: 24px; }
+  .hero-in { grid-template-columns: minmax(0, 1fr); }
+  .hero-copy { grid-column: 1 / -1; padding: 48px 0 0; }
+  .hero-visual { grid-column: 1 / -1; }
+  .cloud-box { position: relative; height: auto; aspect-ratio: 4 / 3; margin-top: 24px; }
+  .callout { left: 24%; top: 68%; }
+  .field-in { grid-template-columns: minmax(0, 1fr); }
+  .rail-col { display: none; }
+  .blocks { grid-column: 1 / -1; }
+  html.js .field-pane { display: none; }
+  .steps-in { grid-template-columns: minmax(0, 1fr); }
+  .dests-in { grid-template-columns: minmax(0, 1fr); }
+  .close-in { grid-template-columns: minmax(0, 1fr); }
+  .foot-in { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-head { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 639px) {
+  .nav-wa { min-height: 40px; }
+  .hero-copy { gap: 20px; }
+  .foot-in { grid-template-columns: minmax(0, 1fr); }
+  .step { padding: 20px 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#field">Skip to the 21 trips</a>
+
+<header class="top">
+<div class="wrap top-in">
+<a class="wordmark" href="#top">Explorania</a>
+<nav class="nav" aria-label="Excursions and destinations">
+<a class="nav-link" href="#field">All excursions</a>
+<a class="nav-link" href="#field">Balloon</a>
+<a class="nav-link" href="#field">Paragliding</a>
+<a class="nav-link" href="#field">Desert</a>
+<a class="nav-link" href="#field">Day trips</a>
+<a class="nav-link" href="#field">Multi-day</a>
+<a class="nav-link" href="#field">Experiences</a>
+<a class="nav-link" href="#field">Private tours</a>
+<a class="nav-link" href="#destinations">Destinations</a>
+</nav>
+<nav class="meta-nav" aria-label="Language and currency listed on the site">
+<a class="nav-link" href="#top" hreflang="en" aria-current="true">EN</a>
+<a class="nav-link" href="#top" hreflang="fr">FR</a>
+<a class="nav-link" href="#top" hreflang="es">ES</a>
+<a class="nav-link" href="#top" hreflang="it">IT</a>
+<span>EUR</span><span>MAD</span><span>GBP</span><span>USD</span>
+</nav>
+<a class="btn nav-wa" href="https://wa.me/212680892576">WhatsApp us</a>
+</div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-head">
+<div class="wrap hero-in">
+<div class="hero-copy">
+<h1 class="hero-h1" id="hero-head">Twenty-one trips, seen grain by grain.</h1>
+<p class="lede">Every price lists exactly what it covers, paid on the day.</p>
+<div class="hero-cta">
+<a class="btn" href="#field">See all 21 trips</a>
+<a class="btn btn--line" href="https://wa.me/212680892576">WhatsApp us</a>
+</div>
+<p class="readout">Departures Marrakech 19, Agadir 1, Fès 1.</p>
+</div>
+
+<div class="hero-visual">
+<div class="cloud-box" id="heroBox">
+<canvas class="cloud" id="heroCanvas" width="640" height="480" hidden aria-hidden="true"></canvas>
+<img class="cloud-fallback" id="heroFallback" src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="A yellow and orange hot air balloon over the Agafay desert at dawn, its shadow on the sand below" width="1200" height="816">
+<figure class="callout">
+<span class="callout-line" aria-hidden="true"></span>
+<div class="callout-txt">
+<a class="callout-title" href="#t11">Hot air balloon flight in Marrakech</a>
+<p class="callout-price"><span class="num">650</span> <span class="u">MAD</span></p>
+<p class="callout-unit">per person</p>
+</div>
+</figure>
+</div>
+</div>
+</div>
+</section>
+
+<section class="trust" aria-labelledby="trust-head">
+<div class="wrap">
+<h2 class="sec-head" id="trust-head">What the evening holds</h2>
+<ul class="trust-list">
+<li>No booking fees, pay on the day</li>
+<li>Free cancellation up to 24h before</li>
+<li>Hand-picked local experts</li>
+<li>Fast replies on WhatsApp</li>
+</ul>
+</div>
+</section>
+
+<section class="field" id="field" aria-labelledby="field-head">
+<div class="wrap field-in">
+
+<div class="field-head-row">
+<h2 class="sec-head" id="field-head">The field</h2>
+<p class="rail-note">21 trips in price order, 110 to 8,590 MAD.</p>
+</div>
+
+<div class="rail-col">
+<ol class="rail" id="rail">
+<li><a class="rail-row" href="#t1" data-target="t1"><span class="rail-title">Ourika Valley day trip from Marrakech</span><span class="rail-fig"><span class="rail-mad">110</span><span class="rail-eur">≈ €10</span></span></a></li>
+<li><a class="rail-row" href="#t2" data-target="t2"><span class="rail-title">Essaouira day trip from Marrakech</span><span class="rail-fig"><span class="rail-mad">130</span><span class="rail-eur">≈ €12</span></span></a></li>
+<li><a class="rail-row" href="#t3" data-target="t3"><span class="rail-title">Ouzoud Waterfalls day trip with boat ride from Marrakech</span><span class="rail-fig"><span class="rail-mad">170</span><span class="rail-eur">≈ €16</span></span></a></li>
+<li><a class="rail-row" href="#t4" data-target="t4"><span class="rail-title">Agafay sunset camel ride with dinner and show, meeting point in Marrakech</span><span class="rail-fig"><span class="rail-mad">270</span><span class="rail-eur">≈ €25</span></span></a></li>
+<li><a class="rail-row" href="#t5" data-target="t5"><span class="rail-title">Agafay desert quad, camel ride, dinner and fire show from Marrakech</span><span class="rail-fig"><span class="rail-mad">300</span><span class="rail-eur">≈ €28</span></span></a></li>
+<li><a class="rail-row" href="#t6" data-target="t6"><span class="rail-title">Quad bike in the Marrakech palm grove with camel ride and hotel transfer</span><span class="rail-fig"><span class="rail-mad">300</span><span class="rail-eur">≈ €28</span></span></a></li>
+<li><a class="rail-row" href="#t7" data-target="t7"><span class="rail-title">Ouarzazate and Aït Ben Haddou day trip from Marrakech</span><span class="rail-fig"><span class="rail-mad">320</span><span class="rail-eur">≈ €30</span></span></a></li>
+<li><a class="rail-row" href="#t8" data-target="t8"><span class="rail-title">Day trip from Agadir to Marrakech: guided medina tour</span><span class="rail-fig"><span class="rail-mad">440</span><span class="rail-eur">≈ €41</span></span></a></li>
+<li><a class="rail-row" href="#t9" data-target="t9"><span class="rail-title">Horse ride in the Marrakech palm grove: 1 hour with a guide and transfers</span><span class="rail-fig"><span class="rail-mad">440</span><span class="rail-eur">≈ €41</span></span></a></li>
+<li><a class="rail-row" href="#t10" data-target="t10"><span class="rail-title">Tandem paragliding near Marrakech with hotel transfer</span><span class="rail-fig"><span class="rail-mad">600</span><span class="rail-eur">≈ €56</span></span></a></li>
+<li><a class="rail-row" href="#t11" data-target="t11"><span class="rail-title">Hot air balloon flight in Marrakech with hotel transfer</span><span class="rail-fig"><span class="rail-mad">650</span><span class="rail-eur">≈ €60</span></span></a></li>
+<li><a class="rail-row" href="#t12" data-target="t12"><span class="rail-title">Agafay desert buggy, camel ride, dinner and fire show from Marrakech</span><span class="rail-fig"><span class="rail-mad">700</span><span class="rail-eur">≈ €65</span></span></a></li>
+<li><a class="rail-row" href="#t13" data-target="t13"><span class="rail-title">2-day Zagora desert tour from Marrakech: camp night, camel ride, dinner and breakfast</span><span class="rail-fig"><span class="rail-mad">770</span><span class="rail-eur">≈ €71</span></span></a></li>
+<li><a class="rail-row" href="#t14" data-target="t14"><span class="rail-title">Private guided tour of Marrakech with a local guide: medina, souks and monuments</span><span class="rail-fig"><span class="rail-mad">800</span><span class="rail-eur">≈ €74</span></span></a></li>
+<li><a class="rail-row" href="#t15" data-target="t15"><span class="rail-title">3-day Marrakech to Fès tour via Merzouga: desert camp, camel ride and Todra gorges</span><span class="rail-fig"><span class="rail-mad">1,060</span><span class="rail-eur">≈ €98</span></span></a></li>
+<li><a class="rail-row" href="#t16" data-target="t16"><span class="rail-title">3-day Merzouga Sahara tour from Marrakech: camel ride and desert camp night</span><span class="rail-fig"><span class="rail-mad">1,080</span><span class="rail-eur">≈ €100</span></span></a></li>
+<li><a class="rail-row" href="#t17" data-target="t17"><span class="rail-title">Private Imlil and Atlas Mountains day trip from Marrakech</span><span class="rail-fig"><span class="rail-mad">1,390</span><span class="rail-eur">≈ €129</span></span></a></li>
+<li><a class="rail-row" href="#t18" data-target="t18"><span class="rail-title">3-day Fès to Marrakech tour via Merzouga: desert camp, camel ride and Dades Valley</span><span class="rail-fig"><span class="rail-mad">1,620</span><span class="rail-eur">≈ €150</span></span></a></li>
+<li><a class="rail-row" href="#t19" data-target="t19"><span class="rail-title">4-day Sahara tour from Marrakech: Zagora, Merzouga and the Todra gorges</span><span class="rail-fig"><span class="rail-mad">2,190</span><span class="rail-eur">≈ €203</span></span></a></li>
+<li><a class="rail-row" href="#t20" data-target="t20"><span class="rail-title">5 days / 4 nights in a Marrakech medina riad: quad, camel ride and airport transfers</span><span class="rail-fig"><span class="rail-mad">5,910</span><span class="rail-eur">≈ €547</span></span></a></li>
+<li><a class="rail-row" href="#t21" data-target="t21"><span class="rail-title">7-day private tour of southern Morocco from Marrakech: Merzouga desert, Aït Ben Haddou and the Todra gorges</span><span class="rail-fig"><span class="rail-mad">8,590</span><span class="rail-eur">≈ €795</span></span></a></li>
+</ol>
+</div>
+
+<div class="blocks" id="blocks">
+
+<article class="trip" id="t1" data-photo="../assets/photos/ourika-valley-day-trip-lunch-3.jpg">
+<h3 class="trip-title">Ourika Valley day trip from Marrakech</h3>
+<p class="trip-measure">Marrakech. Full day, about 8 h.</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">110</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €10</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/ourika-valley-day-trip-lunch-3.jpg" alt="Photograph for the Ourika Valley day trip" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Hotel or riad pickup and drop-off (medina riads: nearest point the minibus can reach)</li>
+<li>Transport by air-conditioned minivan</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t2" data-photo="../assets/photos/private-essaouira-day-trip-3.jpg">
+<h3 class="trip-title">Essaouira day trip from Marrakech</h3>
+<p class="trip-measure">Marrakech. Full day, about 10 h.</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">130</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €12</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/private-essaouira-day-trip-3.jpg" alt="Photograph for the Essaouira day trip" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Transport by air-conditioned minivan</li>
+<li>Hotel or riad pickup and drop-off (first option: on request; medina riads: nearest point the minibus can reach)</li>
+<li>Stop at an argan oil cooperative</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t3" data-photo="../assets/photos/private-ouzoud-waterfalls-day-trip-3.jpg">
+<h3 class="trip-title">Ouzoud Waterfalls day trip with boat ride from Marrakech</h3>
+<p class="trip-measure">Marrakech. Full day, about 10 h.</p>
+<p class="trip-price"><span class="trip-mad">170</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €16</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/private-ouzoud-waterfalls-day-trip-3.jpg" alt="Photograph for the Ouzoud Waterfalls day trip" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Round-trip transport by air-conditioned minibus or van</li>
+<li>Bilingual driver</li>
+<li>Hotel pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t4" data-photo="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg">
+<h3 class="trip-title">Agafay sunset camel ride with dinner and show, meeting point in Marrakech</h3>
+<p class="trip-measure">Marrakech. About 6 hours, 15:00 start.</p>
+<p class="trip-price"><span class="trip-mad">270</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €25</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/agafay-sunset-camel-ride-dinner-show-7.jpg" alt="Photograph for the Agafay sunset camel ride" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Camel ride (20 to 30 min)</li>
+<li>Traditional Moroccan dinner</li>
+<li>Live music and show</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t5" data-photo="../assets/photos/agafay-quad-sunset.jpg">
+<h3 class="trip-title">Agafay desert quad, camel ride, dinner and fire show from Marrakech</h3>
+<p class="trip-measure">Marrakech. 1 h of quad and 20 min camel ride, with dinner and show. Transfers included.</p>
+<p class="trip-price"><span class="trip-mad">300</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €28</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/agafay-quad-sunset.jpg" alt="Photograph for the Agafay desert quad and camel ride" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Return transfer from Marrakech</li>
+<li>Visit to a cooperative</li>
+<li>Tea break</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t6" data-photo="../assets/photos/quad-camel-ride-palm-grove-marrakech.jpg">
+<h3 class="trip-title">Quad bike in the Marrakech palm grove with camel ride and hotel transfer</h3>
+<p class="trip-measure">Marrakech. 2 h of quad and 20 min camel ride, plus transfers. 2+ people.</p>
+<p class="trip-price"><span class="trip-mad">300</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €28</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/quad-camel-ride-palm-grove-marrakech.jpg" alt="Photograph for the quad bike ride in the Marrakech palm grove" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Return transfer from your hotel or riad in Marrakech</li>
+<li>2 hours of quad biking (automatic 300 cc quad)</li>
+<li>Helmet and mask</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t7" data-photo="../assets/photos/ait-benhaddou-ouarzazate-day-trip-3.jpg">
+<h3 class="trip-title">Ouarzazate and Aït Ben Haddou day trip from Marrakech</h3>
+<p class="trip-measure">Marrakech. Full day.</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">320</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €30</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/ait-benhaddou-ouarzazate-day-trip-3.jpg" alt="Photograph for the Ouarzazate and Aït Ben Haddou day trip" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Transport by air-conditioned minivan</li>
+<li>Hotel pickup and drop-off (shared trip; medina riads: nearest point the minivan can reach)</li>
+<li>Local guide (private trip)</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t8">
+<h3 class="trip-title">Day trip from Agadir to Marrakech: guided medina tour</h3>
+<p class="trip-measure">Agadir. Full day.</p>
+<p class="trip-price"><span class="trip-mad">440</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €41</span></p>
+<figure class="trip-thumb trip-thumb--empty">
+<span class="thumb-slot" aria-hidden="true"><span>No photograph for this trip yet.</span></span>
+<figcaption>No photograph for this trip yet.</figcaption>
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Pickup and drop-off at a hotel in Agadir from our partner’s list</li>
+<li>Guided tour of Marrakech (Koutoubia, Bahia Palace, Jemaa el-Fna)</li>
+<li>Air-conditioned transport</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t9" data-photo="../assets/photos/palmeraie-sunset-camel-ride-1.jpg">
+<h3 class="trip-title">Horse ride in the Marrakech palm grove: 1 hour with a guide and transfers</h3>
+<p class="trip-measure">Marrakech. About 2 hours, 1 hour in the saddle.</p>
+<p class="trip-price"><span class="trip-mad">440</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €41</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/palmeraie-sunset-camel-ride-1.jpg" alt="Photograph for the horse ride in the Marrakech palm grove" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>1-hour horse ride with a guide</li>
+<li>Hotel pickup and drop-off by air-conditioned minivan, if you want it (medina riads: nearest point the minivan can reach)</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t10" data-photo="../assets/photos/tandem-paragliding-lalla-takerkoust-1.jpg">
+<h3 class="trip-title">Tandem paragliding near Marrakech with hotel transfer</h3>
+<p class="trip-measure">Marrakech. Flight 10 to 25 min. 2+ people.</p>
+<p class="trip-price"><span class="trip-mad">600</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €56</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/tandem-paragliding-lalla-takerkoust-1.jpg" alt="Photograph for the tandem paragliding flight" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Return transfer from your hotel or riad in Marrakech</li>
+<li>Tandem paragliding flight with a professional pilot (10 to 25 minutes)</li>
+<li>GoPro video and photos of your flight</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t11" data-photo="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg">
+<h3 class="trip-title">Hot air balloon flight in Marrakech with hotel transfer</h3>
+<p class="trip-measure">Marrakech. Morning. Pickup 04:00 to 05:00 (sunrise) or 06:00 to 07:00 (second flight).</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">650</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €60</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="Photograph for the hot air balloon flight in Marrakech" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Return transfer from your hotel or riad in Marrakech</li>
+<li>Traditional Moroccan breakfast</li>
+<li>The hot air balloon flight (sunrise or second flight)</li>
+</ul>
+<p class="covers-opt"><span>Options and prices</span>Second flight (just after sunrise) ≈ €60 / 650 MAD. Sunrise flight (first departure) ≈ €69 / 750 MAD.</p>
+<p class="covers-note">The driver sends the exact pickup time the evening before.</p>
+</details>
+</article>
+
+<article class="trip" id="t12" data-photo="../assets/photos/agafay-desert-buggy.jpg">
+<h3 class="trip-title">Agafay desert buggy, camel ride, dinner and fire show from Marrakech</h3>
+<p class="trip-measure">Marrakech. 1 h of buggy and 20 min camel ride, with dinner and show. Transfers included.</p>
+<p class="trip-price"><span class="trip-mad">700</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €65</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/agafay-desert-buggy.jpg" alt="Photograph for the Agafay desert buggy ride" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Return transfer from Marrakech</li>
+<li>Visit to a cooperative</li>
+<li>Tea break</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t13" data-photo="../assets/photos/zagora-desert-2-days-1.jpg">
+<h3 class="trip-title">2-day Zagora desert tour from Marrakech: camp night, camel ride, dinner and breakfast</h3>
+<p class="trip-measure">Marrakech. 2 days / 1 night.</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">770</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €71</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/zagora-desert-2-days-1.jpg" alt="Photograph for the 2-day Zagora desert tour" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Hotel or riad pickup and drop-off in Marrakech (medina riads: nearest point the minibus can reach)</li>
+<li>Air-conditioned minibus</li>
+<li>Bilingual driver and local guide in Zagora</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t14" data-photo="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg">
+<h3 class="trip-title">Private guided tour of Marrakech with a local guide: medina, souks and monuments</h3>
+<p class="trip-measure">Marrakech. About 4 hours, 9:30 am or 2 pm start.</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">800</span> <span class="u">MAD</span> <span class="trip-group">per group, up to 3</span> <span class="trip-eur">≈ €74</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/marrakech-medina-monuments-guided-tour-1.jpg" alt="Photograph for the private guided tour of Marrakech" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Private walking tour of about 4 hours</li>
+<li>Licensed local guide, art historian</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t15" data-photo="../assets/photos/marrakech-to-fes-desert-3-days-2.jpg">
+<h3 class="trip-title">3-day Marrakech to Fès tour via Merzouga: desert camp, camel ride and Todra gorges</h3>
+<p class="trip-measure">Marrakech. 3 days / 2 nights, ends in Fès.</p>
+<p class="trip-price"><span class="trip-mad">1,060</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €98</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/marrakech-to-fes-desert-3-days-2.jpg" alt="Photograph for the 3-day Marrakech to Fès tour" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Pickup at your hotel or riad in Marrakech</li>
+<li>Air-conditioned minibus (8 or 17 seats)</li>
+<li>One night in a hotel in Tinghir</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t16" data-photo="../assets/photos/merzouga-desert-3-days-1.jpg">
+<h3 class="trip-title">3-day Merzouga Sahara tour from Marrakech: camel ride and desert camp night</h3>
+<p class="trip-measure">Marrakech. 3 days / 2 nights.</p>
+<p class="trip-price"><span class="trip-mad">1,080</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €100</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/merzouga-desert-3-days-1.jpg" alt="Photograph for the 3-day Merzouga Sahara tour" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Hotel or riad pickup and drop-off in Marrakech</li>
+<li>Night 1 in a hotel in Tinghir</li>
+<li>Night 2 in a tent at a Merzouga desert camp</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t17" data-photo="../assets/photos/private-atlas-mountains-day-trip-2.jpg">
+<h3 class="trip-title">Private Imlil and Atlas Mountains day trip from Marrakech</h3>
+<p class="trip-measure">Marrakech. Full day, about 7 to 9 h. 2+ people.</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">1,390</span> <span class="u">MAD</span> <span class="trip-group">per group, up to 2</span> <span class="trip-eur">≈ €129</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/private-atlas-mountains-day-trip-2.jpg" alt="Photograph for the private Imlil and Atlas Mountains day trip" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Private air-conditioned vehicle</li>
+<li>Pickup and drop-off at your hotel in Marrakech (medina riads: nearest point the vehicle can reach)</li>
+<li>Local guide in Imlil (about 5 hours with lunch, a 3-hour walk without)</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t18">
+<h3 class="trip-title">3-day Fès to Marrakech tour via Merzouga: desert camp, camel ride and Dades Valley</h3>
+<p class="trip-measure">Fès. 3 days / 2 nights, ends in Marrakech.</p>
+<p class="trip-price"><span class="trip-mad">1,620</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €150</span></p>
+<figure class="trip-thumb trip-thumb--empty">
+<span class="thumb-slot" aria-hidden="true"><span>No photograph for this trip yet.</span></span>
+<figcaption>No photograph for this trip yet.</figcaption>
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Pickup from your accommodation in Fès</li>
+<li>Drop-off in Marrakech at an accessible location</li>
+<li>Air-conditioned transport throughout</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t19">
+<h3 class="trip-title">4-day Sahara tour from Marrakech: Zagora, Merzouga and the Todra gorges</h3>
+<p class="trip-measure">Marrakech. 4 days / 3 nights.</p>
+<p class="trip-price"><span class="trip-from">From</span> <span class="trip-mad">2,190</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €203</span></p>
+<figure class="trip-thumb trip-thumb--empty">
+<span class="thumb-slot" aria-hidden="true"><span>No photograph for this trip yet.</span></span>
+<figcaption>No photograph for this trip yet.</figcaption>
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Hotel or riad pickup and drop-off in Marrakech</li>
+<li>Three nights: hotel in Zagora, camp in Merzouga, hotel in Tinghir</li>
+<li>Blankets at the hotels and the camp</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t20">
+<h3 class="trip-title">5 days / 4 nights in a Marrakech medina riad: quad, camel ride and airport transfers</h3>
+<p class="trip-measure">Marrakech. 5 days / 4 nights, arrival time depends on your flight.</p>
+<p class="trip-price"><span class="trip-mad">5,910</span> <span class="u">MAD</span> <span class="trip-group">per person</span> <span class="trip-eur">≈ €547</span></p>
+<figure class="trip-thumb trip-thumb--empty">
+<span class="thumb-slot" aria-hidden="true"><span>No photograph for this trip yet.</span></span>
+<figcaption>No photograph for this trip yet.</figcaption>
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>4 nights at the riad (or similar), bed and breakfast</li>
+<li>Quad bike excursion in the Palmeraie</li>
+<li>Camel ride in the Palmeraie</li>
+</ul>
+</details>
+</article>
+
+<article class="trip" id="t21" data-photo="../assets/photos/sud-maroc-7-jours-dunes-sahara.jpg">
+<h3 class="trip-title">7-day private tour of southern Morocco from Marrakech: Merzouga desert, Aït Ben Haddou and the Todra gorges</h3>
+<p class="trip-measure">Marrakech. 7 days / 6 nights.</p>
+<p class="trip-price"><span class="trip-mad">8,590</span> <span class="u">MAD</span> <span class="trip-group">per group, up to 2</span> <span class="trip-eur">≈ €795</span></p>
+<figure class="trip-thumb">
+<img src="../assets/photos/sud-maroc-7-jours-dunes-sahara.jpg" alt="Photograph for the 7-day private tour of southern Morocco" width="400" height="300" loading="lazy" decoding="async">
+</figure>
+<details class="trip-covers" open>
+<summary>What the price covers</summary>
+<ul class="covers">
+<li>Private transport in an air-conditioned minivan for the whole tour</li>
+<li>Driver-guide speaking English, French, Spanish or Arabic</li>
+<li>Private transfers from and to Marrakech Menara Airport</li>
+</ul>
+</details>
+</article>
+
+</div>
+
+<aside class="field-pane" aria-label="The trip shown in grains">
+<div class="pane-box" id="paneBox">
+<canvas class="cloud" id="fieldCanvas" width="640" height="480" hidden aria-hidden="true"></canvas>
+<img class="pane-fallback" id="fieldFallback" src="../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg" alt="The photograph of the trip currently shown in the grain field" width="1200" height="816" loading="lazy" decoding="async">
+</div>
+<p class="pane-note" id="paneNote" hidden>No photograph for this trip yet.</p>
+</aside>
+
+</div>
+</section>
+
+<section class="steps" aria-labelledby="steps-head">
+<div class="wrap">
+<h2 class="sec-head" id="steps-head">How booking works</h2>
+<div class="steps-in">
+<div class="step ticks">
+<span class="step-n">1</span>
+<h3>Reserve for free</h3>
+<p>Pick your date and the number of people. Nothing to pay online.</p>
+</div>
+<div class="step ticks">
+<span class="step-n">2</span>
+<h3>We confirm on WhatsApp</h3>
+<p>Our team confirms your pickup time and place on WhatsApp.</p>
+</div>
+<div class="step ticks">
+<span class="step-n">3</span>
+<h3>Pay on the day</h3>
+<p>Enjoy your excursion and pay on the spot, in cash (MAD).</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="dests" id="destinations" aria-labelledby="dests-head">
+<div class="wrap">
+<h2 class="sec-head" id="dests-head">Four destinations</h2>
+<p class="dests-note">Where our excursions go. Each destination lists its trips, at clear prices.</p>
+<div class="dests-in">
+
+<article class="dest">
+<h3>Atlas Mountains</h3>
+<p class="dest-count">5 excursions</p>
+<p class="dest-copy">The High Atlas rises just south of Marrakech: Berber villages clinging to the slopes, cool valleys, waterfalls and mountain trails. For an Atlas Mountains day trip from Marrakech, choose the Ourika Valley in a shared minivan, Imlil privately with a local guide, the Ouzoud Waterfalls in the Middle Atlas, or the Tizi n’Tichka road to Aït Ben Haddou. Most leave from your hotel or riad.</p>
+</article>
+
+<article class="dest">
+<h3>Agafay Desert</h3>
+<p class="dest-count">3 excursions</p>
+<p class="dest-copy">A short drive from Marrakech, the Agafay Desert is a landscape of rocky plains and stony plateaus facing the Atlas. People come for the sunset, a camel ride and an evening in a Berber camp.</p>
+</article>
+
+<article class="dest">
+<h3>Sahara Desert</h3>
+<p class="dest-count">5 excursions</p>
+<p class="dest-copy">The Sahara means the tall dunes of Merzouga, nights in a tent and roads that cross the High Atlas. Our 2 to 7 day circuits leave from Marrakech, and one from Fès, with camel rides, a night in a desert camp and, on most, a local guide.</p>
+</article>
+
+<article class="dest">
+<h3>Marrakech</h3>
+<p class="dest-count">6 excursions</p>
+<p class="dest-copy">Marrakech is the medina and its souks, Jemaa el-Fna square, the palaces and the palm grove. Here are the trips and stays we offer in the city and around it: a guided tour, a horse ride, a balloon flight, a riad stay and day trips.</p>
+</article>
+
+</div>
+</div>
+</section>
+
+<section class="reviews" aria-labelledby="reviews-head">
+<div class="wrap">
+<h2 class="sec-head" id="reviews-head">Reviews</h2>
+<div class="review-row">
+<img class="review-mark" src="../assets/trustpilot.png" alt="Trustpilot" width="96" height="24" loading="lazy" decoding="async">
+<a class="review-link" href="https://www.trustpilot.com/review/explorania.com" target="_blank" rel="noopener noreferrer">Reviews on Trustpilot</a>
+<p class="review-note">Every traveller gets the same invitation to review, whether it went well or not.</p>
+</div>
+</div>
+</section>
+
+<section class="close" aria-labelledby="close-head">
+<div class="wrap close-in">
+<div class="close-copy">
+<h2 class="close-p" id="close-head">Not sure which excursion to choose? Tell us your dates and what you would like to see. We answer ourselves, and asking commits you to nothing.</h2>
+<div class="close-cta">
+<a class="btn" href="https://wa.me/212680892576">WhatsApp us</a>
+<p>Replies from 9:00 to 22:00, Morocco time.</p>
+</div>
+</div>
+<div class="close-fig ticks">
+<p class="count">16</p>
+<p class="count-note">Trips completed with Explorania since December 2026</p>
+</div>
+</div>
+</section>
+
+</main>
+
+<footer class="foot">
+<div class="wrap">
+<div class="foot-head">
+<img class="foot-mark" src="../assets/brand-mark.webp" alt="Explorania" width="48" height="48" loading="lazy" decoding="async">
+<p class="foot-name">Explorania</p>
+<p class="foot-tag">Excursions at their real price, paid on the day.</p>
+</div>
+
+<div class="foot-in">
+
+<div class="foot-col">
+<p class="foot-label">Excursions</p>
+<ul>
+<li><a href="#field">All excursions</a></li>
+<li><a href="#field">Balloon</a></li>
+<li><a href="#field">Paragliding</a></li>
+<li><a href="#field">Desert</a></li>
+<li><a href="#field">Day trips</a></li>
+<li><a href="#field">Multi-day</a></li>
+<li><a href="#field">Experiences</a></li>
+<li><a href="#field">Private tours</a></li>
+<li><a href="#destinations">Destinations</a></li>
+</ul>
+</div>
+
+<div class="foot-col">
+<p class="foot-label">Information</p>
+<ul>
+<li><a href="https://explorania.com/en/about">About us</a></li>
+<li><a href="https://explorania.com/en/partner">Become a partner</a></li>
+<li><a href="https://explorania.com/en/contact">Contact</a></li>
+<li><a href="https://www.trustpilot.com/review/explorania.com" target="_blank" rel="noopener noreferrer">Reviews on Trustpilot</a></li>
+</ul>
+</div>
+
+<div class="foot-col">
+<p class="foot-label">Talk to us</p>
+<ul>
+<li><a href="https://wa.me/212680892576">WhatsApp us</a></li>
+<li><span>Replies from 9:00 to 22:00, Morocco time</span></li>
+<li><a href="tel:+212680892576">+212 6 80 89 25 76</a></li>
+<li><a href="mailto:contact@explorania.com">contact@explorania.com</a></li>
+</ul>
+</div>
+
+</div>
+
+<p class="foot-ice">Explorania is run by Mohamed Sabouh, auto-entrepreneur registered in Morocco (ICE 003718634000030).</p>
+
+<div class="foot-mark-row">
+<img class="review-mark" src="../assets/trustpilot.png" alt="Trustpilot" width="96" height="24" loading="lazy" decoding="async">
+<a class="review-link" href="https://www.trustpilot.com/review/explorania.com" target="_blank" rel="noopener noreferrer">Reviews on Trustpilot</a>
+</div>
+
+<p class="foot-note">Prices are set in Moroccan dirhams (MAD). Other currencies are converted as a guide.</p>
+
+<p class="legal">
+<span>© 2026 Explorania</span>
+<a href="https://explorania.com/en/terms">Terms of booking</a>
+<a href="https://explorania.com/en/privacy">Privacy policy</a>
+<a href="https://explorania.com/en/cookies">Cookie policy</a>
+</p>
+</div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  var doc = document;
+  var root = doc.documentElement;
+  root.classList.add('js');
+
+  var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var lowMem = (navigator.deviceMemory || 8) <= 4;
+  var WANT = lowMem ? 25000 : 50000;
+  var TWO_PI = Math.PI * 2;
+  var TILT = 4 * Math.PI / 180;
+
+  /* ---------- tokens, read from the :root block ---------- */
+  var cs = getComputedStyle(root);
+  function tok(name) { return cs.getPropertyValue(name).trim(); }
+  function rgb(str) {
+    var m = /^#([0-9a-f]{6})$/i.exec(str);
+    if (m) {
+      var n = parseInt(m[1], 16);
+      return [((n >> 16) & 255) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
+    }
+    m = /^#([0-9a-f]{3})$/i.exec(str);
+    if (m) {
+      return [
+        parseInt(m[1].charAt(0) + m[1].charAt(0), 16) / 255,
+        parseInt(m[1].charAt(1) + m[1].charAt(1), 16) / 255,
+        parseInt(m[1].charAt(2) + m[1].charAt(2), 16) / 255
+      ];
+    }
+    return [0, 0, 0];
+  }
+  var COL = {
+    paper: rgb(tok('--color-paper')),
+    lo: rgb(tok('--color-point-lo')),
+    mid: rgb(tok('--color-point-mid')),
+    hi: rgb(tok('--color-point-hi')),
+    accent: rgb(tok('--color-accent'))
+  };
+
+  /* ---------- shaders ---------- */
+  var VERT = [
+    'attribute vec3 aFrom;',
+    'attribute vec3 aFromC;',
+    'attribute vec3 aTo;',
+    'attribute vec3 aToC;',
+    'attribute float aIdx;',
+    'uniform float uMix;',
+    'uniform float uYaw;',
+    'uniform float uTiltX;',
+    'uniform float uTiltY;',
+    'uniform float uSettle;',
+    'uniform float uCam;',
+    'uniform float uDepth;',
+    'uniform float uSize;',
+    'uniform float uSweep;',
+    'uniform float uSweepW;',
+    'uniform float uFade;',
+    'uniform float uFound[12];',
+    'uniform vec3 uLo;',
+    'uniform vec3 uMid;',
+    'uniform vec3 uHi;',
+    'uniform vec3 uAccent;',
+    'varying vec3 vCol;',
+    'varying float vA;',
+    'void main() {',
+    '  vec3 p = mix(aFrom, aTo, uMix);',
+    '  vec3 pc = mix(aFromC, aToC, uMix);',
+    '  float t = clamp(p.z, 0.0, 1.0);',
+    '  vec3 ramp = t < 0.5 ? mix(uLo, uMid, t * 2.0) : mix(uMid, uHi, (t - 0.5) * 2.0);',
+    '  float rl = dot(ramp, vec3(0.2126, 0.7152, 0.0722));',
+    '  vec3 col = clamp(pc * (0.84 + 0.32 * rl), 0.0, 1.0);',
+    '  vec3 P = vec3(p.x, p.y, (t - 0.42) * uDepth);',
+    '  float cy = cos(uYaw);',
+    '  float sy = sin(uYaw);',
+    '  P = vec3(P.x * cy + P.z * sy, P.y, P.z * cy - P.x * sy);',
+    '  P.y = mix(P.y, -0.92 + P.y * 0.18, uSettle);',
+    '  P.z = mix(P.z, P.z * 0.6, uSettle);',
+    '  float cx = cos(uTiltX);',
+    '  float sx = sin(uTiltX);',
+    '  P = vec3(P.x, P.y * cx - P.z * sx, P.y * sx + P.z * cx);',
+    '  float cz = cos(uTiltY);',
+    '  float sz = sin(uTiltY);',
+    '  P = vec3(P.x * cz + P.z * sz, P.y, P.z * cz - P.x * sz);',
+    '  float sd = (P.x - uSweep) / uSweepW;',
+    '  float band = exp(-sd * sd);',
+    '  col = mix(col, uHi, band * 0.5);',
+    '  float found = 0.0;',
+    '  for (int i = 0; i < 12; i++) {',
+    '    if (abs(aIdx - uFound[i]) < 0.5) { found = 1.0; }',
+    '  }',
+    '  col = mix(col, uAccent, found);',
+    '  float persp = uCam / (uCam - P.z);',
+    '  vec2 ndc = vec2(P.x, P.y) * persp;',
+    '  gl_Position = vec4(ndc, 0.0, 1.0);',
+    '  float edge = (1.0 - smoothstep(0.86, 1.0, abs(ndc.x))) * (1.0 - smoothstep(0.86, 1.0, abs(ndc.y)));',
+    '  float dscale = clamp(P.z * 2.6 + 0.5, 0.0, 1.0);',
+    '  gl_PointSize = uSize * (0.84 + 0.26 * t) * (0.9 + 0.22 * band + 0.5 * found) * persp;',
+    '  float lum = dot(pc, vec3(0.2126, 0.7152, 0.0722));',
+    '  vA = uFade * mix(0.9, 1.0, dscale) * (0.42 + 0.58 * smoothstep(0.01, 0.16, lum)) * (0.35 + 0.65 * edge);',
+    '  vCol = col;',
+    '}'
+  ].join('\n');
+
+  var FRAG = [
+    'precision mediump float;',
+    'varying vec3 vCol;',
+    'varying float vA;',
+    'void main() {',
+    '  vec2 q = gl_PointCoord - vec2(0.5);',
+    '  float r2 = dot(q, q);',
+    '  if (r2 > 0.25) { discard; }',
+    '  float a = vA * (1.0 - smoothstep(0.19, 0.25, r2));',
+    '  gl_FragColor = vec4(vCol, a);',
+    '}'
+  ].join('\n');
+
+  /* ---------- sampling: a photograph becomes grains ---------- */
+  var sc = doc.createElement('canvas');
+  sc.width = 160;
+  sc.height = 120;
+  var sctx = sc.getContext('2d', { willReadFrequently: true });
+  var FLATCOL = [
+    COL.lo[0] + (COL.mid[0] - COL.lo[0]) * 0.4,
+    COL.lo[1] + (COL.mid[1] - COL.lo[1]) * 0.4,
+    COL.lo[2] + (COL.mid[2] - COL.lo[2]) * 0.4
+  ];
+
+  /* six floats a grain: x, y, luminance t, then the photograph's own r, g, b.
+     The sampler takes the central band of the photograph that covers a canvas of this aspect,
+     so every grain lands inside the frame and the density is honest. */
+  function sampleCloud(img, count, aspect) {
+    var iw = img.naturalWidth || 4;
+    var ih = img.naturalHeight || 3;
+    var sx = 0;
+    var sy = 0;
+    var cw = iw;
+    var ch = ih;
+    if (iw / ih > aspect) {
+      cw = ih * aspect;
+      sx = (iw - cw) / 2;
+    } else {
+      ch = iw / aspect;
+      sy = (ih - ch) / 2;
+    }
+    var sw = 160;
+    var sh = Math.max(8, Math.min(360, Math.round(sw / aspect)));
+    if (sc.width !== sw || sc.height !== sh) {
+      sc.width = sw;
+      sc.height = sh;
+    }
+    sctx.clearRect(0, 0, sw, sh);
+    sctx.drawImage(img, sx, sy, cw, ch, 0, 0, sw, sh);
+    var px = sctx.getImageData(0, 0, sw, sh).data;
+    /* a dark photograph is lifted more than a bright one, so every cloud carries the same light
+       on the dark ground and a bright sky is left where it was */
+    var sum = 0;
+    var tot = sw * sh * 4;
+    for (var a = 0; a < tot; a += 4) {
+      sum += 0.2126 * px[a] + 0.7152 * px[a + 1] + 0.0722 * px[a + 2];
+    }
+    var mean = sum / (sw * sh * 255);
+    var gamma = 0.45 + 0.45 * Math.max(0, Math.min(1, (mean - 0.18) / 0.5));
+    var out = new Float32Array(count * 6);
+    var n = 0;
+    var tries = 0;
+    var cap = count * 60;
+    while (n < count && tries < cap) {
+      tries++;
+      var ix = (Math.random() * sw) | 0;
+      var iy = (Math.random() * sh) | 0;
+      var p = (iy * sw + ix) * 4;
+      var l = (0.2126 * px[p] + 0.7152 * px[p + 1] + 0.0722 * px[p + 2]) / 255;
+      var t = Math.pow(l, 0.82);
+      /* bright ground holds more grains than shadow, but never so few that the picture is lost */
+      if (Math.random() > 0.34 + 0.66 * t) { continue; }
+      var o = n * 6;
+      out[o] = (((ix + Math.random()) / sw) * 2 - 1);
+      out[o + 1] = (1 - ((iy + Math.random()) / sh) * 2);
+      out[o + 2] = t;
+      /* a grain carries a little more light than its pixel did, so the photograph reads on the dark ground */
+      out[o + 3] = Math.pow(px[p] / 255, gamma);
+      out[o + 4] = Math.pow(px[p + 1] / 255, gamma);
+      out[o + 5] = Math.pow(px[p + 2] / 255, gamma);
+      n++;
+    }
+    if (n === 0) {
+      out[0] = 0; out[1] = 0; out[2] = 0.3;
+      out[3] = FLATCOL[0]; out[4] = FLATCOL[1]; out[5] = FLATCOL[2];
+      n = 1;
+    }
+    var last = (n - 1) * 6;
+    while (n < count) {
+      var q = n * 6;
+      out[q] = out[last];
+      out[q + 1] = out[last + 1];
+      out[q + 2] = out[last + 2];
+      out[q + 3] = out[last + 3];
+      out[q + 4] = out[last + 4];
+      out[q + 5] = out[last + 5];
+      n++;
+    }
+    return out;
+  }
+
+  /* the four trips with no photograph: one flat rectangle of muted grains */
+  function flatCloud(count, aspect) {
+    var out = new Float32Array(count * 6);
+    var cols = Math.max(1, Math.round(Math.sqrt(count * aspect)));
+    var rows = Math.max(1, Math.ceil(count / cols));
+    for (var i = 0; i < count; i++) {
+      var c = i % cols;
+      var r = (i / cols) | 0;
+      var o = i * 6;
+      out[o] = (((c + 0.5) / cols) * 2 - 1) * 0.94;
+      out[o + 1] = (1 - ((r + 0.5) / rows) * 2) * 0.94;
+      out[o + 2] = 0.42;
+      out[o + 3] = FLATCOL[0];
+      out[o + 4] = FLATCOL[1];
+      out[o + 5] = FLATCOL[2];
+    }
+    return out;
+  }
+
+  function padCloud(arr, count) {
+    var out = new Float32Array(WANT * 6);
+    var n6 = count * 6;
+    out.set(arr.subarray(0, n6), 0);
+    for (var i = n6; i < WANT * 6; i++) { out[i] = arr[i % n6]; }
+    return out;
+  }
+
+  /* one photograph, one cloud, asked for once */
+  var clouds = {};
+  var loading = {};
+  var dead = {};
+  var waiters = {};
+
+  function need(src, aspect, fn) {
+    var key = src + '|' + aspect.toFixed(2);
+    if (clouds[key]) { fn(clouds[key]); return; }
+    if (dead[key]) { fn(null); return; }
+    if (!waiters[key]) { waiters[key] = []; }
+    if (waiters[key].indexOf(fn) < 0) { waiters[key].push(fn); }
+    if (loading[key]) { return; }
+    loading[key] = true;
+    var img = new Image();
+    img.decoding = 'async';
+    img.onload = function () {
+      loading[key] = false;
+      try {
+        clouds[key] = padCloud(sampleCloud(img, WANT, aspect), WANT);
+      } catch (err) {
+        dead[key] = true;
+      }
+      resolve(key);
+    };
+    img.onerror = function () {
+      loading[key] = false;
+      dead[key] = true;
+      resolve(key);
+    };
+    img.src = src;
+  }
+
+  function resolve(key) {
+    var list = waiters[key] || [];
+    waiters[key] = [];
+    var cloud = clouds[key] || null;
+    for (var i = 0; i < list.length; i++) {
+      try { list[i](cloud); } catch (err) { /* a waiter never blocks the page */ }
+    }
+  }
+
+  /* ---------- the engine ---------- */
+  function Engine(canvas) {
+    this.canvas = canvas;
+    var gl = null;
+    try {
+      gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, preserveDrawingBuffer: false })
+        || canvas.getContext('experimental-webgl', { alpha: false, antialias: false, depth: false });
+    } catch (err) { gl = null; }
+    if (!gl) { throw new Error('no webgl'); }
+    this.gl = gl;
+
+    var v = gl.createShader(gl.VERTEX_SHADER);
+    gl.shaderSource(v, VERT);
+    gl.compileShader(v);
+    if (!gl.getShaderParameter(v, gl.COMPILE_STATUS)) { throw new Error('vertex shader'); }
+    var f = gl.createShader(gl.FRAGMENT_SHADER);
+    gl.shaderSource(f, FRAG);
+    gl.compileShader(f);
+    if (!gl.getShaderParameter(f, gl.COMPILE_STATUS)) { throw new Error('fragment shader'); }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, v);
+    gl.attachShader(pr, f);
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { throw new Error('link'); }
+    this.prog = pr;
+    gl.useProgram(pr);
+
+    this.loc = {
+      aFrom: gl.getAttribLocation(pr, 'aFrom'),
+      aFromC: gl.getAttribLocation(pr, 'aFromC'),
+      aTo: gl.getAttribLocation(pr, 'aTo'),
+      aToC: gl.getAttribLocation(pr, 'aToC'),
+      aIdx: gl.getAttribLocation(pr, 'aIdx'),
+      uMix: gl.getUniformLocation(pr, 'uMix'),
+      uYaw: gl.getUniformLocation(pr, 'uYaw'),
+      uTiltX: gl.getUniformLocation(pr, 'uTiltX'),
+      uTiltY: gl.getUniformLocation(pr, 'uTiltY'),
+      uSettle: gl.getUniformLocation(pr, 'uSettle'),
+      uCam: gl.getUniformLocation(pr, 'uCam'),
+      uDepth: gl.getUniformLocation(pr, 'uDepth'),
+      uSize: gl.getUniformLocation(pr, 'uSize'),
+      uSweep: gl.getUniformLocation(pr, 'uSweep'),
+      uSweepW: gl.getUniformLocation(pr, 'uSweepW'),
+      uFade: gl.getUniformLocation(pr, 'uFade'),
+      uFound: gl.getUniformLocation(pr, 'uFound[0]'),
+      uLo: gl.getUniformLocation(pr, 'uLo'),
+      uMid: gl.getUniformLocation(pr, 'uMid'),
+      uHi: gl.getUniformLocation(pr, 'uHi'),
+      uAccent: gl.getUniformLocation(pr, 'uAccent')
+    };
+
+    this.from = new Float32Array(WANT * 6);
+    this.to = new Float32Array(WANT * 6);
+    this.found = new Float32Array(12);
+    for (var i = 0; i < 12; i++) { this.found[i] = -1; }
+
+    this.bufA = gl.createBuffer();
+    this.bufB = gl.createBuffer();
+    this.bufIdx = gl.createBuffer();
+    var idx = new Float32Array(WANT);
+    for (var k = 0; k < WANT; k++) { idx[k] = k; }
+
+    /* one interleaved buffer per state: x, y, t, r, g, b (24 bytes a grain) */
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufA);
+    gl.bufferData(gl.ARRAY_BUFFER, this.from, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(this.loc.aFrom);
+    gl.vertexAttribPointer(this.loc.aFrom, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(this.loc.aFromC);
+    gl.vertexAttribPointer(this.loc.aFromC, 3, gl.FLOAT, false, 24, 12);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufB);
+    gl.bufferData(gl.ARRAY_BUFFER, this.to, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(this.loc.aTo);
+    gl.vertexAttribPointer(this.loc.aTo, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(this.loc.aToC);
+    gl.vertexAttribPointer(this.loc.aToC, 3, gl.FLOAT, false, 24, 12);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufIdx);
+    gl.bufferData(gl.ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(this.loc.aIdx);
+    gl.vertexAttribPointer(this.loc.aIdx, 1, gl.FLOAT, false, 0, 0);
+
+    gl.disable(gl.DEPTH_TEST);
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+    gl.clearColor(COL.paper[0], COL.paper[1], COL.paper[2], 1);
+
+    this.mix = 1;
+    this.mixT0 = -1;
+    this.mixDur = 0;
+    this.count = WANT;
+    this.drawCount = WANT;
+    this.yaw = 0;
+    this.tiltX = 0;
+    this.tiltY = 0;
+    this.tiltXT = 0;
+    this.tiltYT = 0;
+    this.settle = 0;
+    this.sweep = -2;
+    this.size = 2;
+    this.aspect = 4 / 3;
+    this.dpr = 1;
+    this.w = 640;
+    this.h = 480;
+    this.visible = false;
+    this.dead = false;
+    this.frame = null;
+    this.onDie = null;
+  }
+
+  /* the grain is sized from the canvas, in CSS pixels: 1.6 to 3.2 px at dpr 1 */
+  Engine.prototype.sizeFor = function (count) {
+    var css = Math.sqrt(this.w * this.h / Math.max(1, count)) * 0.88;
+    return Math.max(1.6, Math.min(3.2, css)) * this.dpr;
+  };
+
+  /* a canvas holds about eighty-five grains per thousand square pixels, so a small pane and a
+     tall hero column carry the same texture; the buffer is capped at WANT */
+  Engine.prototype.countFor = function (scale) {
+    var area = Math.max(1, this.w * this.h);
+    var n = Math.round(area * 0.085 * (scale || 1));
+    if (scale === 'empty') { n = Math.round(area * 0.04); }
+    return Math.max(90, Math.min(WANT, n));
+  };
+
+  Engine.prototype.resize = function () {
+    /* a canvas that is still display:none measures 0, so fall back to its box */
+    var r = this.canvas.getBoundingClientRect();
+    var box = this.canvas.parentNode && this.canvas.parentNode.getBoundingClientRect ? this.canvas.parentNode.getBoundingClientRect() : r;
+    var cw = Math.max(1, Math.round(r.width) || Math.round(box.width) || this.w);
+    var ch = Math.max(1, Math.round(r.height) || Math.round(box.height) || this.h);
+    var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    var w = Math.max(1, Math.round(cw * dpr));
+    var h = Math.max(1, Math.round(ch * dpr));
+    this.aspect = cw / ch;
+    this.dpr = dpr;
+    this.w = cw;
+    this.h = ch;
+    if (this.canvas.width !== w || this.canvas.height !== h) {
+      this.canvas.width = w;
+      this.canvas.height = h;
+    }
+    this.gl.viewport(0, 0, w, h);
+    this.size = this.sizeFor(this.count);
+  };
+
+  Engine.prototype.setCloud = function (cloud, count, dur, half) {
+    var gl = this.gl;
+    var n6 = WANT * 6;
+    var i;
+    var m = this.mix;
+    var from = this.from;
+    var to = this.to;
+    /* hold where the grains are now, so a mid-settle swap never snaps */
+    for (i = 0; i < n6; i++) { from[i] = from[i] + (to[i] - from[i]) * m; }
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufA);
+    gl.bufferData(gl.ARRAY_BUFFER, from, gl.DYNAMIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufB);
+    gl.bufferData(gl.ARRAY_BUFFER, cloud, gl.DYNAMIC_DRAW);
+    this.to = cloud;
+    this.count = count;
+    this.size = this.sizeFor(count);
+    this.drawCount = half ? Math.max(1, count >> 1) : count;
+    this.mix = (reduce || !dur) ? 1 : 0;
+    this.mixDur = reduce ? 0 : dur;
+    this.mixT0 = -1;
+  };
+
+  Engine.prototype.tick = function (now) {
+    if (this.mixDur > 0 && this.mix < 1) {
+      if (this.mixT0 < 0) { this.mixT0 = now; }
+      var p = Math.min(1, (now - this.mixT0) / this.mixDur);
+      this.mix = 1 - Math.pow(1 - p, 4);
+    }
+  };
+
+  Engine.prototype.paint = function () {
+    var gl = this.gl;
+    var L = this.loc;
+    gl.useProgram(this.prog);
+    /* vertex attribute pointers are global state, so bind them per draw: two canvases share these shaders */
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufA);
+    gl.enableVertexAttribArray(L.aFrom);
+    gl.vertexAttribPointer(L.aFrom, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(L.aFromC);
+    gl.vertexAttribPointer(L.aFromC, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufB);
+    gl.enableVertexAttribArray(L.aTo);
+    gl.vertexAttribPointer(L.aTo, 3, gl.FLOAT, false, 24, 0);
+    gl.enableVertexAttribArray(L.aToC);
+    gl.vertexAttribPointer(L.aToC, 3, gl.FLOAT, false, 24, 12);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.bufIdx);
+    gl.enableVertexAttribArray(L.aIdx);
+    gl.vertexAttribPointer(L.aIdx, 1, gl.FLOAT, false, 0, 0);
+    gl.uniform1f(L.uMix, this.mix);
+    gl.uniform1f(L.uYaw, this.yaw);
+    gl.uniform1f(L.uTiltX, this.tiltX);
+    gl.uniform1f(L.uTiltY, this.tiltY);
+    gl.uniform1f(L.uSettle, this.settle);
+    gl.uniform1f(L.uCam, 2.6);
+    gl.uniform1f(L.uDepth, 0.34);
+    gl.uniform1f(L.uSize, this.size);
+    gl.uniform1f(L.uSweep, this.sweep);
+    gl.uniform1f(L.uSweepW, 0.24);
+    gl.uniform1f(L.uFade, 1);
+    gl.uniform1fv(L.uFound, this.found);
+    gl.uniform3f(L.uLo, COL.lo[0], COL.lo[1], COL.lo[2]);
+    gl.uniform3f(L.uMid, COL.mid[0], COL.mid[1], COL.mid[2]);
+    gl.uniform3f(L.uHi, COL.hi[0], COL.hi[1], COL.hi[2]);
+    gl.uniform3f(L.uAccent, COL.accent[0], COL.accent[1], COL.accent[2]);
+    gl.clearColor(COL.paper[0], COL.paper[1], COL.paper[2], 1);
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.POINTS, 0, this.drawCount);
+  };
+
+  Engine.prototype.clearFound = function () {
+    for (var i = 0; i < 12; i++) { this.found[i] = -1; }
+  };
+
+  /* the one requestAnimationFrame loop for the whole page */
+  var engines = [];
+  var raf = 0;
+  var pendingWork = [];
+  var scrollQueued = false;
+  var scrollY = 0;
+  var vh = window.innerHeight || 800;
+
+  function tick(now) {
+    raf = 0;
+    if (doc.hidden) { return; }
+    var i;
+    if (pendingWork.length) {
+      var work = pendingWork;
+      pendingWork = [];
+      for (i = 0; i < work.length; i++) {
+        try { work[i](); } catch (err) { /* never let a frame throw */ }
+      }
+    }
+    var again = false;
+    for (i = 0; i < engines.length; i++) {
+      var e = engines[i];
+      if (!e.visible || e.dead || !e.frame) { continue; }
+      try {
+        e.frame(now);
+        again = true;
+      } catch (err) {
+        e.dead = true;
+        if (e.onDie) { e.onDie(); }
+      }
+    }
+    if (again && !doc.hidden) { raf = requestAnimationFrame(tick); }
+  }
+
+  function wake() {
+    if (!raf && !doc.hidden) { raf = requestAnimationFrame(tick); }
+  }
+
+  function soon(fn) {
+    pendingWork.push(fn);
+    wake();
+  }
+
+  doc.addEventListener('visibilitychange', function () {
+    if (doc.hidden) {
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    } else {
+      wake();
+    }
+  });
+
+  /* ---------- hero: the balloon cloud ---------- */
+  var heroCanvas = doc.getElementById('heroCanvas');
+  var heroFallback = doc.getElementById('heroFallback');
+  var heroBox = doc.getElementById('heroBox');
+  var HERO_SRC = '../assets/photos/hot-air-balloon-flight-berber-breakfast-3.jpg';
+  var hero = null;
+  var heroShown = false;
+  var heroInView = true;
+  var heroAspect = 0;
+
+  function ease(ph, span) {
+    var p = Math.min(1, Math.max(0, ph / span));
+    return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+  }
+
+  function heroFrame(now) {
+    hero.yaw = ((now / 1000) / 120) * TWO_PI;
+    hero.sweep = -1.7 + 3.4 * ease((now % 7000) / 7000, 0.56);
+    hero.settle = Math.max(0, Math.min(1, scrollY / vh));
+    hero.tiltX = hero.tiltX + (hero.tiltXT + hero.settle * 0.34 - hero.tiltX) * 0.1;
+    hero.tiltY = hero.tiltY + (hero.tiltYT - hero.tiltY) * 0.1;
+    hero.tick(now);
+    hero.paint();
+  }
+
+  function heroGiveUp() {
+    heroFallback.hidden = false;
+    heroCanvas.hidden = true;
+  }
+
+  function loadHero() {
+    if (!hero) { return; }
+    var aspect = hero.aspect;
+    if (Math.abs(aspect - heroAspect) < 0.015) { return; }
+    heroAspect = aspect;
+    need(HERO_SRC, aspect, function (cloud) {
+      if (!hero) { return; }
+      if (!cloud) { heroGiveUp(); return; }
+      hero.setCloud(cloud, hero.countFor(), 0, false);
+      if (reduce) {
+        hero.frame = null;
+        hero.yaw = 0.42;
+        hero.sweep = 0.06;
+        hero.tiltX = 0.04;
+        hero.settle = 0;
+        hero.paint();
+      } else {
+        hero.frame = heroFrame;
+        hero.visible = heroInView;
+        wake();
+      }
+      if (!heroShown) {
+        heroShown = true;
+        heroFallback.hidden = true;
+        heroCanvas.hidden = false;
+      }
+    });
+  }
+
+  function startHero() {
+    if (hero) { return; }
+    try {
+      hero = new Engine(heroCanvas);
+    } catch (err) {
+      hero = null;
+      heroGiveUp();
+      return;
+    }
+    hero.onDie = heroGiveUp;
+    engines.push(hero);
+    hero.resize();
+    watchBox(heroBox);
+    loadHero();
+  }
+
+  if (heroCanvas && heroFallback && heroBox) {
+    try {
+      if (window.matchMedia('(min-width: 1024px)').matches || reduce) {
+        if ('IntersectionObserver' in window) {
+          var hio = new IntersectionObserver(function (entries) {
+            for (var i = 0; i < entries.length; i++) {
+              heroInView = entries[i].isIntersecting;
+              if (heroInView) {
+                if (!hero) { startHero(); }
+                if (hero && hero.frame) { hero.visible = true; wake(); }
+              } else if (hero) {
+                hero.visible = false;
+              }
+            }
+          }, { rootMargin: '80px 0px' });
+          hio.observe(heroBox);
+        }
+        startHero();
+      }
+    } catch (err) {
+      heroGiveUp();
+    }
+  }
+
+  /* ---------- the field: one canvas, twenty-one photographs ---------- */
+  var fieldCanvas = doc.getElementById('fieldCanvas');
+  var fieldFallback = doc.getElementById('fieldFallback');
+  var paneBox = doc.getElementById('paneBox');
+  var paneNote = doc.getElementById('paneNote');
+  var rail = doc.getElementById('rail');
+  var engine = null;
+  var currentId = 't1';
+  var previewId = null;
+  var fieldDead = false;
+
+  function tripPhoto(id) {
+    var el = doc.getElementById(id);
+    return el ? el.getAttribute('data-photo') : null;
+  }
+
+  function fallbackToPhoto(id) {
+    var src = tripPhoto(id);
+    if (!src) { fieldFallback.hidden = true; return; }
+    if (fieldFallback.getAttribute('src') !== src) { fieldFallback.src = src; }
+    fieldFallback.hidden = false;
+    fieldCanvas.hidden = true;
+  }
+
+  function applyField(dur, half) {
+    var id = previewId || currentId;
+    var src = tripPhoto(id);
+    if (paneNote) { paneNote.hidden = !!src; }
+    if (fieldDead || !engine) { fallbackToPhoto(id); return; }
+    engine.clearFound();
+    if (!src) {
+      var empty = engine.countFor('empty');
+      engine.setCloud(padCloud(flatCloud(empty, engine.aspect), empty), empty, reduce ? 0 : dur, false);
+      if (reduce) { engine.paint(); } else { wake(); }
+      return;
+    }
+    need(src, engine.aspect, function (cloud) {
+      if ((previewId || currentId) !== id) { return; }
+      if (!cloud) {
+        fieldDead = true;
+        fallbackToPhoto(id);
+        return;
+      }
+      engine.setCloud(cloud, engine.countFor(), reduce ? 0 : dur, !!half);
+      if (reduce) { engine.paint(); } else { wake(); }
+    });
+  }
+
+  function fieldFrame(now) {
+    engine.sweep = -1.7 + 3.4 * ease((now % 7000) / 7000, 0.56);
+    engine.tiltX = engine.tiltX + (engine.tiltXT - engine.tiltX) * 0.12;
+    engine.tiltY = engine.tiltY + (engine.tiltYT - engine.tiltY) * 0.12;
+    engine.tick(now);
+    engine.paint();
+  }
+
+  function startField() {
+    if (engine || fieldDead) { return; }
+    if (!fieldCanvas || !window.matchMedia('(min-width: 1024px)').matches) { return; }
+    try {
+      engine = new Engine(fieldCanvas);
+    } catch (err) {
+      engine = null;
+      fieldDead = true;
+      fallbackToPhoto(previewId || currentId);
+      return;
+    }
+    engine.onDie = function () { fieldDead = true; fallbackToPhoto(previewId || currentId); };
+    engines.push(engine);
+    engine.frame = reduce ? function (now) { engine.tick(now); engine.paint(); } : fieldFrame;
+    engine.resize();
+    watchBox(paneBox);
+    fieldCanvas.hidden = false;
+    fieldFallback.hidden = true;
+    if (reduce) {
+      engine.visible = false;
+    } else if ('IntersectionObserver' in window && paneBox) {
+      var fio = new IntersectionObserver(function (entries) {
+        for (var i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) {
+            engine.visible = true;
+            wake();
+          } else {
+            engine.visible = false;
+          }
+        }
+      }, { rootMargin: '80px 0px' });
+      fio.observe(paneBox);
+      engine.visible = true;
+    } else {
+      engine.visible = true;
+    }
+    applyField(0, false);
+  }
+
+  function setCurrent(id) {
+    if (id === currentId) { return; }
+    currentId = id;
+    previewId = null;
+    markRow(id);
+    openCovers(id);
+    applyField(900, false);
+  }
+
+  function openCovers(id) {
+    var list = doc.querySelectorAll('.trip-covers');
+    for (var i = 0; i < list.length; i++) {
+      var art = list[i].parentNode;
+      list[i].open = !!(art && art.id === id);
+    }
+  }
+
+  function markRow(id) {
+    if (!rail) { return; }
+    var rows = rail.querySelectorAll('.rail-row');
+    for (var i = 0; i < rows.length; i++) {
+      var on = rows[i].getAttribute('data-target') === id;
+      rows[i].classList.toggle('is-current', on);
+      if (on) { rows[i].setAttribute('aria-current', 'true'); } else { rows[i].removeAttribute('aria-current'); }
+    }
+  }
+
+  if (rail && fieldCanvas) {
+    markRow(currentId);
+    openCovers(currentId);
+    startField();
+    try {
+      if ('IntersectionObserver' in window) {
+        var blocks = doc.querySelectorAll('.trip');
+        var band = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            if (entries[i].isIntersecting) { setCurrent(entries[i].target.id); }
+          }
+        }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
+        for (var b = 0; b < blocks.length; b++) { band.observe(blocks[b]); }
+      }
+    } catch (err) { /* the blocks stay readable without the band */ }
+
+    rail.addEventListener('mouseover', function (ev) {
+      var row = ev.target && ev.target.closest ? ev.target.closest('.rail-row') : null;
+      if (!row) { return; }
+      var id = row.getAttribute('data-target');
+      var next = (id && id !== currentId) ? id : null;
+      if (next === previewId) { return; }
+      previewId = next;
+      applyField(300, true);
+    });
+    rail.addEventListener('mouseleave', function () {
+      if (previewId === null) { return; }
+      previewId = null;
+      applyField(300, false);
+    });
+    rail.addEventListener('focusin', function (ev) {
+      var row = ev.target && ev.target.closest ? ev.target.closest('.rail-row') : null;
+      if (!row) { return; }
+      var id = row.getAttribute('data-target');
+      previewId = (id && id !== currentId) ? id : null;
+      applyField(300, true);
+    });
+    rail.addEventListener('focusout', function () {
+      if (previewId === null) { return; }
+      previewId = null;
+      applyField(300, false);
+    });
+  }
+
+  /* ---------- pointer: the tilt, and the grains the field finds ---------- */
+  var ptr = { x: 0, y: 0, queued: false };
+
+  function findGrains(nx, ny) {
+    if (!engine || fieldDead) { return; }
+    var from = engine.from;
+    var to = engine.to;
+    var m = engine.mix;
+    var cam = 2.6;
+    var depth = 0.34;
+    var cx = Math.cos(engine.tiltX);
+    var sx = Math.sin(engine.tiltX);
+    var cz = Math.cos(engine.tiltY);
+    var sz = Math.sin(engine.tiltY);
+    var aspect = engine.aspect;
+    var best = [];
+    var bestD = [];
+    var limit = 0.0034;
+    var i;
+    for (i = 0; i < WANT; i++) {
+      var j = i * 6;
+      var x = from[j] + (to[j] - from[j]) * m;
+      var y = from[j + 1] + (to[j + 1] - from[j + 1]) * m;
+      var t = from[j + 2] + (to[j + 2] - from[j + 2]) * m;
+      var z = (t - 0.42) * depth;
+      var y1 = y * cx - z * sx;
+      var z1 = y * sx + z * cx;
+      var x2 = x * cz + z1 * sz;
+      var z2 = z1 * cz - x * sz;
+      var persp = cam / (cam - z2);
+      var dx = (x2 * persp - nx) * aspect;
+      var dy = y1 * persp - ny;
+      var dd = dx * dx + dy * dy;
+      if (dd > limit) { continue; }
+      if (best.length < 12) {
+        best.push(i);
+        bestD.push(dd);
+      } else {
+        var worst = 0;
+        for (var k = 1; k < 12; k++) { if (bestD[k] > bestD[worst]) { worst = k; } }
+        if (dd < bestD[worst]) { best[worst] = i; bestD[worst] = dd; }
+      }
+    }
+    for (i = 0; i < 12; i++) { engine.found[i] = i < best.length ? best[i] : -1; }
+    wake();
+  }
+
+  window.addEventListener('pointermove', function (ev) {
+    if (reduce) { return; }
+    ptr.x = ev.clientX;
+    ptr.y = ev.clientY;
+    if (ptr.queued) { return; }
+    ptr.queued = true;
+    soon(function () {
+      ptr.queued = false;
+      var w = window.innerWidth || 1280;
+      var h = window.innerHeight || 800;
+      if (hero && hero.frame) {
+        hero.tiltYT = ((ptr.x / w) - 0.5) * 2 * TILT;
+        hero.tiltXT = (0.5 - (ptr.y / h)) * 2 * TILT;
+      }
+      if (engine && engine.frame && paneBox) {
+        var r = engine.canvas.getBoundingClientRect();
+        if (ptr.x >= r.left && ptr.x <= r.right && ptr.y >= r.top && ptr.y <= r.bottom) {
+          var nx = ((ptr.x - r.left) / r.width) * 2 - 1;
+          var ny = 1 - ((ptr.y - r.top) / r.height) * 2;
+          engine.tiltYT = nx * TILT;
+          engine.tiltXT = -ny * TILT;
+          findGrains(nx, ny);
+        } else if (engine.tiltXT !== 0 || engine.tiltYT !== 0) {
+          engine.tiltXT = 0;
+          engine.tiltYT = 0;
+          engine.clearFound();
+          wake();
+        }
+      }
+    });
+  }, { passive: true });
+
+  /* ---------- scroll: the hero's one settle, linear, 0 to 100dvh ---------- */
+  window.addEventListener('scroll', function () {
+    if (reduce || scrollQueued) { return; }
+    scrollQueued = true;
+    requestAnimationFrame(function () {
+      scrollQueued = false;
+      scrollY = window.pageYOffset || doc.documentElement.scrollTop || 0;
+      vh = window.innerHeight || 800;
+      if (hero && hero.frame) { wake(); }
+    });
+  }, { passive: true });
+
+  /* ---------- resize: geometry read outside the frame, and observed ---------- */
+  var rzTimer = 0;
+  var layoutQueued = false;
+
+  function relayout() {
+    var i;
+    for (i = 0; i < engines.length; i++) { engines[i].resize(); }
+    loadHero();
+    if (hero && hero.frame) { wake(); }
+    if (hero && !hero.frame && heroShown) { hero.paint(); }
+    if (engine) { applyField(0, false); }
+    if (fieldCanvas && !engine && !fieldDead) { startField(); }
+  }
+
+  function queueLayout() {
+    if (layoutQueued) { return; }
+    layoutQueued = true;
+    requestAnimationFrame(function () {
+      layoutQueued = false;
+      try { relayout(); } catch (err) { /* a canvas that cannot resize keeps its last frame */ }
+    });
+  }
+
+  /* the canvases are measured once the box has a size, and again whenever it changes */
+  function watchBox(box) {
+    if (!box || !window.ResizeObserver) { return; }
+    try {
+      var ro = new ResizeObserver(function () { queueLayout(); });
+      ro.observe(box);
+    } catch (err) { /* window resize below still covers the old browsers */ }
+  }
+
+  window.addEventListener('resize', function () {
+    clearTimeout(rzTimer);
+    rzTimer = setTimeout(function () {
+      vh = window.innerHeight || 800;
+      queueLayout();
+    }, 200);
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
